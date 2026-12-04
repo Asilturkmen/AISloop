@@ -4,7 +4,7 @@
 
 A collection of text items that people browse and open one at a time: mail, notes, tasks, contacts, orders, tickets, documents. The list shows enough to choose; the detail shows everything.
 
-Not for collections of images or items of very different sizes (use a grid), and not for data people compare across columns (use a table).
+Not for collections of images or items of very different sizes (use a grid), and not for data people compare across columns (use a [table](tables-and-dashboards.md)).
 
 ## Anatomy
 
@@ -33,7 +33,7 @@ Two panes (list + detail) when there is only one collection; three (sidebar + li
 - Every pane has a bar of the same height (`min-height: var(--bar-height)`). The list bar holds the list's title and its actions (search, new); the detail bar holds actions on the open item, as borderless icons (`regular`), with share and more (`export`, `dots-three`) on the trailing side. In desktop panes the bar title may lead, as in Mail; below 700px it is centred between the back button and the actions.
 - The list's main action (new) is a borderless icon in the list bar (`note-pencil`, or `plus` for things that aren't written) with an accessible name ("New note"), at every width. Not a filled button in the bar.
 - Surfaces: sidebar `--color-bg-sidebar` (or glass, per project); list and detail `--color-bg`. Sidebar icons `regular`, `fill` for the selected source.
-- A toggle button in the list bar (`sidebar-simple`, with `aria-expanded`) hides and restores the sidebar at every desktop width. Between 700 and 1000px the sidebar starts hidden and opens over the list with `--color-scrim`; the panes behind it are inert, and Esc, a tap on the scrim or choosing a source closes it and returns focus to the toggle.
+- A toggle button in the list bar (`sidebar-simple`, with the stable accessible name "Sidebar" and `aria-expanded`) hides and restores the sidebar at every desktop width. Between 700 and 1000px the sidebar starts hidden and opens over the list with `--color-scrim`; the panes behind it are inert, and Esc, a tap on the scrim or choosing a source closes it and returns focus to the toggle.
 
 ### Selection
 
@@ -72,14 +72,16 @@ Desktop tools with long sessions (mail, tickets) are typically compact; consumer
 
 ## Narrow screens
 
-Below 700px only one pane is visible at a time, as a stack: sources → list → detail. The app opens on the last-used list, with Back to the sources. Each step pushes; the bar shows a back button labelled with the previous screen's title ("‹ Inbox"), or "Back" when the title doesn't fit. Source rows get a trailing chevron (`caret-right`) and no lasting highlight, since the stack shows where you are. The URL reflects each level (`/inbox`, `/inbox/2841`), so Back in the browser works and items can be linked. The list's selection is remembered when going back.
+Below 700px only one pane is visible at a time, as a stack: sources → list → detail. The detail screen's bar has no title (Back already names where you came from); the item's title is the screen's `<h1>` in the content. The app opens on the last-used list, with Back to the sources. Each step pushes; the bar shows a back button labelled with the previous screen's title ("‹ Inbox"), or "Back" when the title doesn't fit. Source rows get a trailing chevron (`caret-right`) and no lasting highlight, since the stack shows where you are. The URL reflects each level (`/inbox`, `/inbox/2841`), so Back in the browser works and items can be linked. The list's selection is remembered when going back.
 
 ## States
+
+General rules for empty, loading and error states, toasts and undo: [states.md](states.md). What is specific here:
 
 - **Nothing selected** (desktop): the detail shows one quiet line centred in `--color-label-secondary` ("No note selected"). No illustration. The actions on the item, share and more included, hide with it.
 - **Empty list:** an empty state in the list pane: an icon (about twice `--icon-size-lg`, in `--color-label-tertiary`; a one-off size), a short headline (`--text-headline`), one line (`--text-subheadline`, `--color-label-secondary`), and the action that fills it ("New note"). For a search with no results: say what was searched and offer to clear it.
 - **Loading:** keep the panes; rows appear as they arrive. A thin progress indicator in the bar for refreshes, not a full-pane spinner.
-- **Error:** an inline message in the pane that failed, with Retry. The other panes keep working.
+- **Error:** an inline message in the pane that failed, with "Try again". The other panes keep working.
 - **Long content:** titles wrap to two lines in the list at most, then truncate; the detail always shows the full title.
 
 ## Web translation
@@ -120,4 +122,4 @@ A `listbox` with `aria-selected` suits a list where arrow keys move the selectio
 
 ## Related
 
-[settings.md](settings.md) · foundations: [layout-and-spacing](../foundations/layout-and-spacing.md), [color](../foundations/color.md), [typography](../foundations/typography.md), [icons](../foundations/icons.md) · HIG digest: [split-views](../research/hig-digest/split-views.md), [sidebars](../research/hig-digest/sidebars.md), [lists-and-tables](../research/hig-digest/lists-and-tables.md)
+[navigation.md](navigation.md) (the app shell, the bar, the tab bar) · [states.md](states.md) · [tables-and-dashboards.md](tables-and-dashboards.md) · [settings.md](settings.md) · foundations: [layout-and-spacing](../foundations/layout-and-spacing.md), [color](../foundations/color.md), [typography](../foundations/typography.md), [icons](../foundations/icons.md) · HIG digest: [split-views](../research/hig-digest/split-views.md), [sidebars](../research/hig-digest/sidebars.md), [lists-and-tables](../research/hig-digest/lists-and-tables.md)

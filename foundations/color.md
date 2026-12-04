@@ -12,7 +12,7 @@ Use the semantic token for the job. Never a hex value, never a palette colour wh
 
 | Job | Tokens |
 |---|---|
-| Page and surfaces | `--color-bg` (page) · `--color-bg-secondary` (a box on the page) · `--color-bg-tertiary` (a group inside a group) · `--color-bg-grouped` + `--color-bg-grouped-item` (Settings-style grey page with cards) · `--color-bg-elevated` (sheets, popovers, menus) · `--color-bg-sidebar` |
+| Page and surfaces | `--color-bg` (page) · `--color-bg-secondary` (a box on the page) · `--color-bg-tertiary` (a group inside a group) · `--color-bg-grouped` + `--color-bg-grouped-item` (Settings-style grey page with cards) · `--color-bg-elevated` (sheets, popovers, menus, dialogs) · `--color-bg-elevated-grouped` + `--color-bg-elevated-grouped-item` (a sheet whose body is grouped rows: a grey sheet with white cells in light; in dark the same steps as elevated and tertiary) · `--color-bg-sidebar` |
 | Text | `--color-label` (primary) · `--color-label-secondary` (passes 4.5:1 everywhere) · `--color-label-tertiary` (disabled or decorative only) · `--color-label-quaternary` (watermark; never information) |
 | Lines | `--color-separator` (hairline) · `--color-separator-opaque` · `--color-border-control` (the only outline of a control; 3:1) |
 | Control fills and states | `--color-fill` … `--color-fill-quaternary` · `--color-fill-hover` · `--color-fill-selected` · `--color-control-track` + `--color-control-thumb` (segmented controls, switches) |
@@ -43,6 +43,8 @@ The owner voted "depends" (p04).
 - Destructive actions (delete, remove, sign out of everything) use `--color-red-text` as the label: a row in a grouped list, a text button, or a button whose surface is a background layer (`--color-bg-secondary` or `--color-bg-tertiary`), where the `-text` colours are verified. Not on the translucent `--color-fill` tokens (red text on them falls below 4.5:1, worst in dark), and never white text on the red fill (it fails 4.5:1).
 - Switches that are on use the accent, not green (one accent per view keeps the screen calm; green stays free for success).
 - Colour is never the only signal. Pair it with a label, an icon or a position.
+- **Chart series:** every mark (bar, area, line, dot) uses the `-text` colours, which pass 4.5:1 on every layer in every theme and in increased contrast; several fills fall below 3:1 on a light page. Order: blue, indigo, teal, purple, pink; red, orange and green only for series that mean bad, warning and good. A comparison series (last period) is `--color-label-tertiary`, drawn as an outline bar or a dashed 2px line, so the current series carries the colour. Areas may fill at 20% of the line colour under the line ([tables-and-dashboards](../patterns/tables-and-dashboards.md#dashboards)).
+- A status dot is the fill, next to a word that carries the meaning. Never yellow or teal for a dot: under 2:1 on white.
 
 ### Selected rows are a project choice
 

@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-> **Durum: kullanılabilir.** Bu repoyu bir ajana verdiğinde [`AGENTS.md`](AGENTS.md) dosyasından başlar. Temeller, token'lar, canlı örnekler, kontrol listesi ve ilk üç kalıp (ayarlar, liste–detay, tanıtım sayfası) yerinde; diğer kalıplar tek tek geliyor. Bkz. [Yol haritası](#yol-haritası).
+> **Durum: kullanılabilir.** Bu repoyu bir ajana verdiğinde [`AGENTS.md`](AGENTS.md) dosyasından başlar. Temeller, token'lar, kontrol listesi ve canlı örnekleriyle dokuz kalıp yerinde: gezinme, liste–detay, tablolar ve paneller, formlar ve oturum açma, ayarlar, diyaloglar ve sayfalar, durumlar, karşılama ve tanıtım sayfası. Yalnız Apple platformları için yapılan uygulamalara SwiftUI çevirisi var. Bkz. [Yol haritası](#yol-haritası).
 >
 > Kuralların asıl hâli İngilizcedir, çünkü onları okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
 
@@ -77,17 +77,17 @@ Apple'ın yazı tipleri, ikonları ve UI kitleri yalnız Apple platformları iç
 | [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer: neyi hangi sırayla okuyacağı ve AISloop'u bir projeye nasıl kuracağı |
 | [`preferences.md`](preferences.md) | Her kuralın uyduğu zevk profili |
 | [`decisions.md`](decisions.md) | Her karar, tarihi ve gerekçesiyle |
-| [`foundations/`](foundations/) | Kurallar: yazı, renk, koyu mod, yerleşim, köşeler, malzeme, hareket, ikonlar, erişilebilirlik |
-| [`patterns/`](patterns/) | Temeller üzerine kurulu, sık kullanılan ekranlar: ayarlar, liste–detay, tanıtım sayfası |
+| [`foundations/`](foundations/) | Kurallar: yazı, renk, koyu mod, yerleşim, köşeler, malzeme, hareket, ikonlar, kontroller, erişilebilirlik |
+| [`patterns/`](patterns/) | Temeller üzerine kurulu, sık kullanılan ekranlar: gezinme, liste–detay, tablolar ve paneller, formlar ve oturum açma, ayarlar, diyaloglar ve sayfalar, boş, yükleniyor ve hata durumları, karşılama, tanıtım sayfası |
 | [`tokens/`](tokens/) | Bütün değerler CSS değişkeni olarak, ayrıca Tailwind ön ayarı |
-| [`examples/`](examples/) | Yalnız token'larla yapılmış canlı sayfalar: açık ve koyu, iki yoğunlukta |
+| [`examples/`](examples/) | Yalnız token'larla yapılmış canlı sayfalar: her kalıp için bir tane, açık ve koyu; her görünümün ve durumun kendi adresi var |
 | [`checklist.md`](checklist.md) | Bir tasarıma "bitti" demeden önce kontrol edilecekler, slop testi dahil |
 | [`templates/`](templates/) | `DESIGN.md`: bir projenin AISloop seçimlerini tuttuğu dosya |
 | [`research/`](research/) | Kanıtlar: HIG özeti, ölçümler, kaynaklar, oy sonuçları |
 | [`tools/`](tools/) | Araştırma ve tasarım doğrulama için ekran görüntüsü aracı |
-| [`apple-native/`](apple-native/) | Yalnız sadece Apple platformları için yapılan uygulamalar (SwiftUI/UIKit). Geri kalan her şey her proje için. |
+| [`apple-native/`](apple-native/) | Yalnız Apple platformları için yapılan uygulamalar: her temel ve kalıbın SwiftUI karşılığı, UIKit ve AppKit eşdeğerleriyle. Geri kalan her şey her proje için. |
 
-Diğer kalıplar (formlar ve oturum açma, gezinme, diyaloglar…) yol haritası ilerledikçe eklenecek.
+Bir ekrana uyan kalıp yoksa ajan onu temellerden kurar.
 
 ## Yol haritası
 
@@ -97,7 +97,8 @@ Diğer kalıplar (formlar ve oturum açma, gezinme, diyaloglar…) yol haritası
 | 1 | Zevk kalibrasyonu: araştırma, pano, 51 oy | bitti |
 | 2 | Temeller: yazı, renk, boşluk, köşeler, malzeme, hareket → token'lar + canlı örnek sayfa | bitti |
 | 3 | `AGENTS.md` giriş kapısı ve son yapı, yeni bir ajanla denendi | bitti |
-| 4 | Kalıplar tek tek (ayarlar, liste–detay, formlar, tanıtım sayfası…), her biri gerçek bir projede denenerek | sürüyor: ilk üçü bitti |
+| 4 | Kalıplar (şimdilik dokuz), her biri AISloop'u hiç görmemiş bir ajanla, görmediği bir üründe denenerek | dokuzu yazıldı; son altısını 3. denemede yeni ajanlar doğru kurdu, sahibinin 5. tur oylarını bekliyor |
+| 5 | `apple-native/`: SwiftUI çevirisi, API adları Apple'ın belgelerinden doğrulandı | ilk sürüm bitti |
 
 ## Uyarı
 

@@ -25,6 +25,7 @@ Two presets. A project picks one for its app UI and sets it once on `<html>`. *(
 - `data-density` also works on one element, e.g. a compact inspector inside a comfortable app.
 - **Landing and product pages are always comfortable.** When a landing page shows the app, show it at comfortable size, or as a real screenshot at a readable scale. A compact screen shrunk inside a big marketing page looks small and cramped. *(inferred from r2i02: the compact version of the example page was disliked)*
 - On touch screens compact rows and hit areas grow to 44px automatically, and input text stays at 16px or more so iOS Safari doesn't zoom.
+- **A compact app is compact only from 700px.** Below that it is comfortable: a phone is read at arm's length and touched, and 13px body text is too small there ([navigation](../patterns/navigation.md#narrow-screens) shows the switch). Sign-in screens and a full-page first run are comfortable at every width.
 
 ### Spacing scale
 
@@ -49,6 +50,7 @@ Two presets. A project picks one for its app UI and sets it once on `<html>`. *(
 - Side gutter: `--gutter`, fluid from 16px on a phone to 40px from 1000px wide. It follows width, not density.
 - Content widths: `--width-content-narrow` (692px) for reading and forms, `--width-content` (980px) for most pages, `--width-content-wide` (1180px) for wide grids. Centre the column.
 - Paragraphs never run wider than `--width-prose` (68ch).
+- Small columns and floating surfaces: `--width-form` (25rem) for a sign-in column or a setup step, `--width-dialog` (20rem), `--width-popover` (22.5rem, the widest), `--width-sheet` (35rem). They are in rem, so they widen with the browser's text size; use them as a maximum (`min(100% - 2 * var(--gutter), var(--width-sheet))`).
 
 ### Sizes
 

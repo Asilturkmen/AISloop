@@ -1,0 +1,679 @@
+<!doctype html>
+<!--
+  Kestrel is a fictional product (a field notebook for wildlife surveyors).
+  This page is the AISloop navigation example: patterns/navigation.md.
+  The place is kept in the query string, so every view has its own URL.
+  Query parameters:
+    ?section=notes|sightings|maps   the current section (default notes)
+    ?notebook=moorland|coast|derwent  a notebook (a collection under Notes);  &site=<name> narrows it to one site
+    ?level=pushed                   a pushed screen: phone = a note with "‹ Notes" and the tab bar; from 700px = three levels deep with the breadcrumb row
+    &note=<id>                      which note (n1 to n14); default n1
+    ?sidebar=hidden                 the sidebar collapsed (otherwise the remembered state)
+    ?nav=topbar                     destinations in the top bar, no sidebar; below 700px the same tab bar
+    ?tabbar=floating                the phone tab bar as a floating capsule (default: attached to the edges)
+    ?theme=light|dark  ?density=compact (compact from 700px, comfortable below)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes · Kestrel</title>
+<meta name="description" content="Kestrel is a fictional field notebook for wildlife surveyors. This page is the AISloop navigation example.">
+<script>
+  /* In <head> so the first paint is right: theme, navigation variant, tab bar style and density. */
+  (function () {
+    var q = new URLSearchParams(location.search), r = document.documentElement;
+    var t = q.get('theme'); if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+    if (q.get('nav') === 'topbar') r.setAttribute('data-nav', 'topbar');
+    if (q.get('tabbar') === 'floating') r.setAttribute('data-tabbar', 'floating');
+    if (q.get('density') === 'compact') {
+      var narrow = matchMedia('(max-width: 699.98px)');
+      var setDensity = function () { r.dataset.density = narrow.matches ? 'comfortable' : 'compact'; };
+      setDensity(); narrow.addEventListener('change', setDensity);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<!-- Icons: Phosphor Icons (MIT), regular weight, official web package pinned to 2.1.1 -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* AISloop tokens only: no literal colours, type sizes, radii or durations.
+   Raw px appear only for layout proportions, 1px lines and breakpoints. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg); color: var(--color-label);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+input { font: inherit; letter-spacing: inherit; color: inherit; }
+[hidden] { display: none !important; }
+i.ph, i.ph-fill { font-size: var(--icon-size); line-height: 1; flex: none; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+main:focus, main:focus-visible, .bar-title:focus { outline: none; } /* containers and the title take focus after navigation; the content below is the indicator */
+
+.skip-link {
+  position: fixed; z-index: 100; top: var(--space-8); left: var(--space-8);
+  padding: var(--space-8) var(--space-16); min-height: var(--hit-min); display: inline-flex; align-items: center;
+  background: var(--color-bg-elevated); border-radius: var(--radius-full); box-shadow: var(--shadow-floating);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Shell ---------- */
+.shell {
+  display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100dvh;
+  transition: grid-template-columns var(--duration-long) var(--ease-in-out);
+}
+html[data-sidebar="hidden"] .shell { grid-template-columns: 0 minmax(0, 1fr); }
+html[data-nav="topbar"] .shell { grid-template-columns: minmax(0, 1fr); }
+.view { min-width: 0; display: flex; flex-direction: column; }
+
+/* ---------- Sidebar ---------- */
+.side-col { min-width: 0; overflow-x: clip; }
+.sidebar {
+  position: sticky; top: 0; width: var(--sidebar-width); height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--color-bg-sidebar); border-inline-end: 1px solid var(--color-separator);
+}
+html[data-sidebar="hidden"] .sidebar { visibility: hidden; transition: visibility 0s linear var(--duration-long); }
+html[data-nav="topbar"] .side-col { display: none; }
+.side-head { flex: none; display: flex; align-items: center; min-height: var(--bar-height); padding-inline: var(--space-20); }
+.brand { display: flex; align-items: center; gap: var(--space-8); font: var(--text-headline); letter-spacing: var(--text-headline-tracking); white-space: nowrap; }
+.side-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8) var(--space-8) var(--space-16); }
+.side-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.side-header {
+  font: var(--text-footnote); font-weight: var(--text-footnote-weight-emphasized); letter-spacing: var(--text-footnote-tracking);
+  color: var(--color-label-secondary); padding: var(--space-8) var(--space-12) var(--space-4); margin-top: var(--space-16);
+}
+.side-item {
+  display: flex; align-items: center; gap: var(--space-12); width: 100%;
+  min-height: var(--row-height-sidebar); padding: var(--space-4) var(--space-12);
+  border: 0; background: none; text-align: start;
+  border-radius: var(--radius-selection);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.side-item:hover { background: var(--color-fill-hover); }
+.side-item[aria-current="page"] { background: var(--color-fill-selected); font-weight: var(--text-body-weight-emphasized); }
+.side-item i { color: var(--color-label-secondary); }
+.side-item[aria-current="page"] i { color: var(--color-label); }
+.side-item .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-item .count { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); font-variant-numeric: tabular-nums; }
+.side-item:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+.side-foot { flex: none; padding: var(--space-8); border-top: 1px solid var(--color-separator); }
+
+/* ---------- The bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; align-items: center;
+  /* the outer columns keep their content; a long title truncates instead of squeezing them */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  grid-template-areas: "start title end";
+  min-height: calc(var(--bar-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(var(--space-8), env(safe-area-inset-right)) 0 max(var(--space-8), env(safe-area-inset-left));
+  background: var(--material-bar);
+  -webkit-backdrop-filter: var(--material-bar-backdrop); backdrop-filter: var(--material-bar-backdrop);
+  border-bottom: 1px solid var(--color-separator);
+}
+.bar-start { grid-area: start; display: flex; align-items: center; min-width: 0; }
+.bar-end { grid-area: end; justify-self: end; display: flex; align-items: center; }
+.bar-title {
+  grid-area: title; min-width: 0; padding-inline: var(--space-8); text-align: center;
+  font: var(--text-headline); letter-spacing: var(--text-headline-tracking);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: max(var(--bar-item-height), var(--hit-min)); height: var(--bar-item-height); padding: 0 var(--space-8);
+  background: none; border: 0; border-radius: var(--radius-control); color: var(--color-label);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.icon-btn:hover { background: var(--color-fill-hover); }
+.icon-btn:active { background: var(--color-fill-selected); }
+.back-btn {
+  display: none; align-items: center; gap: var(--space-2); min-width: 0;
+  min-height: var(--bar-item-height); padding: 0 var(--space-8) 0 var(--space-4);
+  background: none; border: 0; border-radius: var(--radius-control); color: var(--color-label);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.back-btn span { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.back-btn:hover { background: var(--color-fill-hover); }
+.toggle-sidebar, .bar-account, .bar-note, .bar-bc, .bar-brand, .topnav { display: none; }
+.bar-start .brand { display: none; }
+
+/* Destinations in the top bar */
+.topnav { grid-area: nav; }
+.topnav ul { display: flex; align-items: center; gap: var(--space-4); padding-inline: var(--space-16); }
+.topnav a {
+  position: relative; display: inline-flex; align-items: center;
+  min-height: var(--control-height-sm); padding-inline: var(--space-12);
+  border-radius: var(--radius-full); white-space: nowrap;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.topnav a::after { content: ""; position: absolute; inset: calc((var(--control-height-sm) - var(--hit-min)) / 2) 0; }
+.topnav a:hover { background: var(--color-fill-hover); }
+.topnav a[aria-current="page"] { background: var(--color-fill-selected); font-weight: var(--text-body-weight-emphasized); }
+
+/* Breadcrumbs */
+.crumbs { display: flex; align-items: center; min-width: 0; font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); }
+.crumbs li { display: flex; align-items: center; min-width: 0; flex: none; }
+.crumbs li:last-child { flex: 0 1 auto; }
+.crumbs a { display: inline-flex; align-items: center; min-height: max(var(--bar-item-height), var(--hit-min)); padding-inline: var(--space-8); border-radius: var(--radius-control); color: var(--color-label); white-space: nowrap; }
+.crumbs a:hover { background: var(--color-fill-hover); }
+.crumbs [aria-current] { padding-inline: var(--space-8); color: var(--color-label); font-weight: var(--text-subheadline-weight-emphasized); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumbs i { font-size: var(--icon-size-sm); color: var(--color-label); }
+.bar-bc { grid-area: title; justify-self: start; margin-inline-start: var(--space-8); min-width: 0; max-width: 100%; }
+.content-nav { display: none; align-items: center; gap: var(--space-4); min-width: 0; margin-inline: calc(var(--pad-row-x) - var(--space-8)); margin-top: var(--space-8); }
+.content-nav .back-btn { display: inline-flex; flex: none; }
+.content-nav nav { min-width: 0; }
+
+/* ---------- Content ---------- */
+.view { min-width: 0; display: flex; flex-direction: column; }
+.main-pad { flex: 1; padding: var(--space-8) max(var(--gutter), env(safe-area-inset-right)) var(--space-48) max(var(--gutter), env(safe-area-inset-left)); }
+.content { max-width: var(--width-content); margin-inline: auto; }
+.page-title { display: none; font: var(--text-title-1); letter-spacing: var(--text-title-1-tracking); padding: var(--space-24) var(--pad-row-x) var(--space-8); }
+.view-head { padding: var(--space-16) var(--pad-row-x) var(--space-8); }
+.view-head h2 { font: var(--text-title-1); letter-spacing: var(--text-title-1-tracking); overflow-wrap: break-word; text-wrap: balance; }
+.view-head .meta { margin-top: var(--space-4); font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); }
+.group-head {
+  font: var(--text-footnote); font-weight: var(--text-footnote-weight-emphasized); letter-spacing: var(--text-footnote-tracking);
+  color: var(--color-label-secondary); padding: var(--space-16) var(--pad-row-x) var(--space-4);
+}
+.rows { margin-inline: calc(-1 * var(--space-8)); padding-inline: 0; }
+.row {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: var(--space-8); align-items: center;
+  min-height: max(var(--row-height-2line), var(--hit-min)); padding: var(--pad-row-y) var(--pad-row-x);
+  margin-inline: var(--space-8); border-radius: var(--radius-selection);
+}
+.row::after { content: ""; position: absolute; bottom: 0; left: var(--pad-row-x); right: var(--pad-row-x); height: 1px; background: var(--color-separator); }
+.rows > li:last-child .row::after, .row:hover::after { opacity: 0; }
+a.row:hover { background: var(--color-fill-hover); }
+.row:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+.row.has-dot { grid-template-columns: var(--space-8) minmax(0, 1fr) auto; }
+.row.has-dot::after { left: calc(var(--pad-row-x) + var(--space-16)); }
+.row .dot { width: var(--space-8); height: var(--space-8); border-radius: var(--radius-full); }
+.row.is-new .dot { background: var(--color-accent); }
+.row .body { display: grid; min-width: 0; padding-block: var(--space-4); }
+.row .t { overflow-wrap: break-word; }
+.row.is-new .t { font-weight: var(--text-body-weight-emphasized); }
+.row .s { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); overflow-wrap: break-word; }
+.row time, .row .aside { white-space: nowrap; font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); font-variant-numeric: tabular-nums; }
+.row .chev { font-size: var(--icon-size-sm); color: var(--color-label-tertiary); }
+.nb-group { margin-bottom: var(--space-8); }
+
+.search-wrap { padding: var(--space-8) 0; }
+.search {
+  display: flex; align-items: center; gap: var(--space-8);
+  min-height: var(--control-height); padding-inline: var(--space-12);
+  background: var(--color-fill-tertiary); border-radius: var(--radius-control); color: var(--color-label-secondary);
+}
+.search input { flex: 1; min-width: 0; background: none; border: 0; padding: 0; min-height: var(--control-height); font-size: var(--text-field-size); color: var(--color-label); }
+.search input::placeholder { color: var(--color-label-secondary); opacity: 1; }
+.search input:focus-visible { outline: none; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search:focus-within { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+
+.state { display: grid; justify-items: center; text-align: center; gap: var(--space-4); padding: var(--space-48) var(--space-24); }
+.state > i { font-size: calc(var(--icon-size-lg) * 1.6); color: var(--color-label-tertiary); margin-bottom: var(--space-8); }
+.state h3 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); overflow-wrap: anywhere; }
+.state p { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); max-width: 30ch; }
+
+.doc { max-width: var(--width-prose); padding-inline: var(--pad-row-x); font: var(--text-prose); letter-spacing: var(--text-body-tracking); }
+.doc .view-head { padding-inline: 0; }
+.doc p + p { margin-top: var(--space-16); }
+.doc p { text-wrap: pretty; overflow-wrap: break-word; }
+.counts-block { margin-top: var(--space-24); }
+.counts-block h3 { font: var(--text-footnote); font-weight: var(--text-footnote-weight-emphasized); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); margin-bottom: var(--space-8); }
+.counts { border-top: 1px solid var(--color-separator); }
+.counts li { display: flex; justify-content: space-between; gap: var(--space-16); padding: var(--space-8) 0; border-bottom: 1px solid var(--color-separator); }
+.counts .n { font-variant-numeric: tabular-nums; color: var(--color-label-secondary); }
+
+/* ---------- Tab bar ---------- */
+.tabbar { display: none; }
+
+/* ---------- From 700px ---------- */
+@media (min-width: 700px) {
+  .toggle-sidebar { display: inline-grid; }
+  html[data-nav="topbar"] .toggle-sidebar { display: none; }
+  /* The account row lives in the sidebar; when there is no sidebar the bar carries it */
+  html[data-nav="topbar"] .bar-account, html[data-sidebar="hidden"]:not([data-nav="topbar"]) .bar-account { display: inline-grid; }
+  html[data-view="note"] .bar-note { display: inline-grid; }
+
+  /* Breadcrumbs take the title's place (sidebar), or sit above the content (top bar) */
+  html:not([data-nav="topbar"])[data-view="note"] .bar-bc { display: block; }
+  html:not([data-nav="topbar"])[data-view="note"] .bar-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); }
+  html:not([data-nav="topbar"])[data-view="note"] .bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html[data-nav="topbar"][data-view="note"] .content-nav, html[data-nav="topbar"][data-view="site"] .content-nav { display: flex; }
+  /* Back where a detail page replaced its parent (the parent is no longer visible) */
+  html:not([data-nav="topbar"])[data-view="note"] .bar .back-btn, html:not([data-nav="topbar"])[data-view="site"] .bar .back-btn { display: inline-flex; }
+  /* breadcrumbs in the bar already name the page: no repeated heading below them */
+  html:not([data-nav="topbar"])[data-view="note"] .doc .view-head h2 { display: none; }
+
+  /* Destinations in the top bar */
+  html[data-nav="topbar"] .bar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "start nav end"; }
+  html[data-nav="topbar"] .bar-start .brand { display: flex; padding-inline: var(--space-12); }
+  html[data-nav="topbar"] .topnav { display: block; }
+  html[data-nav="topbar"] .bar-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); }
+  html[data-nav="topbar"][data-view="section"] .page-title { display: block; }
+  html[data-nav="topbar"] .page-title + .search-wrap { padding-top: 0; }
+
+  /* The sidebar lists the notebooks; without it the content does */
+  html:not([data-nav="topbar"]):not([data-sidebar="hidden"]) .nb-group { display: none; }
+  .main-pad { padding-bottom: var(--space-32); }
+}
+
+/* ---------- Phone: tab bar (< 700px) ---------- */
+@media (max-width: 699.98px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side-col { display: none; }
+  html { --tabbar-h: calc(var(--bar-height) + env(safe-area-inset-bottom)); }
+  html[data-tabbar="floating"] { --tabbar-h: calc(var(--bar-height) + 2 * max(var(--space-16), env(safe-area-inset-bottom))); }
+  .main-pad { padding-bottom: var(--tabbar-h); }
+  .bar { padding-inline: max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-left)); }
+  html:not([data-level="pushed"]) .bar-account { display: inline-grid; }
+  html[data-level="pushed"] .bar .back-btn { display: inline-flex; }
+  html[data-view="note"] .bar-note { display: inline-grid; }
+  html[data-view="note"] .bar-search { display: none; }
+
+  .tabbar {
+    display: flex; align-items: center; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+    min-height: calc(var(--bar-height) + env(safe-area-inset-bottom));
+    padding: 0 max(var(--space-4), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--space-4), env(safe-area-inset-left));
+    background: var(--material-bar);
+    -webkit-backdrop-filter: var(--material-bar-backdrop); backdrop-filter: var(--material-bar-backdrop);
+    border-top: 1px solid var(--color-separator);
+  }
+  html[data-tabbar="floating"] .tabbar {
+    left: var(--space-16); right: var(--space-16); bottom: max(var(--space-16), env(safe-area-inset-bottom));
+    min-height: var(--bar-height); padding: 0 var(--space-4);
+    border: 0; border-radius: var(--radius-full); box-shadow: var(--shadow-floating);
+  }
+  .tabbar a {
+    flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: center; gap: var(--space-2);
+    padding: var(--space-4) var(--space-8); border-radius: var(--radius-full);
+    font: var(--text-caption-2); font-weight: var(--weight-medium); letter-spacing: var(--text-caption-2-tracking);
+    transition: background-color var(--duration-short) var(--ease-out);
+  }
+  .tabbar a span.name { white-space: nowrap; }
+  .tabbar a[aria-current="page"] { background: var(--color-fill-selected); font-weight: var(--text-caption-2-weight-emphasized); }
+  .tabbar a:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+  .tab-icon { position: relative; display: grid; }
+  .new-dot { position: absolute; top: 0; right: 0; transform: translate(50%, -25%); width: var(--space-8); height: var(--space-8); border-radius: var(--radius-full); background: var(--color-accent); box-shadow: 0 0 0 2px var(--material-bar-solid); }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+  <div class="side-col">
+    <nav class="sidebar" id="sidebar" aria-label="Primary">
+      <header class="side-head"><p class="brand"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p></header>
+      <div class="side-scroll">
+        <ul class="side-list">
+          <li><a class="side-item" href="?section=notes" data-section="notes" data-icon="notebook"><i class="ph ph-notebook" aria-hidden="true"></i><span class="label">Notes</span></a></li>
+          <li><a class="side-item" href="?section=sightings" data-section="sightings" data-icon="binoculars"><i class="ph ph-binoculars" aria-hidden="true"></i><span class="label">Sightings</span><span class="count">3<span class="visually-hidden"> new</span></span></a></li>
+          <li><a class="side-item" href="?section=maps" data-section="maps" data-icon="map-trifold"><i class="ph ph-map-trifold" aria-hidden="true"></i><span class="label">Maps</span></a></li>
+        </ul>
+        <h2 class="side-header" id="sh-books">Notebooks</h2>
+        <ul class="side-list" aria-labelledby="sh-books">
+          <li><a class="side-item" href="?notebook=moorland" data-nb="moorland" data-icon="folder"><i class="ph ph-folder" aria-hidden="true"></i><span class="label" title="Moorland 2026">Moorland 2026</span></a></li>
+          <li><a class="side-item" href="?notebook=coast" data-nb="coast" data-icon="folder"><i class="ph ph-folder" aria-hidden="true"></i><span class="label" title="Coast path transects">Coast path transects</span></a></li>
+          <li><a class="side-item" href="?notebook=derwent" data-nb="derwent" data-icon="folder"><i class="ph ph-folder" aria-hidden="true"></i><span class="label" title="Upper Derwent valley breeding survey 2026">Upper Derwent valley breeding survey 2026</span></a></li>
+        </ul>
+      </div>
+      <div class="side-foot">
+        <button class="side-item" type="button" id="account-side"><i class="ph ph-user-circle" aria-hidden="true"></i><span class="label">Ada Okoye</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="view" id="content" tabindex="-1">
+    <header class="bar" id="bar">
+      <div class="bar-start">
+        <button class="icon-btn toggle-sidebar" id="toggle" type="button" aria-label="Sidebar" aria-expanded="true" aria-controls="sidebar"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button>
+        <button class="back-btn" type="button" aria-label="Back to Notes"><i class="ph ph-caret-left" aria-hidden="true"></i><span>Notes</span></button>
+        <p class="brand"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p>
+      </div>
+      <nav class="topnav" id="topnav" aria-label="Primary">
+        <ul>
+          <li><a href="?section=notes" data-section="notes">Notes</a></li>
+          <li><a href="?section=sightings" data-section="sightings" aria-label="Sightings, 3 new">Sightings</a></li>
+          <li><a href="?section=maps" data-section="maps">Maps</a></li>
+        </ul>
+      </nav>
+      <div class="bar-bc" id="bar-bc"></div>
+      <h1 class="bar-title" id="bar-title" tabindex="-1">Notes</h1>
+      <div class="bar-end">
+        <button class="icon-btn bar-search" id="search-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="search-wrap" aria-keyshortcuts="/"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
+        <button class="icon-btn bar-note" type="button" aria-label="Share note"><i class="ph ph-export" aria-hidden="true"></i></button>
+        <button class="icon-btn bar-note" type="button" aria-label="More actions"><i class="ph ph-dots-three" aria-hidden="true"></i></button>
+        <button class="icon-btn bar-account" id="account-bar" type="button" aria-label="Account, Ada Okoye"><i class="ph ph-user-circle" aria-hidden="true"></i></button>
+      </div>
+    </header>
+    <div class="main-pad"><div class="content" id="main-inner"></div></div>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Primary">
+    <a href="?section=notes" data-section="notes" data-icon="notebook"><span class="tab-icon"><i class="ph ph-notebook" aria-hidden="true"></i></span><span class="name">Notes</span></a>
+    <a href="?section=sightings" data-section="sightings" data-icon="binoculars" aria-label="Sightings, 3 new"><span class="tab-icon"><i class="ph ph-binoculars" aria-hidden="true"></i><span class="new-dot" aria-hidden="true"></span></span><span class="name" aria-hidden="true">Sightings</span></a>
+    <a href="?section=maps" data-section="maps" data-icon="map-trifold"><span class="tab-icon"><i class="ph ph-map-trifold" aria-hidden="true"></i></span><span class="name">Maps</span></a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var mqWide = matchMedia('(min-width: 700px)');
+  var PERSIST = ['theme', 'density', 'nav', 'tabbar'];
+  var SECTIONS = { notes: 'Notes', sightings: 'Sightings', maps: 'Maps' };
+  var NB = { moorland: 'Moorland 2026', coast: 'Coast path transects', derwent: 'Upper Derwent valley breeding survey 2026' };
+
+  /* ---------- Data. Today is Sunday 22 November 2026. ---------- */
+  var NOTES = [
+    { id: 'n1', nb: 'moorland', site: 'North gate', title: 'Morning count', when: 'Today', time: '09:41', date: 'Sunday 22 November 2026, 09:41',
+      preview: 'Two kestrels over the east ridge, wind NW 3, visibility good.',
+      paras: ['Started the count at 08:50 from the gate post. Cloud base about 300 m, no rain, visibility to the far wall of Hollin Moss. The wind has backed to the north-west since yesterday and is holding at force 3, enough to keep the kestrels hovering over the east ridge instead of hunting the heather edge.',
+              'Two kestrels hunting together from 09:05, one male and one female, working the same slope for about twenty minutes. The male took something small at 09:24 but I could not see what. No merlin today.'],
+      countsTitle: 'First hour from the gate, 08:50 to 09:50', counts: [['Red grouse', 14], ['Meadow pipit', 9], ['Raven', 3], ['Kestrel', 2], ['Stonechat', 1]] },
+    { id: 'n2', nb: 'moorland', site: 'North gate', title: 'Frost on the access track', when: 'Today', time: '07:32', date: 'Sunday 22 November 2026, 07:32',
+      preview: 'Ground hard until 08:30, so the start of the transect slipped by forty minutes.',
+      paras: ['Ground frozen hard until about 08:30 and the track below the gate is glazed in places. Left the vehicle at the cattle grid and walked up. Transect start moved from 08:10 to 08:50.', 'Clear sky and no wind at first light, which should give good visibility for the count later.'] },
+    { id: 'n3', nb: 'moorland', site: 'Hollin Moss', title: 'Hen harrier roost, evening watch', when: 'Yesterday', time: 'Yesterday', date: 'Saturday 21 November 2026, 16:50',
+      preview: 'Ringtail in from the south-west at 15:58, one male dropped into the rushes at 16:07.',
+      paras: ['Watched from the lay-by wall from 14:45 until light failed at 16:40. First ringtail came in low from the south-west at 15:58 and dropped into the rushes on the north side. A second followed at 16:03, and a grey male at 16:07.', 'A merlin crossed the roost at 16:20 and flushed a few meadow pipits but did not disturb the harriers.'],
+      countsTitle: 'Roost arrivals', counts: [['Hen harrier, ringtail', 2], ['Hen harrier, male', 1], ['Merlin', 1], ['Short-eared owl', 1]] },
+    { id: 'n4', nb: 'moorland', site: 'Whin Moss', title: 'Red grouse count', when: 'Yesterday', time: 'Yesterday', date: 'Saturday 21 November 2026, 11:20',
+      preview: 'Forty-one birds on the 1.2 km line, mostly coveys of five to eight near the burn edge.',
+      paras: ['Walked the 1.2 km line from the shooting butt to the burn. Forty-one birds in eight coveys, mostly five to eight birds near the burn edge where the heather is shortest.', 'That is up on the October count of thirty-three.'] },
+    { id: 'n5', nb: 'derwent', site: 'Ashop Clough', title: 'Dipper territory, upper bridge', when: 'Yesterday', time: 'Yesterday', date: 'Saturday 21 November 2026, 09:10',
+      preview: 'Pair already prospecting the ledge under the bridge; one bird carrying moss.',
+      paras: ['A pair of dippers on the stones below the upper bridge from 09:10. One bird carried a beakful of moss to the ledge under the arch and stayed inside for several minutes.', 'Too early for a full nest, but the same ledge was used in 2025.'] },
+    { id: 'n6', nb: 'moorland', site: 'Old quarry', title: 'Stonechat pairs', when: 'Earlier', time: '18 Nov', date: 'Wednesday 18 November 2026, 14:10',
+      preview: 'Three pairs along the quarry wall; none of the males carry rings.',
+      paras: ['Three pairs holding winter territories along the quarry wall and the gorse above it, about 80 m apart. The males call from the top of the gorse; none of the birds carry rings.', 'Same three territories as last winter, as far as the notes from 2025 show.'] },
+    { id: 'n7', nb: 'coast', site: 'Cliff top', title: 'Transect repeat after the storm, markers B3 to B7 re-pinned and the stile checked on the way back', when: 'Earlier', time: '20 Nov', date: 'Friday 20 November 2026, 13:05',
+      preview: 'Overnight gusts took down the marker at B5; re-pinned with GPS and photographed.',
+      paras: ['Repeated the five stations after last night’s gusts. The marker at B5 was down and had moved about 4 m downslope. Re-pinned it on the original coordinates and photographed both positions.', 'Showers every twenty minutes or so, wind W 4 on the exposed section between B5 and B6, which probably kept the small birds low.'],
+      countsTitle: 'Birds per station', counts: [['B3', 6], ['B4', 4], ['B5', 9], ['B6', 3], ['B7', 7]] },
+    { id: 'n8', nb: 'moorland', site: 'Hollin Moss', title: 'Merlin on the fence line', when: 'Earlier', time: '19 Nov', date: 'Thursday 19 November 2026, 10:40',
+      preview: 'Female merlin on the third post from the corner, left at 10:52 low over the heather.',
+      paras: ['Female merlin on the third post from the north-east corner, first seen at 10:40 through the scope. Stayed for twelve minutes, then left low and fast over the heather towards Whin Moss.', 'Two photographs taken at 100 m. Plumage fits an adult female, no rings seen.'] },
+    { id: 'n9', nb: 'derwent', site: 'Howden', title: 'Nest box checks: eleven boxes, six occupied', when: 'Earlier', time: '17 Nov', date: 'Tuesday 17 November 2026, 12:30',
+      preview: 'Six boxes with roosting tits, two with old wasp nests, three empty and in good repair.',
+      paras: ['Opened all eleven boxes along the Howden edge. Six hold roosting blue and great tits, two have old wasp nests that need clearing in spring, three are empty and sound.', 'Box 7 has a loose lid; screwed down.'] },
+    { id: 'n10', nb: 'moorland', site: 'North gate', title: 'Camera trap card swap', when: 'Earlier', time: '17 Nov', date: 'Tuesday 17 November 2026, 09:20',
+      preview: 'Cards swapped on cameras 2 and 4. Camera 3 battery at 12 per cent, replaced.',
+      paras: ['Swapped the cards on cameras 2 and 4 and the batteries on camera 3, which had dropped to 12 per cent. Camera 1 is still facing the right way after the wind.', 'Cards are labelled and in the dry bag. Review on Thursday.'] },
+    { id: 'n11', nb: 'coast', site: 'Cliff top', title: 'Fulmar ledges, section 4', when: 'Earlier', time: '16 Nov', date: 'Monday 16 November 2026, 15:30',
+      preview: 'Nine occupied ledges, most birds sitting tight in the lee of the stack.',
+      paras: ['Counted from the viewpoint at the end of section 4. Nine occupied ledges, most birds sitting tight in the lee of the stack. Two pairs are still displaying at the top of the cliff.'] },
+    { id: 'n12', nb: 'moorland', site: 'Low Moss', title: 'Short-eared owl at dusk', when: 'Earlier', time: '14 Nov', date: 'Saturday 14 November 2026, 16:25',
+      preview: 'One bird quartering the rough grass from 15:50, perched on a post twice.',
+      paras: ['One bird quartering the rough grass below the wall from 15:50. It perched on the same fence post twice, at 16:05 and 16:18, and was still hunting when I left.', 'Light too low for photographs after 16:10.'] },
+    { id: 'n13', nb: 'derwent', site: 'Ashop Clough', title: 'Ring ouzel, second visit', when: 'Earlier', time: '9 Nov', date: 'Monday 9 November 2026, 10:05',
+      preview: 'A single female on the scree above the clough, gone south by 10:20.',
+      paras: ['A single female ring ouzel on the scree above the clough at 10:05, feeding on rowan berries. Gone south by 10:20.'] },
+    { id: 'n14', nb: 'moorland', site: 'Low Moss', title: 'Meadow pipit flock', when: 'Earlier', time: '6 Nov', date: 'Friday 6 November 2026, 11:00',
+      preview: 'About sixty moving south in loose groups, with a few skylark among them.',
+      paras: ['About sixty meadow pipits moving south over Low Moss between 10:40 and 11:20 in loose groups of five to fifteen. At least four skylarks with them, calling in flight.'] }
+  ];
+  var BY_ID = {}; NOTES.forEach(function (n) { BY_ID[n.id] = n; });
+
+  var SIGHTINGS = [
+    { sp: 'Hen harrier', n: '3', place: 'Hollin Moss', t: '16:07', isNew: true }, { sp: 'Merlin', n: '1', place: 'East fence', t: '10:52', isNew: true },
+    { sp: 'Short-eared owl', n: '1', place: 'Low Moss', t: '15:50', isNew: true }, { sp: 'Kestrel', n: '2', place: 'North gate', t: '09:05' },
+    { sp: 'Red grouse', n: '41', place: 'Whin Moss', t: '11:20' }, { sp: 'Stonechat', n: '6', place: 'Old quarry', t: 'Wed' },
+    { sp: 'Raven', n: '3', place: 'North gate', t: 'Wed' }, { sp: 'Dipper', n: '2', place: 'Ashop Clough', t: 'Sat' },
+    { sp: 'Ring ouzel', n: '1', place: 'Ashop Clough', t: '9 Nov' }, { sp: 'Meadow pipit', n: '60', place: 'Low Moss', t: '6 Nov' },
+    { sp: 'Skylark', n: '4', place: 'Low Moss', t: '6 Nov' }, { sp: 'Fulmar', n: '9', place: 'Cliff top', t: '16 Nov' }
+  ];
+  var MAPS = [
+    { name: 'Moorland 2026, plots and gates', s: 'Offline, 48 MB', t: 'Today' }, { name: 'Hollin Moss and Whin Moss', s: 'Offline, 31 MB', t: 'Yesterday' },
+    { name: 'Coast path, sections 1 to 6', s: 'Offline, 72 MB', t: '20 Nov' }, { name: 'Upper Derwent valley', s: 'Offline, 96 MB', t: '17 Nov' },
+    { name: 'Ashop Clough', s: 'Online only', t: '9 Nov' }, { name: 'Howden edge nest boxes', s: 'Offline, 12 MB', t: '17 Nov' },
+    { name: 'Field station and car park', s: 'Offline, 6 MB', t: '29 Oct' }, { name: 'Old quarry and gorse belt', s: 'Online only', t: '18 Nov' }
+  ];
+
+  /* ---------- State ---------- */
+  var stored = null; try { stored = localStorage.getItem('kestrel-sidebar'); } catch (e) {}
+  var qp0 = new URLSearchParams(location.search);
+  var sidebarHidden = qp0.get('sidebar') === 'hidden' || (qp0.get('sidebar') !== 'shown' && stored === 'hidden');
+  var view = null, query = '', scrollMap = {}, lastUrl = {};
+  history.scrollRestoration = 'manual';
+
+  /* ---------- URLs ---------- */
+  function href(q) {
+    var cur = new URLSearchParams(location.search), p = new URLSearchParams();
+    PERSIST.forEach(function (k) { if (cur.has(k)) p.set(k, cur.get(k)); });
+    Object.keys(q).forEach(function (k) { if (q[k]) p.set(k, q[k]); });
+    return '?' + p.toString();
+  }
+  function noteHref(n, from) { return href({ section: 'notes', level: 'pushed', note: n.id, notebook: from && from.nb, site: from && from.site }); }
+  function parseView() {
+    var p = new URLSearchParams(location.search), v = {};
+    v.section = SECTIONS[p.get('section')] ? p.get('section') : 'notes';
+    var n = BY_ID[p.get('note')];
+    v.nb = NB[p.get('notebook')] ? p.get('notebook') : null;
+    v.site = v.nb && NOTES.some(function (x) { return x.nb === v.nb && x.site === p.get('site'); }) ? p.get('site') : null;
+    v.note = (v.section === 'notes' && (p.get('level') === 'pushed' || n)) ? (n || BY_ID.n1) : null;
+    v.type = v.note ? 'note' : v.site ? 'site' : v.nb ? 'notebook' : 'section';
+    v.ctxNb = v.note ? v.note.nb : v.nb;
+    v.title = v.note ? v.note.title : v.site ? v.site : v.nb ? NB[v.nb] : SECTIONS[v.section];
+    return v;
+  }
+  function parentOf(v) {
+    if (v.type === 'note') return { title: 'Notes', url: href({ section: 'notes' }) };
+    if (v.type === 'site') return { title: NB[v.nb], url: href({ notebook: v.nb }) };
+    return { title: 'Notes', url: href({ section: 'notes' }) };
+  }
+
+  /* ---------- Rendering ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function match(text) { return !query.trim() || text.toLowerCase().indexOf(query.trim().toLowerCase()) > -1; }
+  function noteRow(n, from) {
+    return '<li><a class="row" href="' + noteHref(n, from) + '"><span class="body"><span class="t">' + esc(n.title) + '</span><span class="s">' + esc(NB[n.nb] + ' · ' + n.site) + '</span></span><time>' + esc(n.time) + '</time><i class="ph ph-caret-right chev" aria-hidden="true"></i></a></li>';
+  }
+  function group(title, items, id) {
+    if (!items.length) return '';
+    return '<h2 class="group-head" id="' + id + '">' + title + '</h2><ul class="rows" aria-labelledby="' + id + '">' + items.join('') + '</ul>';
+  }
+  function emptyState(icon, h, p) { return '<div class="state"><i class="ph ph-' + icon + '" aria-hidden="true"></i><h3>' + h + '</h3><p>' + p + '</p></div>'; }
+  function noResults() { return emptyState('magnifying-glass', 'No results for “' + esc(query.trim()) + '”', 'Try a species, a place or a notebook.'); }
+  function placeholder(v) { return v.section === 'sightings' ? 'Search sightings' : v.section === 'maps' ? 'Search maps' : v.nb ? 'Search this notebook' : 'Search notes'; }
+
+  function sectionHead(v) {
+    return '<p class="page-title" aria-hidden="true">' + SECTIONS[v.section] + '</p>' +
+      '<div class="search-wrap" id="search-wrap"' + (searchOpen ? '' : ' hidden') + '><form class="search" role="search" onsubmit="return false"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>' +
+      '<label class="visually-hidden" for="q">' + placeholder(v) + '</label><input id="q" type="search" placeholder="' + placeholder(v) + '" autocomplete="off" spellcheck="false" value="' + esc(query) + '"></form></div>';
+  }
+
+  function contentHTML(v) {
+    var html = '';
+    if (v.type === 'note') return noteHTML(v);
+    if (v.section === 'notes') {
+      var list = NOTES.filter(function (n) { return (!v.nb || n.nb === v.nb) && (!v.site || n.site === v.site) && match(n.title + ' ' + n.preview + ' ' + n.site + ' ' + NB[n.nb]); });
+      if (v.type !== 'section') {
+        var all = NOTES.filter(function (n) { return n.nb === v.nb && (!v.site || n.site === v.site); });
+        if (v.type === 'site') html += '<div class="content-nav">' + BACK_HTML + '</div>';
+        html += '<header class="view-head"><h2>' + esc(v.type === 'site' ? v.site : NB[v.nb]) + '</h2><p class="meta">' + (v.type === 'site' ? esc(NB[v.nb]) + ' · ' : '') + all.length + (all.length === 1 ? ' note' : ' notes') + '</p></header>';
+      }
+      html += sectionHead(v);
+      if (v.type === 'section' && !query.trim()) {
+        html += '<section class="nb-group" aria-labelledby="g-nb"><h2 class="group-head" id="g-nb">Notebooks</h2><ul class="rows" aria-labelledby="g-nb">' +
+          Object.keys(NB).map(function (id) {
+            var c = NOTES.filter(function (n) { return n.nb === id; }).length;
+            return '<li><a class="row" href="' + href({ notebook: id }) + '"><span class="body"><span class="t">' + esc(NB[id]) + '</span><span class="s">' + c + ' notes</span></span><i class="ph ph-caret-right chev" aria-hidden="true"></i></a></li>';
+          }).join('') + '</ul></section>';
+      }
+      var from = { nb: v.nb, site: v.site };
+      var g = ['Today', 'Yesterday', 'Earlier'].map(function (w, i) {
+        return group(w, list.filter(function (n) { return n.when === w; }).map(function (n) { return noteRow(n, v.nb ? from : null); }), 'g-' + i);
+      }).join('');
+      html += g || noResults();
+      return html;
+    }
+    if (v.section === 'sightings') {
+      var s = SIGHTINGS.filter(function (x) { return match(x.sp + ' ' + x.place); });
+      html += sectionHead(v);
+      html += s.length ? '<ul class="rows" aria-label="Sightings">' + s.map(function (x) {
+        return '<li><div class="row has-dot' + (x.isNew ? ' is-new' : '') + '"><span class="dot" aria-hidden="true"></span><span class="body"><span class="t">' + (x.isNew ? '<span class="visually-hidden">New, </span>' : '') + esc(x.sp) + '</span><span class="s">' + esc(x.n + ' · ' + x.place) + '</span></span><time>' + esc(x.t) + '</time></div></li>';
+      }).join('') + '</ul>' : noResults();
+      return html;
+    }
+    var m = MAPS.filter(function (x) { return match(x.name + ' ' + x.s); });
+    html += sectionHead(v);
+    html += m.length ? '<ul class="rows" aria-label="Maps">' + m.map(function (x) {
+      return '<li><div class="row has-dot"><span class="dot" aria-hidden="true"></span><span class="body"><span class="t">' + esc(x.name) + '</span><span class="s">' + esc(x.s) + '</span></span><time>' + esc(x.t) + '</time></div></li>';
+    }).join('') + '</ul>' : noResults();
+    return html;
+  }
+
+  function crumbsHTML(n, id) {
+    return '<nav aria-label="Breadcrumb" id="' + id + '"><ol class="crumbs">' +
+      '<li><a href="' + href({ notebook: n.nb }) + '">' + esc(NB[n.nb]) + '</a><i class="ph ph-caret-right" aria-hidden="true"></i></li>' +
+      '<li><a href="' + href({ notebook: n.nb, site: n.site }) + '">' + esc(n.site) + '</a><i class="ph ph-caret-right" aria-hidden="true"></i></li>' +
+      '<li><span aria-current="page">' + esc(n.title) + '</span></li></ol></nav>';
+  }
+  var BACK_HTML = '<button class="back-btn" type="button"><i class="ph ph-caret-left" aria-hidden="true"></i><span>Notes</span></button>';
+  function noteHTML(v) {
+    var n = v.note;
+    var h = '<div class="content-nav">' + BACK_HTML + crumbsHTML(n, 'crumbs-content') + '</div>';
+    h += '<article class="doc"><header class="view-head"><h2>' + esc(n.title) + '</h2><p class="meta">' + esc(NB[n.nb] + ' · ' + n.site + ' · ' + n.date) + '</p></header>';
+    h += n.paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    if (n.counts) {
+      h += '<section class="counts-block"><h3 id="cb">' + esc(n.countsTitle) + '</h3><ul class="counts" aria-labelledby="cb">' + n.counts.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><span class="n">' + r[1] + '</span></li>'; }).join('') + '</ul></section>';
+    }
+    return h + '</article>';
+  }
+
+  var searchOpen = false;
+  function renderContent() {
+    $('main-inner').innerHTML = contentHTML(view);
+    var q = $('q');
+    if (q) q.addEventListener('input', onInput);
+    $('search-btn').setAttribute('aria-expanded', searchOpen ? 'true' : 'false');
+  }
+  function onInput() {
+    query = $('q').value; var pos = $('q').selectionStart;
+    renderContent(); var q = $('q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); }
+  }
+
+  function setCurrent(el, on) {
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    var i = el.querySelector('i.ph, i.ph-fill');
+    if (i && el.dataset.icon) i.className = (on ? 'ph-fill ' : 'ph ') + 'ph-' + el.dataset.icon;
+  }
+  function fitBack() {
+    var par = parentOf(view), label = (history.state && history.state.prev) || par.title, barW = $('bar').clientWidth;
+    document.querySelectorAll('.back-btn').forEach(function (btn) {
+      var span = btn.lastElementChild; span.textContent = label; btn.setAttribute('aria-label', 'Back to ' + label);
+      /* "Fits" = the button is at most a third of the bar; otherwise just "Back" */
+      if (btn.offsetParent !== null && btn.getBoundingClientRect().width > barW / 3) span.textContent = 'Back';
+    });
+  }
+
+  function render() {
+    view = parseView();
+    lastUrl[view.section] = location.search;
+    root.dataset.view = view.type;
+    root.dataset.level = view.type === 'section' ? 'top' : 'pushed';
+    root.dataset.sidebar = sidebarHidden ? 'hidden' : 'shown';
+    document.title = view.title + ' · Kestrel';
+    $('bar-title').textContent = view.title;
+    $('bar-bc').innerHTML = view.note ? crumbsHTML(view.note, 'crumbs-bar') : '';
+    document.querySelectorAll('[data-section]').forEach(function (a) { a.setAttribute('href', href({ section: a.dataset.section })); setCurrent(a, !view.ctxNb && a.dataset.section === view.section); });
+    document.querySelectorAll('.tabbar [data-section], .topnav [data-section]').forEach(function (a) { setCurrent(a, a.dataset.section === view.section); });
+    document.querySelectorAll('[data-nb]').forEach(function (a) { a.setAttribute('href', href({ notebook: a.dataset.nb })); setCurrent(a, a.dataset.nb === view.ctxNb); });
+    syncToggle();
+    renderContent();
+    fitBack();
+  }
+  function syncToggle() {
+    var t = $('toggle');
+    t.setAttribute('aria-expanded', sidebarHidden ? 'false' : 'true');
+    root.dataset.sidebar = sidebarHidden ? 'hidden' : 'shown';
+  }
+
+  /* ---------- Navigation ---------- */
+  function applyAndFocus(focus) {
+    render();
+    window.scrollTo(0, scrollMap[location.search] || 0);
+    if (focus) $('bar-title').focus({ preventScroll: true });
+  }
+  function go(url, replace) {
+    scrollMap[location.search] = window.scrollY;
+    var hs = history.state || { d: 0 };
+    if (replace) history.replaceState({ d: hs.d || 0, prev: hs.prev }, '', url);
+    else history.pushState({ d: (hs.d || 0) + 1, prev: view.title }, '', url);
+    searchOpen = false; query = '';
+    applyAndFocus(true);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="?"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var url = a.getAttribute('href'), tab = a.closest('.tabbar');
+    if (tab) {
+      var s = a.dataset.section;
+      if (s === view.section) { if (view.type !== 'section') go(href({ section: s })); else { window.scrollTo(0, 0); $('bar-title').focus({ preventScroll: true }); } return; }
+      url = lastUrl[s] || url;
+    }
+    if (url === location.search) { window.scrollTo(0, 0); $('bar-title').focus({ preventScroll: true }); return; }
+    go(url);
+  });
+  window.addEventListener('popstate', function () { searchOpen = false; query = ''; applyAndFocus(true); });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.back-btn')) return;
+    var hs = history.state;
+    if (hs && hs.d > 0) history.back(); else go(parentOf(view).url, true);
+  });
+  window.addEventListener('resize', fitBack);
+  if (mqWide.addEventListener) mqWide.addEventListener('change', fitBack);
+
+  /* ---------- Sidebar toggle and keys ---------- */
+  $('toggle').addEventListener('click', function () {
+    sidebarHidden = !sidebarHidden; syncToggle();
+    try { localStorage.setItem('kestrel-sidebar', sidebarHidden ? 'hidden' : 'shown'); } catch (e) {}
+  });
+  $('sidebar').addEventListener('keydown', function (e) {
+    var items = Array.prototype.slice.call($('sidebar').querySelectorAll('a.side-item, button.side-item')), i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    var to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault(); items[Math.max(0, Math.min(to, items.length - 1))].focus();
+  });
+
+  /* ---------- Search ---------- */
+  function openSearch() {
+    if (view.type === 'note') { go(href({ section: 'notes' })); }
+    searchOpen = true; renderContent();
+    var q = $('q'); if (q) { q.focus(); q.select(); }
+  }
+  function closeSearch() { searchOpen = false; query = ''; renderContent(); $('search-btn').focus(); }
+  $('search-btn').addEventListener('click', function () { if (searchOpen && view.type !== 'note') closeSearch(); else openSearch(); });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openSearch(); }
+    else if (e.key === 'Escape' && tag === 'input' && searchOpen) { e.preventDefault(); closeSearch(); }
+  });
+
+  /* ---------- Boot ---------- */
+  history.replaceState({ d: 0 }, '', location.href);
+  var first = parseView();
+  searchOpen = false;
+  render();
+})();
+</script>
+</body>
+</html>

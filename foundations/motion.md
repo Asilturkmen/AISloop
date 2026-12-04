@@ -22,6 +22,7 @@ Any change on screen: feedback on a press, a hover, something appearing or leavi
 | `--duration-long` | 300ms | Layout: a sidebar, drawer or panel opening or resizing |
 | `--duration-xlong` | 400ms | Sheets and large panels |
 | `--duration-expressive` | 700ms | Landing-page reveals only |
+| `--duration-spin` | 800ms | One cycle of a loading indicator (a spinner's turn; an indeterminate line sweeps in twice this): the only animations that loop ([states](../patterns/states.md#loading)) |
 
 ### Easing
 

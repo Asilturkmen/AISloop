@@ -3,6 +3,7 @@
 //   node tools/capture.mjs --url <url> --out <path-without-extension>
 //        [--widths 1440x900,390x844] [--full] [--scale 2] [--wait 2000]
 //        [--el "<css selector>"] [--dark] [--hide "<css selector>,<css selector>"]
+//        [--locale tr-TR]
 //        [--browser "<path to chrome/edge>"]
 //
 // Writes <out>-<width>.png for each size (or <out>-<width>-el.png with --el) and prints
@@ -53,7 +54,7 @@ try {
       colorScheme: args.dark === 'true' ? 'dark' : 'light',
       isMobile: width < 700,
       hasTouch: width < 700,
-      locale: 'en-US',
+      locale: args.locale ?? 'en-US',
     })
     const page = await ctx.newPage()
     const errors = []

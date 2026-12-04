@@ -108,6 +108,13 @@
   --width-content-narrow: 692px;         /* DocC / apple.com medium column */
   --width-content: 980px;                /* DocC / apple.com grid */
   --width-content-wide: 1180px;          /* DocC widest layout */
+  /* Widths of small columns and floating surfaces. Ours; in rem so they
+     grow with the browser's text size. Use as a maximum:
+     width: min(100% - 2 * var(--gutter), var(--width-sheet)); */
+  --width-dialog: 20rem;                 /* 320px: alert and confirmation dialog */
+  --width-popover: 22.5rem;              /* 360px: widest popover */
+  --width-form: 25rem;                   /* 400px: sign-in column, a setup step */
+  --width-sheet: 35rem;                  /* 560px: desktop sheet */
   --bar-height: 52px;                    /* top bar: Native macOS toolbar ~51, Web mobile 52, DocC 52 */
 
   /* Radius scale (px), from Native and Web measurements. */
@@ -136,6 +143,7 @@
   --duration-long: 300ms;                /* layout: sidebar, drawer, panel resize */
   --duration-xlong: 400ms;               /* sheets and large panels */
   --duration-expressive: 700ms;          /* landing-page reveals only */
+  --duration-spin: 800ms;                /* one cycle of a loading indicator (a spinner turn): the only loops */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);      /* default: things that appear or respond */
   --ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);    /* things that leave */
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);      /* movement and resizing on screen */
@@ -438,6 +446,8 @@
   --color-bg-grouped: #f2f2f7;           /* page behind inset-grouped lists (Settings) */
   --color-bg-grouped-item: #ffffff;      /* the cards on it */
   --color-bg-elevated: #ffffff;          /* sheets, popovers, menus, dialogs */
+  --color-bg-elevated-grouped: #f2f2f7;      /* a sheet whose body is grouped rows (iOS: grey sheet, white cells) */
+  --color-bg-elevated-grouped-item: #ffffff; /* the cards in it */
   --color-bg-sidebar: #f0f0f3;           /* opaque sidebar */
 
   /* Labels: black at falling alpha, so they sit on any layer (Web model).
@@ -467,9 +477,11 @@
   --color-fill-selected: rgb(0 0 0 / 0.08);
 
   /* Segmented controls and switches: the track, and the thumb that marks
-     the selected segment (also a switch knob). The thumb is always lighter
-     than the track: white with a soft shadow in light, a mid grey in dark
-     (Native iOS: #ffffff on #e3e3e8; dark #6c6c71 on #313136). */
+     the selected segment of a segmented control. The thumb is always
+     lighter than the track: white with a soft shadow in light, a mid grey
+     in dark (Native iOS: #ffffff on #e3e3e8; dark #6c6c71 on #313136).
+     A switch knob is not this token: it is white (--color-on-accent) in
+     both themes, so it stays visible on the accent when the switch is on. */
   --color-control-track: rgb(120 120 128 / 0.2);
   --color-control-thumb: #ffffff;
   --shadow-control-thumb: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.12);
@@ -564,6 +576,8 @@
     --color-bg-grouped: #1f1f1f;
     --color-bg-grouped-item: #303030;
     --color-bg-elevated: #393939;        /* inside it, nest groups with bg-tertiary */
+    --color-bg-elevated-grouped: #393939;      /* same step as elevated: a sheet stays lighter than the page */
+    --color-bg-elevated-grouped-item: #424242; /* same step as bg-tertiary */
     --color-bg-sidebar: #282828;
 
     --color-label: rgb(255 255 255 / 0.92);
@@ -628,6 +642,8 @@
   --color-bg-grouped: #1f1f1f;
   --color-bg-grouped-item: #303030;
   --color-bg-elevated: #393939;
+  --color-bg-elevated-grouped: #393939;
+  --color-bg-elevated-grouped-item: #424242;
   --color-bg-sidebar: #282828;
 
   --color-label: rgb(255 255 255 / 0.92);

@@ -22,10 +22,13 @@ The dark ladder, each layer one even step lighter (elevated surfaces get brighte
 | Box on the page, grouped card | `--color-bg-secondary`, `--color-bg-grouped-item` | #303030 |
 | Sheet, popover, menu, dialog | `--color-bg-elevated` | #393939 |
 | Group inside a group | `--color-bg-tertiary` | #424242 |
+| A sheet whose body is grouped rows | `--color-bg-elevated-grouped` | #393939 |
+| The cards in that sheet | `--color-bg-elevated-grouped-item` | #424242 |
 
 - Neighbouring layers differ by about 1.12–1.15:1, enough to tell a window, its sidebar and the frame around it apart on a normal laptop panel.
 - **Only go lighter as you go up.** Never put `--color-bg` or `--color-bg-grouped` inside `--color-bg-secondary`: a darker surface inside a lighter one reads as a hole.
 - Inside an elevated surface, nest groups with `--color-bg-tertiary`.
+- A sheet of grouped rows has its own pair: `--color-bg-elevated-grouped` and `--color-bg-elevated-grouped-item`. In light they are #f2f2f7 and #ffffff (a grey sheet with white cells, as on iOS); in dark they repeat the elevated and tertiary steps, so a sheet never gets darker than the page behind it ([dialogs-and-sheets](../patterns/dialogs-and-sheets.md#all-four-surfaces)).
 - Pure black (#000) is not the default. A project may choose it for a reason it can name (an OLED-first media app); then the whole ladder shifts down by the same steps, and the contrast check is re-run.
 
 ### What changes in dark, and what doesn't

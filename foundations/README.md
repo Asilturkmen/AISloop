@@ -1,6 +1,6 @@
 # Foundations
 
-The base layer of AISloop: type, colour, space, shape, materials, motion, icons and accessibility. Every design value here (colour, size, space, radius, duration) exists as a token in [`tokens/tokens.css`](../tokens/tokens.css) (Tailwind: [`tokens/tailwind.preset.js`](../tokens/tailwind.preset.js)). Use the token, never the raw number, so themes, densities and accessibility settings keep working.
+The base layer of AISloop: type, colour, space, shape, materials, motion, icons, controls and accessibility. Every design value here (colour, size, space, radius, duration) exists as a token in [`tokens/tokens.css`](../tokens/tokens.css) (Tailwind: [`tokens/tailwind.preset.js`](../tokens/tailwind.preset.js)). Use the token, never the raw number, so themes, densities and accessibility settings keep working.
 
 These rules apply to any project: web, cross-platform, any framework. Guidance that is only for apps built solely for Apple platforms lives in [`apple-native/`](../apple-native/).
 
@@ -16,6 +16,7 @@ These rules apply to any project: web, cross-platform, any framework. Guidance t
 | [materials.md](materials.md) | Glass (chrome only), opaque fallbacks, shadows |
 | [motion.md](motion.md) | Durations, easing, reduced motion |
 | [icons.md](icons.md) | Icon set (Phosphor), weights, fill for selection, standard actions |
+| [controls.md](controls.md) | Button styles and sizes, switch, segmented control, checkbox, chip |
 | [accessibility.md](accessibility.md) | Contrast targets, hit sizes, focus, user settings |
 
 ## The two registers (D-009)

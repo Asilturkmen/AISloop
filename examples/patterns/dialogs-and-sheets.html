@@ -1,0 +1,782 @@
+<!doctype html>
+<!--
+  Kestrel is a fictional product (a field notebook for wildlife surveyors).
+  This page is the AISloop dialogs-and-sheets example: patterns/dialogs-and-sheets.md.
+  Every surface opens from its control. Query parameters open one on load, for tools that cannot click:
+    ?open=sheet | sheet-valid | sheet-busy | sheet-failed   the "New notebook" sheet in four states
+    ?open=discard      "Discard changes?" over the sheet (dialog >= 700px, action sheet below)
+    ?open=delete       destructive dialog, focus on Cancel
+    ?open=session      the unprompted "Your session ended." dialog
+    ?open=menu         the More menu of a row (opaque: it has a red item)
+    ?open=sort         the Sort menu (glass, check before the current choice)
+    ?open=popover      View options popover (a bottom sheet with Done below 700px)
+  Other: ?theme=light|dark  ?density=compact
+         ?confirm=text   review-board variant: the sheet's trailing action is plain accent text (classic iOS)
+         ?anchor=js      force the script placement of menus and popovers (the fallback)
+  Web features and fallbacks:
+    <dialog>.showModal() and the popover attribute: all current browsers.
+    CSS anchor positioning (Chromium 125+, Safari 26): used when supported; otherwise a small script places
+      the menu or popover (same gap, same flip).
+    @starting-style and transition-behavior: allow-discrete (Chromium 117+, Safari 17.5+, Firefox 129+): fade and
+      rise on open and close; elsewhere the surface appears and disappears at once.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel: Notebooks</title>
+<meta name="description" content="Kestrel is a fictional note-taking app for field researchers. This page is the AISloop dialogs-and-sheets example.">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<!-- Icons: Phosphor Icons (MIT), regular weight, official web package pinned to 2.1.1 -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* AISloop tokens only: no literal colours, type sizes, radii or durations.
+   Raw px appear only for layout proportions (breakpoints) and 1px lines. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh;
+  background: var(--color-bg); color: var(--color-label);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul { margin: 0; }
+button, input, select { font: inherit; letter-spacing: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+i.ph, i.ph-fill { font-size: var(--icon-size); line-height: 1; width: 1em; height: 1em; flex: none; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+html:has(dialog:modal) { overflow: hidden; }
+
+/* ---------- Buttons (controls.md) ---------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  min-height: var(--control-height); padding-inline: var(--space-20);
+  border: 0; border-radius: var(--radius-control);
+  font: var(--text-body); font-weight: var(--text-body-weight-emphasized); letter-spacing: var(--text-body-tracking);
+  white-space: nowrap;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.btn-sm { min-height: var(--control-height-sm); padding-inline: var(--space-12); }
+.btn-lg { min-height: var(--control-height-lg); }
+.btn-primary { background-color: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover { background-color: var(--color-accent-hover); }
+.btn-primary:active { background-color: var(--color-accent-pressed); }
+.btn-grey { background-color: var(--color-bg-tertiary); color: var(--color-label); }
+.btn-destructive { background-color: var(--color-bg-tertiary); color: var(--color-red-text); }
+.btn-grey:hover, .btn-destructive:hover { background-image: linear-gradient(var(--color-fill-hover) 0 0); }
+.btn-grey:active, .btn-destructive:active { background-image: linear-gradient(var(--color-fill-selected) 0 0); }
+.btn:disabled, .btn[aria-disabled="true"]:not(.is-busy) { background: var(--color-fill-tertiary); color: var(--color-label-tertiary); cursor: default; }
+.btn:disabled:hover, .btn[aria-disabled="true"]:not(.is-busy):hover { background: var(--color-fill-tertiary); }
+.btn.is-busy { cursor: default; }
+.btn.is-busy .spinner { border-color: color-mix(in srgb, var(--color-on-accent) 30%, transparent); border-block-start-color: var(--color-on-accent); }
+
+/* Spinner (states.md): the only loop */
+.spinner {
+  display: none; inline-size: var(--icon-size-sm); block-size: var(--icon-size-sm); border-radius: var(--radius-full);
+  border: var(--space-2) solid var(--color-fill); border-block-start-color: var(--color-label-secondary);
+  animation: spin var(--duration-spin) linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: pulse calc(var(--duration-spin) * 2) var(--ease-in-out) infinite; } }
+.btn.is-busy .btn-label { visibility: hidden; }
+.btn.is-busy .spinner { display: block; position: absolute; inset: 0; margin: auto; }
+
+.icon-btn, .bar-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); flex: none;
+  min-width: var(--hit-min); min-height: var(--bar-item-height); padding: 0 var(--space-8);
+  background: none; border: 0; border-radius: var(--radius-control); color: var(--color-label);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.bar-btn { padding-inline: var(--space-12); font: var(--text-body); letter-spacing: var(--text-body-tracking); }
+.icon-btn:hover, .bar-btn:hover { background: var(--color-fill-hover); }
+.icon-btn:active, .bar-btn:active { background: var(--color-fill-selected); }
+/* A trigger keeps its pressed look while its menu or popover is open */
+.icon-btn[aria-expanded="true"], .bar-btn[aria-expanded="true"] { background: var(--color-fill-selected); }
+
+/* ---------- Base screen: a plain list of notebooks ---------- */
+.app-bar {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--material-bar); -webkit-backdrop-filter: var(--material-bar-backdrop); backdrop-filter: var(--material-bar-backdrop);
+  border-bottom: 1px solid var(--color-separator);
+}
+.app-bar-in {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);
+  max-width: var(--width-content-narrow); margin-inline: auto; min-height: var(--bar-height);
+  padding-inline: var(--space-8);
+}
+.brand { display: flex; align-items: center; gap: var(--space-8); padding-inline: var(--space-8); font: var(--text-headline); letter-spacing: var(--text-headline-tracking); }
+.tools { display: flex; align-items: center; gap: var(--space-4); }
+.tools .btn { margin-inline-start: var(--space-8); }
+/* the small action keeps a hit area of --hit-min */
+.btn-sm::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--control-height-sm) - var(--hit-min)) / 2); }
+
+.content { max-width: var(--width-content-narrow); margin-inline: auto; padding: var(--space-24) var(--gutter) var(--space-48); }
+.content h1 { font: var(--text-large-title); letter-spacing: var(--text-large-title-tracking); padding-inline: var(--space-8); margin-bottom: var(--space-16); }
+.rows { list-style: none; padding: 0; }
+.row { position: relative; display: flex; align-items: center; gap: var(--space-4); border-radius: var(--radius-selection); }
+.row::after { content: ""; position: absolute; bottom: 0; inset-inline: calc(var(--pad-row-x) + var(--icon-size) + var(--space-12)) var(--pad-row-x); height: 1px; background: var(--color-separator); }
+.row:last-child::after, .row:hover::after, .row:has(+ .row:hover)::after { opacity: 0; }
+.row:hover { background: var(--color-fill-hover); }
+.row-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-12);
+  min-height: max(var(--row-height-2line), var(--hit-min)); padding: var(--pad-row-y) var(--space-4) var(--pad-row-y) var(--pad-row-x);
+  color: inherit; text-decoration: none; border-radius: var(--radius-selection);
+}
+.row-main > i { color: var(--color-label-secondary); }
+.row-text { display: grid; min-width: 0; }
+.row-title { overflow-wrap: break-word; }
+.row-sub { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); }
+.row-more { margin-inline-end: var(--space-8); }
+.row-main:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+
+/* ---------- Surfaces: shared ---------- */
+dialog {
+  border: 0; padding: 0; color: var(--color-label); background: var(--color-bg-elevated);
+  border-radius: var(--radius-sheet); box-shadow: var(--shadow-overlay);
+  max-width: none; overflow: hidden;
+}
+dialog::backdrop { background: var(--color-scrim); }
+[popover] { color: var(--color-label); border: 0; }
+
+/* Entry: fade and a small rise. Exit: faster, plain fade. Distances follow --motion-scale. */
+dialog, [popover] {
+  --enter-y: calc(var(--space-4) * var(--motion-scale));
+  opacity: 0; transform: translateY(var(--enter-y));
+  transition: opacity var(--duration-medium) var(--ease-in), transform var(--duration-medium) var(--ease-in),
+    overlay var(--duration-medium) allow-discrete, display var(--duration-medium) allow-discrete;
+}
+dialog[open], [popover]:popover-open {
+  opacity: 1; transform: none;
+  transition: opacity var(--duration-medium) var(--ease-out), transform var(--duration-medium) var(--ease-out),
+    overlay var(--duration-medium) allow-discrete, display var(--duration-medium) allow-discrete;
+}
+dialog.sheet, dialog.action-sheet { --enter-y: calc(var(--space-16) * var(--motion-scale)); }
+dialog.sheet[open], dialog.action-sheet[open] {
+  transition: opacity var(--duration-xlong) var(--ease-emphasized), transform var(--duration-xlong) var(--ease-emphasized),
+    overlay var(--duration-xlong) allow-discrete, display var(--duration-xlong) allow-discrete;
+}
+dialog.sheet:not([open]), dialog.action-sheet:not([open]) { transition-duration: var(--duration-medium); }
+@starting-style {
+  dialog[open], [popover]:popover-open { opacity: 0; transform: translateY(var(--enter-y)); }
+}
+dialog::backdrop, [popover]::backdrop {
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--ease-out), overlay var(--duration-medium) allow-discrete, display var(--duration-medium) allow-discrete;
+}
+dialog[open]::backdrop, [popover]:popover-open::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open]::backdrop, [popover]:popover-open::backdrop { opacity: 0; }
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  width: min(100% - 2 * var(--space-24), var(--width-dialog)); padding: var(--pad-panel);
+  max-height: calc(100dvh - 2 * var(--space-16)); overflow: auto; overscroll-behavior: contain;
+}
+.dialog h2 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); text-wrap: balance; overflow-wrap: break-word; }
+.dialog p { margin-top: var(--space-8); font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); }
+.dialog-actions { display: flex; flex-wrap: wrap-reverse; gap: var(--gap-control); margin-top: var(--space-20); }
+/* equal width side by side; a label that does not fit moves the buttons into a stack (most likely on top, Cancel last) */
+.dialog-actions .btn { flex: 1 1 0; min-width: max-content; padding-inline: var(--space-12); }
+
+/* ---------- Sheet ---------- */
+.sheet-grouped { background: var(--color-bg-elevated-grouped); }
+.sheet { width: min(100% - 2 * var(--gutter), var(--width-sheet)); max-height: calc(100dvh - 2 * var(--space-48)); }
+.sheet form { display: flex; flex-direction: column; max-height: inherit; height: 100%; }
+.bar {
+  flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--space-8);
+  min-height: var(--bar-height); padding-inline: var(--space-8);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-short) var(--ease-out);
+}
+.bar.scrolled { border-bottom-color: var(--color-separator); }
+.bar h2 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); text-align: center; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.bar-cancel {
+  justify-self: start; min-height: var(--bar-item-height); min-width: var(--hit-min); padding-inline: var(--space-12);
+  background: none; border: 0; border-radius: var(--radius-control); color: var(--color-label);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+}
+.bar-cancel:hover { background: var(--color-fill-hover); }
+.bar-cancel:active { background: var(--color-fill-selected); }
+.bar-confirm { justify-self: end; margin-inline-end: var(--space-4); }
+/* Review-board variant (?confirm=text): classic iOS, plain accent text in the emphasized weight */
+[data-confirm="text"] .bar-confirm { background: none; color: var(--color-accent-text); min-height: var(--hit-min); padding-inline: var(--space-12); margin-inline-end: 0; }
+[data-confirm="text"] .bar-confirm::after { display: none; }
+[data-confirm="text"] .bar-confirm:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--color-fill-hover); }
+[data-confirm="text"] .bar-confirm:active:not(:disabled):not([aria-disabled="true"]) { background: var(--color-fill-selected); }
+[data-confirm="text"] .bar-confirm:disabled, [data-confirm="text"] .bar-confirm[aria-disabled="true"] { background: none; color: var(--color-label-tertiary); }
+
+.sheet-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--pad-panel); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap-group); }
+
+.form-error {
+  display: flex; align-items: flex-start; gap: var(--space-12);
+  padding: var(--pad-group); background: var(--color-bg-elevated-grouped-item); border-radius: var(--radius-lg);
+  font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking);
+}
+.form-error i { color: var(--color-red-text); margin-top: calc((var(--text-subheadline-leading) - var(--icon-size)) / 2); }
+.form-error p { color: var(--color-label); min-width: 0; overflow-wrap: break-word; }
+
+.card { background: var(--color-bg-tertiary); border-radius: var(--radius-group); }
+.sheet-grouped .card { background: var(--color-bg-elevated-grouped-item); }
+.over-sheet::backdrop { background: none; }
+[aria-busy="true"] .sheet-body { pointer-events: none; }
+.group-foot { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); padding: var(--space-8) var(--pad-row-x) 0; }
+.frow {
+  position: relative; display: flex; align-items: center; gap: var(--space-12);
+  min-height: max(var(--row-height), var(--hit-min)); padding: calc((var(--row-height) - var(--control-height)) / 2) var(--pad-row-x);
+  cursor: text;
+}
+.frow + .frow::before { content: ""; position: absolute; top: 0; inset-inline: var(--pad-row-x) 0; height: 1px; background: var(--color-separator); }
+.card > .frow:first-child { border-start-start-radius: var(--radius-group); border-start-end-radius: var(--radius-group); }
+.card > .frow:last-child { border-end-start-radius: var(--radius-group); border-end-end-radius: var(--radius-group); }
+.frow:has(:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.frow :focus-visible { outline: none; }
+.frow-label { flex: 0 0 5.5rem; max-width: 40%; overflow-wrap: break-word; }
+.frow input[type="text"], .frow select {
+  flex: 1; min-width: 0; min-height: var(--control-height); padding: 0; background: none; border: 0; border-radius: 0;
+  font: var(--text-body); font-size: var(--text-field-size); letter-spacing: var(--text-body-tracking); color: var(--color-label); text-align: start;
+}
+.frow input::placeholder { color: var(--color-label-secondary); opacity: 1; }
+.frow select { -webkit-appearance: none; appearance: none; cursor: pointer; padding-inline-end: var(--icon-size-sm); text-overflow: ellipsis; }
+.frow select option { color: initial; }
+.frow .caret { position: absolute; inset-inline-end: var(--pad-row-x); color: var(--color-label-secondary); font-size: var(--icon-size-sm); pointer-events: none; }
+.frow-switch { cursor: pointer; }
+.frow-switch .frow-label { flex: 1 1 0; max-width: none; }
+
+/* Switch: accent only when on (as in the foundations example) */
+.switch {
+  -webkit-appearance: none; appearance: none; margin: 0; flex: none; cursor: pointer;
+  --knob-w: calc(var(--switch-width) * 0.55);
+  position: relative; width: var(--switch-width); height: var(--switch-height);
+  border-radius: var(--radius-full); background: var(--color-control-track);
+  transition: background-color var(--duration-medium) var(--ease-out);
+}
+.switch::after {
+  content: ""; position: absolute; top: var(--space-2); left: var(--space-2);
+  width: var(--knob-w); height: calc(var(--switch-height) - var(--space-4));
+  border-radius: var(--radius-full); background: var(--color-on-accent); box-shadow: var(--shadow-raised);
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+.switch:checked { background: var(--color-accent); }
+.switch:checked::after { transform: translateX(calc(var(--switch-width) - var(--knob-w) - var(--space-4))); }
+
+/* Segmented control (controls.md) */
+.segmented { display: flex; padding: var(--space-2); gap: var(--space-2); background: var(--color-control-track); border-radius: var(--radius-control); border: 0; margin: 0; min-width: 0; }
+.segmented label { position: relative; flex: 1; display: grid; place-items: center; min-height: calc(var(--control-height-sm) - var(--space-4)); padding-inline: var(--space-12); border-radius: var(--radius-control); font: var(--text-callout); letter-spacing: var(--text-callout-tracking); color: var(--color-label); cursor: pointer; transition: background-color var(--duration-short) var(--ease-out); white-space: nowrap; }
+.segmented input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segmented label:has(input:checked) { background: var(--color-control-thumb); box-shadow: var(--shadow-control-thumb); font-weight: var(--text-callout-weight-emphasized); }
+.segmented label:has(input:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+
+/* ---------- Action sheet (phones) ---------- */
+.action-sheet { padding: var(--pad-panel) var(--pad-panel) calc(var(--pad-panel) + env(safe-area-inset-bottom)); }
+.action-sheet .as-title { text-align: center; font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); margin-bottom: var(--space-12); }
+.as-actions { display: grid; gap: var(--space-8); }
+.as-actions .btn:last-child { margin-top: var(--space-8); }
+
+/* ---------- Menus and popovers ---------- */
+.anchored { --gap: var(--space-4); --edge: var(--space-8); position: fixed; inset: auto; margin: 0; max-height: calc(100dvh - 2 * var(--edge)); overflow: auto; overscroll-behavior: contain; }
+html[data-anchor="js"] .anchored { top: 0; left: 0; }
+@supports (position-anchor: --pop-anchor) {
+  html[data-anchor="css"] .anchored {
+    position-anchor: --pop-anchor;
+    top: anchor(bottom); margin-top: var(--gap); left: anchor(left);
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  html[data-anchor="css"] .anchored[data-align="end"] { left: auto; right: anchor(right); }
+}
+.menu {
+  --enter-y: calc(var(--space-4) * var(--motion-scale) * -1);
+  min-width: 12.5rem; max-width: min(20rem, 100vw - 2 * var(--space-16)); padding: var(--space-4);
+  background: var(--material-menu); -webkit-backdrop-filter: var(--material-menu-backdrop); backdrop-filter: var(--material-menu-backdrop);
+  border-radius: var(--radius-menu); box-shadow: var(--shadow-overlay);
+}
+/* a menu with a red item is opaque, where red text is verified (materials.md) */
+.menu.opaque { background: var(--color-bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu:focus-visible { outline: none; }
+.menu hr { border: 0; height: 1px; margin: var(--space-4) 0; background: var(--color-separator); }
+.menu [role^="menuitem"] {
+  display: flex; align-items: center; gap: var(--space-12); width: 100%; text-align: start;
+  min-height: var(--row-height-menu); padding: 0 var(--pad-row-x);
+  background: none; border: 0; color: var(--color-label);
+  border-radius: max(calc(var(--radius-menu) - var(--space-4)), var(--radius-min));
+  font: var(--text-body); letter-spacing: var(--text-body-tracking); overflow-wrap: break-word;
+}
+/* one highlight for pointer and arrow keys: hover moves focus */
+.menu [role^="menuitem"]:focus, .menu [role^="menuitem"]:active { background: var(--color-fill-selected); outline: none; }
+.menu.opaque [role^="menuitem"]:focus, .menu.opaque [role^="menuitem"]:active { background: var(--color-bg-tertiary); }
+.menu [role^="menuitem"]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.menu [aria-disabled="true"] { color: var(--color-label-tertiary); cursor: default; }
+.menu .destructive { color: var(--color-red-text); }
+.menu [role="menuitemradio"] .check { visibility: hidden; }
+.menu [role="menuitemradio"][aria-checked="true"] .check { visibility: visible; }
+
+.popover {
+  --enter-y: calc(var(--space-4) * var(--motion-scale) * -1);
+  width: 20rem; max-width: calc(100vw - 2 * var(--space-16)); min-width: 15rem; max-height: min(50dvh, 100dvh - 2 * var(--space-16));
+  padding: var(--pad-group); background: var(--color-bg-elevated);
+  border-radius: var(--radius-popover); box-shadow: var(--shadow-floating);
+}
+.pop-bar { display: none; }
+.pop-body { display: grid; gap: var(--space-16); }
+.pop-field { display: grid; gap: var(--space-8); border: 0; margin: 0; padding: 0; min-width: 0; }
+.pop-field legend { padding: 0; margin-bottom: var(--space-8); font: var(--text-footnote); font-weight: var(--text-footnote-weight-emphasized); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 699.98px) {
+  .brand span, .bar-btn span { display: none; }
+  .bar-btn { padding-inline: var(--space-8); }
+  .content h1 { margin-bottom: var(--space-8); }
+  .sheet, .action-sheet {
+    width: 100%; max-height: calc(100dvh - var(--space-40)); margin: auto 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+  .sheet { --enter-y: calc(100% * var(--motion-scale)); height: calc(100dvh - var(--space-40)); padding-bottom: env(safe-area-inset-bottom); }
+  .action-sheet { --enter-y: calc(100% * var(--motion-scale)); }
+  .sheet-body { overscroll-behavior: contain; }
+  html[data-anchor] .popover.anchored {
+    inset: auto 0 0 0; margin: 0; width: 100%; max-width: none; min-width: 0; max-height: calc(100dvh - var(--space-40));
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; padding: 0 0 env(safe-area-inset-bottom); box-shadow: var(--shadow-overlay);
+    position-try-fallbacks: none; --enter-y: calc(100% * var(--motion-scale)); background: var(--color-bg-elevated);
+  }
+  .popover .pop-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: var(--bar-height); padding-inline: var(--space-8); }
+  .pop-bar h2 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); text-align: center; }
+  .pop-bar .bar-done { justify-self: end; }
+  .pop-body { padding: var(--space-8) var(--pad-panel) var(--pad-panel); }
+  .popover::backdrop { background: var(--color-scrim); }
+}
+@media (min-width: 700px) {
+  .popover::backdrop { background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .btn, .switch, .switch::after { transition-duration: var(--duration-micro); }
+}
+</style>
+</head>
+<body>
+<p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+
+<header class="app-bar">
+  <div class="app-bar-in">
+    <p class="brand"><i class="ph ph-bird" aria-hidden="true"></i><span>Kestrel</span></p>
+    <div class="tools">
+      <button class="bar-btn" id="view-btn" type="button" popovertarget="pop-view" aria-haspopup="dialog" aria-expanded="false" aria-label="View options"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i><span>View</span></button>
+      <button class="bar-btn" id="sort-btn" type="button" popovertarget="menu-sort" aria-haspopup="menu" aria-expanded="false" aria-label="Sort"><i class="ph ph-arrows-down-up" aria-hidden="true"></i><span>Sort</span></button>
+      <button class="btn btn-primary btn-sm" id="new-btn" type="button" aria-haspopup="dialog">New notebook</button>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <h1>Notebooks</h1>
+  <ul class="rows" id="rows" aria-label="Notebooks"></ul>
+</main>
+
+<!-- Menus and popovers -->
+<div class="menu anchored opaque" id="menu-row" popover role="menu" aria-label="Notebook actions" tabindex="-1" data-align="end">
+  <button type="button" role="menuitem" data-act="rename"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Rename…</button>
+  <button type="button" role="menuitem" data-act="move"><i class="ph ph-folder-simple" aria-hidden="true"></i>Move to…</button>
+  <button type="button" role="menuitem" data-act="duplicate"><i class="ph ph-copy" aria-hidden="true"></i>Duplicate</button>
+  <hr role="separator">
+  <button type="button" role="menuitem" class="destructive" data-act="delete"><i class="ph ph-trash" aria-hidden="true"></i>Delete…</button>
+</div>
+
+<div class="menu anchored" id="menu-sort" popover role="menu" aria-label="Sort by" tabindex="-1" data-align="start">
+  <button type="button" role="menuitemradio" aria-checked="true" data-sort="edited"><i class="ph ph-check check" aria-hidden="true"></i>Date edited</button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-sort="name"><i class="ph ph-check check" aria-hidden="true"></i>Name</button>
+  <button type="button" role="menuitemradio" aria-checked="false" data-sort="notes"><i class="ph ph-check check" aria-hidden="true"></i>Number of notes</button>
+</div>
+
+<div class="popover anchored" id="pop-view" popover role="dialog" aria-labelledby="pop-view-title" data-align="start">
+  <div class="pop-bar"><span></span><h2 id="pop-view-title">View options</h2><button class="bar-cancel bar-done" id="pop-done" type="button">Done</button></div>
+  <div class="pop-body">
+    <fieldset class="pop-field">
+      <legend>Details</legend>
+      <div class="segmented" role="radiogroup" aria-label="Details">
+        <label><input type="radio" name="details" value="full" checked>Full</label>
+        <label><input type="radio" name="details" value="short">Short</label>
+      </div>
+    </fieldset>
+    <div class="card"><label class="frow frow-switch"><span class="frow-label">Show photos</span><input class="switch" id="opt-photos" type="checkbox" role="switch" checked></label></div>
+  </div>
+</div>
+
+<!-- Sheet -->
+<dialog class="sheet sheet-grouped" id="sheet" aria-labelledby="sheet-title">
+  <form id="sheet-form" method="dialog" novalidate>
+    <header class="bar" id="sheet-bar">
+      <button type="button" class="bar-cancel" id="sheet-cancel">Cancel</button>
+      <h2 id="sheet-title">New notebook</h2>
+      <button type="submit" class="btn btn-primary btn-sm bar-confirm" id="sheet-confirm" aria-disabled="true"><span class="btn-label" id="sheet-confirm-label">Create</span><span class="spinner" aria-hidden="true"></span></button>
+    </header>
+    <div class="sheet-body" id="sheet-body">
+      <div class="form-error" id="sheet-error" role="alert" hidden><i class="ph ph-warning-circle" aria-hidden="true"></i><p id="sheet-error-text"></p></div>
+      <section>
+        <div class="card">
+          <label class="frow"><span class="frow-label">Name</span><input id="f-name" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" maxlength="60" placeholder="Moorland 2026" autofocus></label>
+          <label class="frow" id="r-type"><span class="frow-label">Type</span>
+            <select id="f-type">
+              <option value="general">General survey</option>
+              <option value="transect">Transect</option>
+              <option value="point">Point count</option>
+              <option value="nest">Nest watch</option>
+            </select>
+            <i class="ph ph-caret-up-down caret" aria-hidden="true"></i>
+          </label>
+        </div>
+      </section>
+      <section id="g-share">
+        <div class="card"><label class="frow frow-switch"><span class="frow-label">Share with team</span><input class="switch" id="f-share" type="checkbox" role="switch" aria-describedby="share-foot"></label></div>
+        <p class="group-foot" id="share-foot">Team members can read and add notes.</p>
+      </section>
+    </div>
+  </form>
+</dialog>
+
+<!-- Discard: a dialog on desktop, an action sheet below 700px -->
+<dialog class="dialog over-sheet" id="dlg-discard" role="alertdialog" aria-labelledby="dd-title" aria-describedby="dd-msg">
+  <h2 id="dd-title">Discard changes?</h2>
+  <p id="dd-msg">What you typed won’t be saved.</p>
+  <form method="dialog" class="dialog-actions">
+    <button value="keep" class="btn btn-grey" autofocus>Keep editing</button>
+    <button value="discard" class="btn btn-destructive">Discard changes</button>
+  </form>
+</dialog>
+<dialog class="action-sheet over-sheet" id="as-discard" role="alertdialog" aria-label="Discard changes?" aria-describedby="as-title">
+  <p class="as-title" id="as-title">What you typed won’t be saved.</p>
+  <form method="dialog" class="as-actions">
+    <button value="discard" class="btn btn-destructive btn-lg">Discard changes</button>
+    <button value="keep" class="btn btn-grey btn-lg" autofocus>Keep editing</button>
+  </form>
+</dialog>
+
+<!-- Delete: destructive, focus starts on Cancel -->
+<dialog class="dialog" id="dlg-delete" role="alertdialog" aria-labelledby="del-title" aria-describedby="del-msg">
+  <h2 id="del-title">Delete “Moorland 2026”?</h2>
+  <p id="del-msg">The notebook and its 214 notes are deleted for everyone it is shared with. This can’t be undone.</p>
+  <form method="dialog" class="dialog-actions">
+    <button value="cancel" class="btn btn-grey" autofocus>Cancel</button>
+    <button value="delete" class="btn btn-destructive">Delete notebook</button>
+  </form>
+</dialog>
+
+<!-- Session: raised by the app, one decision -->
+<dialog class="dialog" id="dlg-session" role="alertdialog" aria-labelledby="ses-title" aria-describedby="ses-msg">
+  <h2 id="ses-title">Your session ended.</h2>
+  <p id="ses-msg">Sign in again to keep working. Notes you wrote on this device are safe.</p>
+  <form method="dialog" class="dialog-actions">
+    <button value="signin" class="btn btn-primary" autofocus>Sign in</button>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  var t = params.get('theme'); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+  if (params.get('density') === 'compact') root.setAttribute('data-density', 'compact');
+  if (params.get('confirm') === 'text') root.setAttribute('data-confirm', 'text');
+  var supportsAnchor = !!(window.CSS && CSS.supports && CSS.supports('anchor-name', '--a')) && params.get('anchor') !== 'js';
+  root.setAttribute('data-anchor', supportsAnchor ? 'css' : 'js');
+
+  var $ = function (id) { return document.getElementById(id); };
+  var mqPhone = matchMedia('(max-width: 699.98px)');
+  var statusEl = $('status');
+  function say(msg) { statusEl.textContent = ''; setTimeout(function () { statusEl.textContent = msg; }, 50); }
+
+  /* ---------- Data ---------- */
+  var books = [
+    { id: 'moorland-2026', title: 'Moorland 2026', notes: 214, photos: 86, edited: 'Today', ts: 9 },
+    { id: 'coast-path-transects', title: 'Coast path transects', notes: 63, photos: 41, edited: 'Yesterday', ts: 8 },
+    { id: 'wetland-survey', title: 'Wetland survey', notes: 38, photos: 12, edited: '14 Nov', ts: 7 },
+    { id: 'hen-harrier-roost-watch', title: 'Hen harrier roost watch', notes: 27, photos: 9, edited: '6 Nov', ts: 6 },
+    { id: 'upland-pipit-counts', title: 'Upland pipit counts', notes: 52, photos: 31, edited: '29 Oct', ts: 5 },
+    { id: 'camera-trap-cards', title: 'Camera trap cards, ridge east', notes: 19, photos: 140, edited: '17 Oct', ts: 4 },
+    { id: 'coastal-cliff-transects', title: 'Coastal cliff transects, spring season, repeated after the storm', notes: 71, photos: 55, edited: '2 Oct', ts: 3 },
+    { id: 'winter-thrush-roost', title: 'Winter thrush roost', notes: 11, photos: 4, edited: '24 Sep', ts: 2 }
+  ];
+  var view = { sort: 'edited', details: 'full', photos: true };
+  var nextTs = 10;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function find(id) { for (var i = 0; i < books.length; i++) if (books[i].id === id) return books[i]; return null; }
+  function sorted() {
+    var a = books.slice();
+    if (view.sort === 'name') a.sort(function (x, y) { return x.title.localeCompare(y.title); });
+    else if (view.sort === 'notes') a.sort(function (x, y) { return y.notes - x.notes; });
+    else a.sort(function (x, y) { return y.ts - x.ts; });
+    return a;
+  }
+  function sub(b) {
+    if (view.details === 'short') return b.notes + ' notes';
+    return b.notes + ' notes' + (view.photos ? ' · ' + b.photos + ' photos' : '') + ' · ' + (b.edited === 'Today' || b.edited === 'Yesterday' ? 'Edited ' + b.edited.toLowerCase() : 'Edited ' + b.edited);
+  }
+  var rowsEl = $('rows');
+  function renderRows() {
+    rowsEl.innerHTML = sorted().map(function (b) {
+      return '<li class="row" data-id="' + b.id + '">' +
+        '<a class="row-main" href="#' + b.id + '"><i class="ph ph-notebook" aria-hidden="true"></i><span class="row-text"><span class="row-title">' + esc(b.title) + '</span><span class="row-sub">' + sub(b) + '</span></span></a>' +
+        '<button class="icon-btn row-more" type="button" popovertarget="menu-row" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ' + esc(b.title) + '" data-id="' + b.id + '"><i class="ph ph-dots-three" aria-hidden="true"></i></button></li>';
+    }).join('');
+  }
+  rowsEl.addEventListener('click', function (e) { if (e.target.closest('.row-main')) e.preventDefault(); });
+  renderRows();
+  function moreBtn(id) { return rowsEl.querySelector('.row-more[data-id="' + id + '"]'); }
+
+  /* ---------- Menus and popovers ---------- */
+  var menuRow = $('menu-row'), menuSort = $('menu-sort'), popView = $('pop-view');
+  var viaKey = false, openLast = false;
+
+  function placeJS(el, trigger) { /* fallback where CSS anchor positioning is missing */
+    var cs = getComputedStyle(el), gap = parseFloat(cs.getPropertyValue('--gap')) || 0, edge = parseFloat(cs.getPropertyValue('--edge')) || 0;
+    var r = trigger.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var vw = root.clientWidth, vh = window.innerHeight;
+    var below = vh - r.bottom - gap - edge, above = r.top - gap - edge;
+    var top = (h <= below || below >= above) ? r.bottom + gap : r.top - gap - h;
+    var left = el.dataset.align === 'end' ? r.right - w : r.left;
+    if (left + w > vw - edge) left = r.right - w;
+    left = Math.max(edge, Math.min(left, vw - edge - w));
+    top = Math.max(edge, Math.min(top, vh - edge - h));
+    el.style.top = top + 'px'; el.style.left = left + 'px';
+  }
+  function items(el) { return Array.prototype.slice.call(el.querySelectorAll('[role^="menuitem"]:not([aria-disabled="true"])')); }
+
+  [menuRow, menuSort, popView].forEach(function (el) {
+    el.addEventListener('beforetoggle', function (e) {
+      if (e.newState !== 'open') return;
+      if (el._trigger) el._trigger.style.anchorName = '--pop-anchor';
+      if (!supportsAnchor) el.style.visibility = 'hidden';
+    });
+    el.addEventListener('toggle', function (e) {
+      var tr = el._trigger;
+      if (e.newState === 'open') {
+        if (tr) tr.setAttribute('aria-expanded', 'true');
+        if (!supportsAnchor && tr) { placeJS(el, tr); el.style.visibility = ''; }
+        if (el.getAttribute('role') === 'menu') {
+          var li = items(el), first = openLast ? li[li.length - 1] : (viaKey ? li[0] : (el.querySelector('[aria-checked="true"]') || li[0])); openLast = false;
+          if (viaKey && first) first.focus(); else el.focus({ preventScroll: true });
+        } else if (viaKey) { var c = el.querySelector('input'); if (c) c.focus(); }
+      } else if (tr) { tr.setAttribute('aria-expanded', 'false'); tr.style.anchorName = ''; }
+    });
+  });
+
+  /* Invokers use the popovertarget attribute, so the browser toggles them and light dismiss does not reopen them */
+  document.addEventListener('click', function (e) {
+    var tr = e.target.closest('[popovertarget]'); if (!tr) return;
+    var el = $(tr.getAttribute('popovertarget'));
+    viaKey = e.detail === 0;
+    el._trigger = tr;
+    if (el === menuRow) menuRow.dataset.id = tr.dataset.id;
+  }, true);
+
+  function hidePop(el, returnFocus) {
+    var tr = el._trigger;
+    if (el.matches(':popover-open')) el.hidePopover();
+    if (returnFocus && tr && tr.isConnected) tr.focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var tr = e.target.closest && e.target.closest('[aria-haspopup="menu"][popovertarget]');
+    if (!tr || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    var el = $(tr.getAttribute('popovertarget')); if (el.matches(':popover-open')) return;
+    e.preventDefault(); viaKey = true; openLast = e.key === 'ArrowUp'; el._trigger = tr; if (el === menuRow) menuRow.dataset.id = tr.dataset.id; el.showPopover();
+  });
+  var typeBuf = '', typeTimer = null;
+  function menuKeys(el) {
+    el.addEventListener('keydown', function (e) {
+      var list = items(el), i = list.indexOf(document.activeElement), k = e.key, to = null;
+      if (k === 'ArrowDown') to = i < 0 ? 0 : (i + 1) % list.length;
+      else if (k === 'ArrowUp') to = i < 0 ? list.length - 1 : (i - 1 + list.length) % list.length;
+      else if (k === 'Home') to = 0;
+      else if (k === 'End') to = list.length - 1;
+      else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); hidePop(el, true); return; }
+      else if (k === 'Tab') { hidePop(el, true); return; }
+      else if (k.length === 1 && /\S/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typeBuf += k.toLowerCase(); clearTimeout(typeTimer); typeTimer = setTimeout(function () { typeBuf = ''; }, 700);
+        var order = list.slice(i + 1).concat(list.slice(0, i + 1));
+        var hit = order.filter(function (b) { return b.textContent.trim().toLowerCase().indexOf(typeBuf) === 0; })[0];
+        if (hit) { e.preventDefault(); hit.focus(); }
+        return;
+      }
+      if (to !== null) { e.preventDefault(); list[to].focus(); }
+    });
+    el.addEventListener('mouseover', function (e) {
+      var b = e.target.closest('[role^="menuitem"]'); if (b && b !== document.activeElement && b.getAttribute('aria-disabled') !== 'true') b.focus({ preventScroll: true });
+    });
+  }
+  menuKeys(menuRow); menuKeys(menuSort);
+
+  menuSort.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sort]'); if (!b) return;
+    view.sort = b.dataset.sort;
+    Array.prototype.forEach.call(menuSort.querySelectorAll('[data-sort]'), function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    renderRows(); hidePop(menuSort, true); say('Sorted by ' + b.textContent.trim().toLowerCase());
+  });
+  menuRow.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var id = menuRow.dataset.id, tr = menuRow._trigger, act = b.dataset.act;
+    hidePop(menuRow, false);
+    if (act === 'rename') openSheet('rename', find(id), tr);
+    else if (act === 'delete') openDelete(find(id), tr);
+    else if (act === 'duplicate') {
+      var src = find(id), copy = { id: src.id + '-copy-' + nextTs, title: src.title + ' copy', notes: src.notes, photos: src.photos, edited: 'Today', ts: nextTs++ };
+      books.push(copy); renderRows(); var again = moreBtn(id); if (again) again.focus(); say('Duplicated ' + src.title);
+    } else { var back = moreBtn(id); if (back) back.focus(); say('Move to is not part of this example'); }
+  });
+
+  /* View options popover: controls apply at once */
+  Array.prototype.forEach.call(popView.querySelectorAll('input[name="details"]'), function (r) {
+    r.addEventListener('change', function () { view.details = r.value; renderRows(); });
+  });
+  $('opt-photos').addEventListener('change', function (e) { view.photos = e.target.checked; renderRows(); });
+  $('pop-done').addEventListener('click', function () { hidePop(popView, true); });
+
+  /* ---------- Modal dialogs: focus return and scrim ---------- */
+  function openModal(d, opener) { d._opener = opener || null; d.returnValue = ''; d.showModal(); }
+  function outside(d, e) { var r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; }
+  Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
+    d.addEventListener('close', function () { var o = d._opener; if (o && o.isConnected) o.focus(); });
+  });
+
+  /* Session: raised by the app, one decision; Esc has nothing to cancel to, and the scrim does nothing */
+  var dlgSession = $('dlg-session');
+  dlgSession.addEventListener('cancel', function (e) { e.preventDefault(); });
+  /* the browser may close a modal on Esc without a cancel event it lets us stop (no user activation yet): reopen it */
+  dlgSession.addEventListener('close', function () { if (dlgSession.returnValue !== 'signin') dlgSession.showModal(); });
+
+  /* Delete: scrim does nothing; Esc is Cancel */
+  var dlgDelete = $('dlg-delete');
+  function openDelete(b, opener) {
+    dlgDelete._book = b;
+    $('del-title').textContent = 'Delete “' + b.title + '”?';
+    $('del-msg').textContent = 'The notebook and its ' + b.notes + ' notes are deleted for everyone it is shared with. This can’t be undone.';
+    openModal(dlgDelete, opener);
+  }
+  dlgDelete.addEventListener('close', function () {
+    if (dlgDelete.returnValue !== 'delete') return;
+    var b = dlgDelete._book, order = sorted(), idx = order.indexOf(b);
+    books.splice(books.indexOf(b), 1); renderRows();
+    var next = order[idx + 1] || order[idx - 1], btn = next && moreBtn(next.id);
+    (btn || $('new-btn')).focus(); say('Deleted ' + b.title);
+  });
+
+  /* ---------- Sheet ---------- */
+  var sheet = $('sheet'), form = $('sheet-form'), nameEl = $('f-name'), typeEl = $('f-type'), shareEl = $('f-share');
+  var confirmBtn = $('sheet-confirm'), bar = $('sheet-bar'), body = $('sheet-body'), errBox = $('sheet-error');
+  var S = { mode: 'new', book: null, busy: false, timer: null, skipPop: false };
+
+  function sheetValid() {
+    var n = nameEl.value.trim();
+    return S.mode === 'rename' ? !!n && n !== S.book.title : !!n;
+  }
+  function sheetDirty() {
+    if (S.mode === 'rename') return nameEl.value.trim() !== S.book.title;
+    return nameEl.value.trim() !== '' || typeEl.value !== 'general' || shareEl.checked;
+  }
+  function syncConfirm() {
+    if (S.busy || !sheetValid()) confirmBtn.setAttribute('aria-disabled', 'true'); else confirmBtn.removeAttribute('aria-disabled');
+  }
+  function showError(msg) {
+    if (!msg) { errBox.hidden = true; return; }
+    $('sheet-error-text').textContent = msg; errBox.hidden = false; body.scrollTop = 0;
+  }
+  function setBusy(on) {
+    S.busy = on;
+    confirmBtn.classList.toggle('is-busy', on);
+    if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+    $('sheet-confirm-label').textContent = S.mode === 'rename' ? 'Save' : 'Create';
+    if (on) confirmBtn.setAttribute('aria-label', 'Saving…'); else confirmBtn.removeAttribute('aria-label');
+    syncConfirm();
+  }
+
+  function openSheet(mode, book, opener) {
+    S.mode = mode; S.book = book || null; clearTimeout(S.timer); setBusy(false); showError('');
+    var rename = mode === 'rename';
+    $('sheet-title').textContent = rename ? 'Rename notebook' : 'New notebook';
+    $('sheet-confirm-label').textContent = rename ? 'Save' : 'Create';
+    nameEl.value = rename ? book.title : ''; typeEl.value = 'general'; shareEl.checked = false;
+    $('r-type').hidden = rename; $('g-share').hidden = rename;
+    body.scrollTop = 0; bar.classList.remove('scrolled');
+    syncConfirm();
+    S.pushed = mqPhone.matches; if (S.pushed) history.pushState({ sheet: 1 }, '');
+    openModal(sheet, opener);
+    if (rename) nameEl.select();
+  }
+  function closeSheet() {
+    clearTimeout(S.timer); S.busy = false; S.closing = true;
+    sheet.close();
+  }
+  sheet.addEventListener('close', function () {
+    var forced = !S.closing; S.closing = false;
+    if (forced && sheetDirty()) { sheet.showModal(); openDiscard(); return; } /* Esc that could not be cancelled */
+    if (S.pushed && history.state && history.state.sheet && !S.fromPop) { S.skipPop = true; history.back(); }
+    S.fromPop = false; S.pushed = false;
+  });
+  function openDiscard() {
+    var d = mqPhone.matches ? $('as-discard') : $('dlg-discard');
+    d._opener = document.activeElement && sheet.contains(document.activeElement) ? document.activeElement : $('sheet-cancel');
+    d.returnValue = ''; d.showModal();
+  }
+  function requestCancel() {
+    if (S.busy) { clearTimeout(S.timer); setBusy(false); }
+    if (!sheetDirty()) closeSheet(); else openDiscard();
+  }
+  ['dlg-discard', 'as-discard'].forEach(function (id) {
+    var d = $(id);
+    d.addEventListener('close', function () { if (d.returnValue === 'discard') closeSheet(); });
+  });
+
+  $('sheet-cancel').addEventListener('click', requestCancel);
+  sheet.addEventListener('cancel', function (e) { e.preventDefault(); requestCancel(); });           /* Esc */
+  sheet.addEventListener('click', function (e) { if (e.target === sheet && outside(sheet, e)) requestCancel(); }); /* scrim */
+  window.addEventListener('popstate', function () {
+    if (S.skipPop) { S.skipPop = false; return; }
+    if (sheet.open && S.pushed) { if (sheetDirty()) { history.pushState({ sheet: 1 }, ''); openDiscard(); } else { S.fromPop = true; S.closing = true; sheet.close(); } }
+  });
+  body.addEventListener('scroll', function () { bar.classList.toggle('scrolled', body.scrollTop > 0); });
+  ['beforeinput', 'keydown'].forEach(function (ev) { body.addEventListener(ev, function (e) { if (S.busy && (ev === 'beforeinput' || (e.key !== 'Tab' && e.key !== 'Escape'))) e.preventDefault(); }); });
+  [nameEl, typeEl, shareEl].forEach(function (el) { el.addEventListener('input', function () { showError(''); syncConfirm(); }); el.addEventListener('change', syncConfirm); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (S.busy) return;
+    if (!sheetValid()) { nameEl.focus(); return; }
+    var name = nameEl.value.trim(); showError(''); setBusy(true);
+    S.timer = setTimeout(function () {
+      var dup = books.some(function (b) { return b !== S.book && b.title.toLowerCase() === name.toLowerCase(); });
+      if (dup) { setBusy(false); showError('A notebook named “' + name + '” already exists. Choose a different name.'); nameEl.focus(); return; }
+      if (S.mode === 'rename') { S.book.title = name; S.book.ts = nextTs++; S.book.edited = 'Today'; }
+      else books.push({ id: 'nb-' + nextTs, title: name, notes: 0, photos: 0, edited: 'Today', ts: nextTs++ });
+      renderRows(); closeSheet(); say(S.mode === 'rename' ? 'Renamed to ' + name : 'Created ' + name);
+    }, 1400);
+  });
+
+  $('new-btn').addEventListener('click', function () { openSheet('new', null, $('new-btn')); });
+
+  /* ---------- Open on load (for tools that cannot click) ---------- */
+  function boot() {
+    var o = params.get('open'); if (!o) return;
+    var firstMore = rowsEl.querySelector('.row-more');
+    function fill() { nameEl.value = 'Dunlin estuary count'; syncConfirm(); }
+    function pop(el, tr) { viaKey = false; el._trigger = tr; if (el === menuRow) menuRow.dataset.id = tr.dataset.id; el.showPopover(); }
+    if (o === 'sheet') openSheet('new');
+    else if (o === 'sheet-valid') { openSheet('new'); fill(); }
+    else if (o === 'sheet-busy') { openSheet('new'); fill(); setBusy(true); }
+    else if (o === 'sheet-failed') { openSheet('new'); fill(); showError('Couldn’t reach Kestrel. Check your connection and try again.'); }
+    else if (o === 'discard') { openSheet('new'); fill(); openDiscard(); }
+    else if (o === 'delete') openDelete(find('moorland-2026'), null);
+    else if (o === 'session') openModal(dlgSession, null);
+    else if (o === 'menu') pop(menuRow, firstMore);
+    else if (o === 'sort') pop(menuSort, $('sort-btn'));
+    else if (o === 'popover') pop(popView, $('view-btn'));
+  }
+  window.addEventListener('load', function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot); });
+})();
+</script>
+</body>
+</html>

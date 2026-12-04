@@ -1,0 +1,876 @@
+<!doctype html>
+<!--
+  Kestrel is a fictional product (a field notebook for wildlife surveyors).
+  This page is the AISloop forms and sign-in example: patterns/forms.md.
+  Query parameters:
+    ?view=signin (default) | signup | reset | code | site | observer | sites
+    &state=error|busy (signin)   &state=sent (reset)   &state=resend (code: resend link already offered)
+    &state=errors (site)         &state=invalid (observer)
+    ?fields=rect     stacked fields and their buttons use --radius-lg instead of the density's capsule
+    ?theme=light|dark   ?density=compact   (the sign-in family stays comfortable)
+    &email=, &added=, &grid=   carry values between views (reset, code, sites)
+  Demo logic: the password "moorland-2026" signs in, any other shows the wrong-details error;
+  the code "123456" verifies. Nothing is sent anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel: Sign in</title>
+<meta name="description" content="Kestrel is a fictional field notebook for wildlife surveyors. This page is the AISloop forms and sign-in example.">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<!-- Icons: Phosphor Icons (MIT), regular weight, official web package pinned to 2.1.1 -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/* AISloop tokens only: no literal colours, type sizes, radii or durations.
+   Raw px/rem appear only for layout proportions (narrow field widths, breakpoints, container query). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh;
+  background: var(--color-bg); color: var(--color-label);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+body[data-surface="grouped"] { background: var(--color-bg-grouped); }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--color-accent-text); }
+[hidden] { display: none !important; }
+i.ph, i.ph-fill { font-size: var(--icon-size); line-height: 1; flex: none; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+html:has(dialog:modal) { overflow: hidden; }
+
+/* The radius of stacked fields and their buttons. Comfortable: a capsule; compact: 8px.
+   ?fields=rect swaps it for --radius-lg. Declared where the tokens are in force, so the
+   sign-in family (always comfortable) computes its own. */
+.form, .auth { --form-radius: min(var(--radius-control), calc(var(--control-height) / 2)); --field-gap: var(--space-24); }
+:root[data-density="compact"] .page .form { --field-gap: var(--space-16); }
+:root[data-fields="rect"] :is(.form, .auth) { --form-radius: var(--radius-lg); }
+
+/* ---------- Buttons (controls.md) ---------- */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  min-height: var(--control-height); padding-inline: var(--space-20);
+  border: 0; border-radius: var(--radius-control);
+  font: var(--text-body); font-weight: var(--text-body-weight-emphasized); letter-spacing: var(--text-body-tracking);
+  text-decoration: none; text-align: center;
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.form .btn, .auth .btn { border-radius: var(--form-radius); }
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--color-accent-hover); }
+.btn-primary:active:not(:disabled, [aria-disabled="true"]) { background: var(--color-accent-pressed); }
+.btn-grey { background-color: var(--color-fill-secondary); color: var(--color-label); }
+.btn-grey:hover { background-image: linear-gradient(var(--color-fill-hover) 0 0); }
+.btn-outlined { background: none; color: var(--color-label); border: 1px solid var(--color-border-control); }
+.btn-outlined:hover { background-image: linear-gradient(var(--color-fill-hover) 0 0); }
+.btn-destructive { background-color: var(--color-bg-secondary); color: var(--color-red-text); }
+.btn-destructive:hover { background-image: linear-gradient(var(--color-fill-hover) 0 0); }
+:is(dialog, [popover]) :is(.btn-grey, .btn-destructive) { background-color: var(--color-bg-tertiary); }
+.btn:disabled, .btn[aria-disabled="true"]:not(.is-working) { background: var(--color-fill-tertiary); background-image: none; color: var(--color-label-tertiary); cursor: default; }
+.btn.is-working { cursor: progress; }
+.btn-primary.is-working:hover, .btn-primary.is-working:active { background: var(--color-accent); }
+[aria-busy="true"] :is(input, textarea, select) { cursor: progress; }
+[aria-busy="true"] select { pointer-events: none; }
+.btn-sm { min-height: var(--control-height-sm); padding-inline: var(--space-12); }
+.btn-sm::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--control-height-sm) - var(--hit-min)) / 2); }
+.btn-block { width: 100%; }
+.btn-plain { background: none; color: var(--color-label); min-height: var(--bar-item-height); padding-inline: var(--space-12); font-weight: var(--text-body-weight); border-radius: var(--radius-control); }
+.btn-plain:hover { background: var(--color-fill-hover); }
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: var(--hit-min); min-height: var(--hit-min); padding: 0;
+  background: none; border: 0; border-radius: var(--radius-control); color: var(--color-label);
+  transition: background-color var(--duration-short) var(--ease-out);
+}
+.icon-btn:hover { background: var(--color-fill-hover); }
+.icon-btn:active { background: var(--color-fill-selected); }
+
+.link {
+  display: inline-flex; align-items: center; min-height: var(--hit-min); align-self: start;
+  color: var(--color-accent-text); text-decoration: none;
+  font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking);
+  background: none; border: 0; padding: 0;
+}
+.link:hover { text-decoration: underline; text-underline-offset: var(--space-4); }
+.inline-link { text-decoration: underline; text-underline-offset: var(--space-2); }
+
+.spinner {
+  inline-size: var(--icon-size-sm); block-size: var(--icon-size-sm); flex: none; border-radius: var(--radius-full);
+  border: var(--space-2) solid color-mix(in srgb, currentColor 30%, transparent); border-block-start-color: currentColor;
+  animation: spin var(--duration-spin) linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes pulse { 50% { opacity: 0.4; } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: pulse calc(var(--duration-spin) * 2) var(--ease-in-out) infinite; } }
+
+/* ---------- Page chrome ---------- */
+.bar {
+  display: flex; align-items: center; gap: var(--space-8);
+  min-height: var(--bar-height); padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--color-separator);
+}
+.brand { display: flex; align-items: center; gap: var(--space-8); font: var(--text-headline); letter-spacing: var(--text-headline-tracking); color: var(--color-label); text-decoration: none; }
+.bar.titled { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.bar.titled h1 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); text-align: center; overflow-wrap: break-word; }
+.bar .back { display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--bar-item-height); margin-inline-start: calc(-1 * var(--space-8)); padding-inline: var(--space-8); border-radius: var(--radius-control); color: var(--color-accent-text); text-decoration: none; }
+.bar .back:hover { background: var(--color-fill-hover); }
+.page { width: min(100% - 2 * var(--gutter), var(--width-content-narrow)); margin-inline: auto; padding-block: var(--space-32) var(--space-64); }
+.page > .intro { margin-top: 0; font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); margin-bottom: var(--space-32); max-width: var(--width-prose); }
+
+/* ---------- Stacked fields (forms.md) ---------- */
+.form { display: flex; flex-direction: column; gap: var(--field-gap); }
+.field { display: grid; gap: var(--space-8); min-width: 0; }
+.field > label, .field > .label {
+  font: var(--text-subheadline); font-weight: var(--text-subheadline-weight-emphasized); letter-spacing: var(--text-subheadline-tracking);
+  color: var(--color-label);
+}
+.optional { font-weight: var(--text-subheadline-weight); color: var(--color-label-secondary); }
+.field :is(input, select, textarea) {
+  width: 100%; min-height: var(--control-height); padding-inline: var(--pad-row-x);
+  background: none; color: var(--color-label); border: 1px solid var(--color-border-control);
+  border-radius: var(--form-radius);
+  font: var(--text-body); font-size: var(--text-field-size); letter-spacing: var(--text-body-tracking);
+}
+.field textarea {
+  --_pad: calc((var(--control-height) - var(--text-body-leading)) / 2); padding-block: var(--_pad);
+  field-sizing: content; resize: vertical;
+  min-block-size: calc(3lh + 2 * var(--_pad)); max-block-size: calc(10lh + 2 * var(--_pad));
+}
+.field ::placeholder { color: var(--color-label-secondary); opacity: 1; }
+.field [aria-invalid="true"] { border-color: var(--color-red-text); }
+.field :is(input, select, textarea):disabled { color: var(--color-label-tertiary); border-color: var(--color-separator); }
+.field select { appearance: none; padding-inline-end: calc(var(--pad-row-x) * 2 + var(--icon-size)); text-overflow: ellipsis; }
+.field select:required:invalid { color: var(--color-label-secondary); }
+.field select option { color: var(--color-label); }
+.field input[type="date"] { appearance: none; font-variant-numeric: tabular-nums; }
+.field .narrow-field { width: min(100%, 15rem); }          /* a date: the length is known */
+.field .narrow-field-grid { width: calc(12ch + 2 * var(--pad-row-x) + var(--space-4)); max-width: 100%; }  /* "SK 123 456": the length is known */
+.field .field-code { width: calc(10ch + 2 * var(--pad-row-x)); max-width: 100%; font-variant-numeric: tabular-nums; }
+.with-icon { position: relative; }
+.with-icon > i { position: absolute; inset-block: 0; inset-inline-end: var(--pad-row-x); display: grid; place-items: center; pointer-events: none; color: var(--color-label-secondary); }
+.with-icon > .toggle {
+  position: absolute; inset-block: 0; inset-inline-end: 0;
+  display: grid; place-items: center; min-width: var(--hit-min);
+  background: none; border: 0; border-radius: var(--form-radius); color: var(--color-label-secondary);
+}
+.with-icon > .toggle:hover { color: var(--color-label); }
+.with-icon > .toggle:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
+.with-icon > .toggle i { position: static; color: inherit; }
+.with-icon input { padding-inline-end: var(--hit-min); }
+.with-icon input:disabled ~ .toggle { color: var(--color-label-tertiary); pointer-events: none; }
+
+.field-msg {
+  display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: var(--space-8); margin-top: calc(-1 * var(--space-4));
+  font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary);
+}
+.field-msg:empty { display: none; }
+.field-msg > i { font-size: var(--icon-size-sm); margin-inline-end: calc(-1 * var(--space-4)); }
+.field-msg.is-error { color: var(--color-red-text); }
+.rule { display: inline-flex; align-items: flex-start; gap: var(--space-4); }
+.rule[data-met="true"] i { color: var(--color-green-text); }
+.rule i { font-size: var(--icon-size-sm); }
+
+.form-error {
+  display: flex; align-items: flex-start; gap: var(--space-8);
+  margin-top: calc(var(--space-24) - var(--field-gap)); padding: var(--pad-group);
+  background: var(--color-bg-secondary); border-radius: var(--radius-lg);
+  font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label);
+}
+.form-error i { color: var(--color-red-text); margin-top: calc((var(--text-subheadline-leading) - var(--icon-size)) / 2); }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--gap-control); margin-top: calc(var(--space-32) - var(--field-gap)); }
+.form-error:not([hidden]) + .form-actions { margin-top: calc(var(--space-16) - var(--field-gap)); }
+.sub-note { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); }
+
+/* ---------- Sign-in family (one centred column, always comfortable) ---------- */
+.auth {
+  width: min(100% - 2 * var(--gutter), var(--width-form)); margin-inline: auto;
+  padding-block: var(--space-64);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking);
+}
+@media (max-width: 699.98px) { .auth { padding-block: var(--space-32) var(--space-64); } }
+.wordmark { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-32); font: var(--text-headline); letter-spacing: var(--text-headline-tracking); }
+.wordmark i { font-size: var(--icon-size-lg); }
+.auth h1 { font: var(--text-title-1); letter-spacing: var(--text-title-1-tracking); margin-bottom: var(--space-8); overflow-wrap: break-word; text-wrap: balance; }
+.auth .intro { color: var(--color-label-secondary); margin-bottom: var(--space-24); overflow-wrap: anywhere; }
+.auth h1 + .form { margin-top: var(--space-24); }
+.auth .alt { margin-top: var(--space-24); font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); }
+.auth .alt a { display: inline-block; }
+.auth .sub-note { margin-top: var(--space-16); }
+.field .link { margin-top: calc(-1 * var(--space-8)); }
+.or { display: flex; align-items: center; gap: var(--space-16); margin-block: var(--space-24); font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--color-separator); }
+.resend { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--space-16); margin-top: var(--space-16); }
+.resend .link { margin-block: calc(-1 * var(--space-8)); }
+.resend + .alt { margin-top: var(--space-8); }
+.countdown { font-variant-numeric: tabular-nums; }
+
+/* ---------- Grouped rows (settings.md rows, forms.md grouped rows) ---------- */
+.group { container-type: inline-size; --card-bg: var(--color-bg-grouped-item); }
+.group + .group { margin-top: var(--gap-group); }
+.group-header, .group-footer { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); padding-inline: var(--pad-row-x); }
+.group-header { font-weight: var(--text-footnote-weight-emphasized); margin-bottom: var(--space-8); }
+.group-footer { margin-top: var(--space-8); }
+.group-footer.is-error { color: var(--color-red-text); }
+.group-card {
+  display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  background: var(--card-bg); border-radius: var(--radius-group);
+}
+.group-card > li { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.group-card > li + li::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--pad-row-x) 0; height: 1px; background: var(--color-separator); }
+.group-card > li:first-child > .row { border-start-start-radius: var(--radius-group); border-start-end-radius: var(--radius-group); }
+.group-card > li:last-child > .row { border-end-start-radius: var(--radius-group); border-end-end-radius: var(--radius-group); }
+.row {
+  display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; column-gap: var(--space-16);
+  min-height: var(--row-height);
+  padding: calc((var(--row-height) - var(--control-height)) / 2) var(--pad-row-x);
+}
+.row-label { overflow-wrap: break-word; min-width: 0; }
+.row-input { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.row :is(input, select) {
+  flex: 1; min-width: 0; width: 100%; min-height: var(--control-height); padding: 0;
+  background: none; border: 0; outline: none; border-radius: 0; text-align: start;
+  font: var(--text-body); font-size: var(--text-field-size); letter-spacing: var(--text-body-tracking);
+}
+.row select { appearance: none; cursor: pointer; }
+.row select option { color: var(--color-label); }
+.row ::placeholder { color: var(--color-label-secondary); opacity: 1; }
+.row .row-warn { display: none; color: var(--color-red-text); }
+.row:has([aria-invalid="true"]) .row-warn { display: block; }
+.row .caret { color: var(--color-label-secondary); pointer-events: none; }
+.row:has(:is(input, select):focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.row:has(:is(input, select):disabled) { color: var(--color-label-tertiary); }
+/* Labels and inputs that don't both fit stack inside the row, for every row of the group */
+@container (width < 20rem) {
+  .group-card { grid-template-columns: minmax(0, 1fr); }
+  .row { row-gap: 0; padding-block: var(--space-4); min-height: auto; }
+  .row-label { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); }
+}
+.group-card.list > li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: max(var(--row-height-2line), var(--hit-min)); padding: var(--space-8) var(--space-4) var(--space-8) var(--pad-row-x); }
+.list .name { font: var(--text-body); letter-spacing: var(--text-body-tracking); overflow-wrap: anywhere; }
+.list .sub { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); color: var(--color-label-secondary); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.list .badge { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-green-text); }
+.page-action { margin-top: var(--space-32); }
+
+/* ---------- Sheet and dialog (dialogs-and-sheets.md) ---------- */
+dialog { border: 0; padding: 0; color: var(--color-label); background: var(--color-bg-elevated); border-radius: var(--radius-sheet); box-shadow: var(--shadow-overlay); overflow: hidden; }
+dialog::backdrop { background: var(--color-scrim); }
+dialog[open], dialog[open]::backdrop { animation: fade var(--duration-medium) var(--ease-out); }
+.sheet { width: min(100% - 2 * var(--gutter), var(--width-sheet)); max-height: calc(100dvh - 2 * var(--space-48)); background: var(--color-bg-elevated-grouped); }   /* grouped body: grey sheet, bar included, white cells */
+.sheet .group { --card-bg: var(--color-bg-elevated-grouped-item); }
+.sheet .form-error { background: var(--color-bg-elevated-grouped-item); margin-top: 0; margin-bottom: var(--space-24); }
+.sheet[open] { animation: sheet-in var(--duration-xlong) var(--ease-emphasized); }
+.sheet form { display: flex; flex-direction: column; max-height: inherit; min-height: 0; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(calc(var(--space-16) * var(--motion-scale))); } }
+@keyframes sheet-up { from { transform: translateY(calc(100% * var(--motion-scale))); } }
+.sheet-bar {
+  flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-8);
+  min-height: var(--bar-height); padding-inline: var(--space-8);
+  border-bottom: 1px solid transparent; transition: border-color var(--duration-short) var(--ease-out);
+}
+.sheet-bar.is-scrolled { border-bottom-color: var(--color-separator); }
+.sheet-bar h2 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); text-align: center; overflow-wrap: break-word; }
+.sheet-bar .btn-plain { justify-self: start; }
+.sheet-bar .btn-primary { justify-self: end; margin-inline-end: var(--space-4); }
+.sheet-body { overflow: auto; overscroll-behavior: contain; padding: var(--pad-panel); }
+@media (max-width: 699.98px) {
+  .sheet { width: 100%; max-width: none; margin: auto 0 0; height: calc(100dvh - var(--space-40)); max-height: calc(100dvh - var(--space-40)); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
+  .sheet[open] { animation-name: sheet-up; }
+  .sheet form { height: 100%; }
+  .sheet-body { padding-bottom: calc(var(--pad-panel) + env(safe-area-inset-bottom)); }
+}
+.dialog { width: min(100% - 2 * var(--space-24), var(--width-dialog)); max-height: calc(100dvh - 2 * var(--space-16)); padding: var(--pad-panel); overflow: auto; }
+.dialog h2 { font: var(--text-headline); letter-spacing: var(--text-headline-tracking); margin-bottom: var(--space-8); }
+.dialog p { font: var(--text-subheadline); letter-spacing: var(--text-subheadline-tracking); }
+.dialog-actions { display: flex; flex-wrap: wrap-reverse; gap: var(--gap-control); margin-top: var(--space-20); }   /* a label that doesn't fit stacks the buttons full width, Cancel last */
+.dialog-actions .btn { flex: 1 1 auto; padding-inline: var(--space-12); }
+@media (max-width: 699.98px) {
+  /* A confirmation the person caused comes from the bottom edge as an action sheet */
+  .dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; padding-bottom: calc(var(--pad-panel) + env(safe-area-inset-bottom)); }
+  .dialog h2 { font: var(--text-footnote); letter-spacing: var(--text-footnote-tracking); color: var(--color-label-secondary); text-align: center; margin-bottom: 0; }
+  .dialog p { display: none; }
+  .dialog-actions { flex-direction: column-reverse; gap: var(--space-8); }
+  .dialog-actions .btn { min-height: var(--control-height-lg); border-radius: var(--radius-control); }
+}
+</style>
+</head>
+<body>
+<p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+
+<!-- ============ Sign in ============ -->
+<main class="auth" data-view="signin" data-density="comfortable" hidden>
+  <p class="wordmark"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p>
+  <h1>Sign in to Kestrel</h1>
+  <form class="form" id="signin" method="post" action="/session" novalidate>
+    <div class="field">
+      <label for="si-email">Email</label>
+      <input id="si-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="name@example.com" required aria-describedby="si-email-msg">
+      <p class="field-msg" id="si-email-msg"></p>
+    </div>
+    <div class="field">
+      <label for="si-pw">Password</label>
+      <div class="with-icon">
+        <input id="si-pw" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required aria-describedby="si-pw-msg">
+        <button class="toggle" type="button" aria-pressed="false" aria-controls="si-pw"><i class="ph ph-eye" aria-hidden="true"></i><span class="visually-hidden">Show password</span></button>
+      </div>
+      <p class="field-msg" id="si-pw-msg"></p>
+      <a class="link" href="#" data-go="reset">Forgot password?</a>
+    </div>
+    <button class="btn btn-primary btn-block" id="si-submit" type="submit">Sign in</button>
+  </form>
+  <p class="alt">New here? <a class="inline-link" href="#" data-go="signup">Create an account</a></p>
+  <p class="or" role="separator" aria-label="or"><span aria-hidden="true">or</span></p>
+  <button class="btn btn-outlined btn-block" type="button" id="si-google">Continue with Google</button>
+</main>
+
+<!-- ============ Sign up ============ -->
+<main class="auth" data-view="signup" data-density="comfortable" hidden>
+  <p class="wordmark"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p>
+  <h1>Create your account</h1>
+  <form class="form" id="signup" method="post" action="/accounts" novalidate>
+    <div class="field">
+      <label for="su-email">Email</label>
+      <input id="su-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" enterkeyhint="next" placeholder="name@example.com" required aria-describedby="su-email-msg">
+      <p class="field-msg" id="su-email-msg"></p>
+    </div>
+    <div class="field">
+      <label for="su-pw">Password</label>
+      <div class="with-icon">
+        <input id="su-pw" name="password" type="password" autocomplete="new-password" enterkeyhint="go" required minlength="8" aria-describedby="su-pw-msg">
+        <button class="toggle" type="button" aria-pressed="false" aria-controls="su-pw"><i class="ph ph-eye" aria-hidden="true"></i><span class="visually-hidden">Show password</span></button>
+      </div>
+      <p class="field-msg" id="su-pw-msg"></p>
+    </div>
+    <button class="btn btn-primary btn-block" id="su-submit" type="submit">Create account</button>
+  </form>
+  <p class="sub-note">By creating an account you agree to the <a class="inline-link" href="#">Terms of use</a> and the <a class="inline-link" href="#">Privacy policy</a>.</p>
+  <p class="alt">Already have an account? <a class="inline-link" href="#" data-go="signin">Sign in</a></p>
+</main>
+
+<!-- ============ Reset password ============ -->
+<main class="auth" data-view="reset" data-density="comfortable" hidden>
+  <p class="wordmark"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p>
+  <div id="reset-ask">
+    <h1>Reset your password</h1>
+    <p class="intro">Enter the email you use for Kestrel and we will send you a link to choose a new password.</p>
+    <form class="form" id="reset" method="post" action="/password-resets" novalidate>
+      <div class="field">
+        <label for="rs-email">Email</label>
+        <input id="rs-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" enterkeyhint="send" placeholder="name@example.com" required aria-describedby="rs-email-msg">
+        <p class="field-msg" id="rs-email-msg"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="rs-submit" type="submit">Send reset link</button>
+    </form>
+    <p class="alt"><a class="inline-link" href="#" data-go="signin">Back to sign in</a></p>
+  </div>
+  <div id="reset-sent" hidden>
+    <h1>Check your email</h1>
+    <p class="intro" id="rs-sent-text"></p>
+    <button class="btn btn-grey btn-block" id="rs-again" type="button">Send the link again</button>
+    <p class="alt"><a class="inline-link" href="#" data-go="signin">Back to sign in</a></p>
+  </div>
+</main>
+
+<!-- ============ Verification code ============ -->
+<main class="auth" data-view="code" data-density="comfortable" hidden>
+  <p class="wordmark"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</p>
+  <h1>Enter your code</h1>
+  <p class="intro" id="cd-text"></p>
+  <form class="form" id="codeform" method="post" action="/verify" novalidate>
+    <div class="field">
+      <label for="cd-code">Verification code</label>
+      <input class="field-code" id="cd-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false" enterkeyhint="go" placeholder="123 456" required aria-describedby="cd-code-msg">
+      <p class="field-msg" id="cd-code-msg"></p>
+    </div>
+    <button class="btn btn-primary btn-block" id="cd-submit" type="submit">Verify</button>
+  </form>
+  <p class="resend" id="cd-resend"></p>
+  <p class="alt"><a class="inline-link" href="#" data-go="signup">Use a different email</a></p>
+</main>
+
+<!-- ============ Page form: New survey site ============ -->
+<div data-view="site" hidden>
+  <header class="bar titled">
+    <a class="back" href="#" data-go="sites"><i class="ph ph-caret-left" aria-hidden="true"></i>Sites</a>
+    <h1>New survey site</h1>
+  </header>
+  <main class="page">
+    <p class="intro">A site is a place you return to, so every count and note can be tied back to it.</p>
+    <form class="form" id="siteform" method="post" action="/sites" novalidate>
+      <div class="field">
+        <label for="st-name">Site name</label>
+        <input id="st-name" name="name" type="text" autocomplete="off" enterkeyhint="next" placeholder="North gate" required aria-describedby="st-name-msg">
+        <p class="field-msg" id="st-name-msg"></p>
+      </div>
+      <div class="field">
+        <label for="st-grid">Grid reference</label>
+        <input class="narrow-field-grid" id="st-grid" name="grid" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" placeholder="SK 123 456" required aria-describedby="st-grid-msg">
+        <p class="field-msg" id="st-grid-msg"></p>
+      </div>
+      <div class="field">
+        <label for="st-habitat">Habitat</label>
+        <div class="with-icon">
+          <select id="st-habitat" name="habitat" required aria-describedby="st-habitat-msg">
+            <option value="" selected>Choose a habitat</option>
+            <option>Blanket bog</option>
+            <option>Upland heath</option>
+            <option>Rough grassland</option>
+            <option>Broadleaved woodland</option>
+            <option>Wet flush</option>
+            <option>Coastal cliff</option>
+          </select>
+          <i class="ph ph-caret-up-down" aria-hidden="true"></i>
+        </div>
+        <p class="field-msg" id="st-habitat-msg"></p>
+      </div>
+      <div class="field">
+        <label for="st-date">First visit</label>
+        <input class="narrow-field" id="st-date" name="first_visit" type="date" required aria-describedby="st-date-msg">
+        <p class="field-msg" id="st-date-msg"></p>
+      </div>
+      <div class="field">
+        <label for="st-notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="st-notes" name="notes" rows="3" enterkeyhint="enter" aria-describedby="st-notes-msg"></textarea>
+        <p class="field-msg" id="st-notes-msg"></p>
+      </div>
+      <div class="form-error" id="st-formerror" role="alert" hidden><i class="ph ph-warning-circle" aria-hidden="true"></i><span>We couldn't add this site. Check the grid reference and try again.</span></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="st-submit" type="submit">Add site</button>
+        <a class="btn btn-grey" href="#" data-go="sites">Cancel</a>
+      </div>
+    </form>
+  </main>
+</div>
+
+<!-- ============ Sites (where saved forms land) ============ -->
+<div data-view="sites" hidden>
+  <header class="bar titled">
+    <a class="brand" href="#" data-go="sites"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</a>
+    <h1>Sites</h1>
+  </header>
+  <main class="page">
+    <p class="intro">Moorland 2026 survey</p>
+    <ul class="group-card list" id="sites-list" aria-label="Survey sites"></ul>
+    <div class="page-action"><a class="btn btn-primary" href="#" data-go="site">New site</a></div>
+  </main>
+</div>
+
+<!-- ============ Grouped rows in a sheet: Edit observer ============ -->
+<div data-view="observer" hidden>
+  <header class="bar titled">
+    <a class="brand" href="#" data-go="sites"><i class="ph ph-bird" aria-hidden="true"></i>Kestrel</a>
+    <h1>Observers</h1>
+  </header>
+  <main class="page">
+    <p class="intro">People who record sightings for the Moorland 2026 survey.</p>
+    <section class="group" aria-labelledby="ob-list-h">
+      <h2 class="group-header" id="ob-list-h">Moorland 2026</h2>
+      <ul class="group-card list" id="ob-list"></ul>
+      <p class="group-footer">Observers get the weekly rota by email.</p>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <form method="dialog" id="obform" novalidate>
+      <header class="sheet-bar" id="sheet-bar">
+        <button class="btn btn-plain" id="ob-cancel" type="button">Cancel</button>
+        <h2 id="sheet-title">Edit observer</h2>
+        <button class="btn btn-primary btn-sm" id="ob-done" type="submit" aria-disabled="true">Save</button>
+      </header>
+      <div class="sheet-body" id="sheet-body">
+        <section class="group" aria-labelledby="ob-h">
+          <h3 class="group-header" id="ob-h">Observer</h3>
+          <ul class="group-card">
+            <li><label class="row"><span class="row-label">Name</span><span class="row-input"><input id="ob-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="ob-footer"><i class="ph ph-warning-circle row-warn" aria-hidden="true"></i></span></label></li>
+            <li><label class="row"><span class="row-label">Email</span><span class="row-input"><input id="ob-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" enterkeyhint="done" placeholder="name@example.com" required aria-describedby="ob-footer"><i class="ph ph-warning-circle row-warn" aria-hidden="true"></i></span></label></li>
+            <li><label class="row"><span class="row-label">Role</span><span class="row-input"><select id="ob-role" name="role" required aria-describedby="ob-footer">
+              <option>Counter</option><option>Team lead</option><option>Coordinator</option><option>Data reviewer</option><option>Landowner liaison</option><option>Guest observer</option>
+            </select><i class="ph ph-caret-up-down caret" aria-hidden="true"></i></span></label></li>
+          </ul>
+          <p class="group-footer" id="ob-footer" aria-live="polite"></p>
+        </section>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="discard" role="alertdialog" aria-labelledby="dd-title" aria-describedby="dd-msg">
+    <h2 id="dd-title">Discard changes?</h2>
+    <p id="dd-msg">Your edits to this observer won't be saved.</p>
+    <form method="dialog" class="dialog-actions">
+      <button class="btn btn-grey" value="keep" autofocus>Keep editing</button>
+      <button class="btn btn-destructive" value="discard">Discard changes</button>
+    </form>
+  </dialog>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  var t = params.get('theme'); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+  if (params.get('density') === 'compact') root.setAttribute('data-density', 'compact');
+  if (params.get('fields') === 'rect') root.setAttribute('data-fields', 'rect');
+
+  var TITLES = { signin: 'Sign in', signup: 'Create your account', reset: 'Reset your password', code: 'Enter your code', site: 'New survey site', observer: 'Edit observer', sites: 'Sites' };
+  var view = params.get('view'); if (!TITLES[view]) view = 'signin';
+  var state = params.get('state') || '';
+  var ICON_WARN = '<i class="ph ph-warning-circle" aria-hidden="true"></i>';
+  var $ = function (id) { return document.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.title = 'Kestrel: ' + TITLES[view];
+  document.querySelectorAll('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+  if (view === 'observer' || view === 'sites') document.body.setAttribute('data-surface', 'grouped');
+
+  /* ---------- Links keep theme, density and fields ---------- */
+  function url(v, extra) {
+    var p = new URLSearchParams();
+    ['theme', 'density', 'fields'].forEach(function (k) { if (params.get(k)) p.set(k, params.get(k)); });
+    p.set('view', v);
+    Object.keys(extra || {}).forEach(function (k) { if (extra[k]) p.set(k, extra[k]); });
+    return '?' + p.toString();
+  }
+  function go(v, extra) { location.href = url(v, extra); }
+  document.querySelectorAll('a[data-go]').forEach(function (a) { a.setAttribute('href', url(a.getAttribute('data-go'))); });
+  function say(msg) { var s = $('status'); s.textContent = ''; setTimeout(function () { s.textContent = msg; }, 50); }
+
+  /* ---------- Validators: return a message, or '' when fine ---------- */
+  function vEmail(v) { v = v.trim(); if (!v) return 'Enter your email address, like name@example.com.'; return EMAIL.test(v) ? '' : 'Enter the whole address, like name@example.com.'; }
+  function vRequired(msg) { return function (v) { return v.trim() ? '' : msg; }; }
+  function vGrid(v) { v = v.trim(); if (!v) return 'Enter a grid reference, like SK 123 456.'; return /^[A-Za-z]{2}\s?\d{3}\s?\d{3}$/.test(v) ? '' : 'Use two letters and six digits, like SK 123 456.'; }
+  function vNewPw(v) { return v.length >= 8 ? '' : 'Use at least 8 characters.'; }
+
+  /* ---------- Field controller: blur check, live re-check once an error shows ---------- */
+  function Field(id, validate, o) {
+    o = o || {};
+    var f = { id: id, input: $(id), msg: $(id + '-msg'), validate: validate, help: o.help || '', error: '', caps: false, o: o };
+    f.input.addEventListener('blur', function () {
+      f.caps = false;
+      if (f.input.value.trim() !== '') check(f); else render(f);   /* an empty field is reported on submit, so a click on Cancel never moves under the pointer */
+    });
+    f.input.addEventListener('input', function () {
+      if (f.error) check(f); else render(f);
+      if (o.onInput) o.onInput(f);
+    });
+    return f;
+  }
+  function check(f) { f.error = f.validate(f.input.value); render(f); return !f.error; }
+  function render(f) {
+    if (f.error) f.input.setAttribute('aria-invalid', 'true'); else f.input.removeAttribute('aria-invalid');
+    if (f.o.group) { f.o.group(); return; }
+    if (!f.msg) return;
+    if (f.error) {
+      f.msg.className = 'field-msg is-error';
+      f.msg.innerHTML = ICON_WARN + '<span></span>';
+      f.msg.lastChild.textContent = f.error;
+    } else {
+      f.msg.className = 'field-msg';
+      f.msg.innerHTML = (typeof f.help === 'function' ? f.help() : f.help) + (f.caps ? '<span>Caps Lock is on.</span>' : '');
+    }
+  }
+  function firstInvalid(list) {
+    var bad = null;
+    list.forEach(function (f) { if (!check(f) && !bad) bad = f; });
+    if (bad) bad.input.focus();
+    return bad;
+  }
+
+  /* ---------- Working state: same width, spinner, new label, fields disabled ---------- */
+  function setBusy(form, btn, label) {
+    btn.style.minInlineSize = btn.offsetWidth + 'px';   /* may grow, never shrink */
+    btn.classList.add('is-working'); btn.setAttribute('aria-disabled', 'true');
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span></span>';
+    btn.lastChild.textContent = label;
+    form.setAttribute('aria-busy', 'true');
+    form.querySelectorAll('input:not([type="checkbox"]), textarea').forEach(function (c) { c.readOnly = true; });   /* fields keep focus and ignore input */
+  }
+  function clearBusy(form, btn, label) {
+    btn.classList.remove('is-working'); btn.removeAttribute('aria-disabled'); btn.style.minInlineSize = '';
+    btn.textContent = label;
+    form.removeAttribute('aria-busy');
+    form.querySelectorAll('input, textarea').forEach(function (c) { c.readOnly = false; });
+  }
+  function isBusy(btn) { return btn.classList.contains('is-working'); }
+
+  /* ---------- Show / hide password and Caps Lock ---------- */
+  function passwordExtras(f) {
+    var wrap = f.input.parentNode, btn = wrap.querySelector('.toggle'), icon = btn.querySelector('i');
+    btn.addEventListener('click', function () {
+      var show = f.input.type === 'password';
+      f.input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      icon.className = show ? 'ph ph-eye-slash' : 'ph ph-eye';
+      f.input.focus();
+    });
+    function caps(e) { if (!e.getModifierState) return; var on = e.getModifierState('CapsLock'); if (on !== f.caps) { f.caps = on; if (!f.error) render(f); } }
+    f.input.addEventListener('keydown', caps); f.input.addEventListener('keyup', caps);
+  }
+
+  /* ================= Sign in ================= */
+  if (view === 'signin') {
+    var siEmail = Field('si-email', vEmail), siPw = Field('si-pw', vRequired('Enter your password.'));
+    var siForm = $('signin'), siBtn = $('si-submit'), wrong = false;
+    passwordExtras(siPw);
+    var WRONG = "That email and password don't match.";
+    var wrongDetails = function () {
+      wrong = true;
+      siPw.error = WRONG; render(siPw);
+      siEmail.input.setAttribute('aria-invalid', 'true'); siEmail.input.setAttribute('aria-describedby', 'si-pw-msg');   /* neither field is named as the wrong one */
+    };
+    var clearWrong = function () {
+      if (!wrong) return; wrong = false;
+      siPw.error = ''; render(siPw); siEmail.error = ''; render(siEmail); siEmail.input.setAttribute('aria-describedby', 'si-email-msg');
+    };
+    siEmail.input.addEventListener('input', clearWrong); siPw.input.addEventListener('input', clearWrong);
+    siForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (isBusy(siBtn)) return;
+      if (firstInvalid([siEmail, siPw])) return;
+      setBusy(siForm, siBtn, 'Signing in…');
+      setTimeout(function () {
+        if (siPw.input.value === 'moorland-2026') { go('sites'); return; }
+        clearBusy(siForm, siBtn, 'Sign in');
+        siPw.input.value = ''; wrongDetails(); siPw.input.focus();   /* keep the email, clear the password */
+      }, 900);
+    });
+    $('si-google').addEventListener('click', function () { say('Google sign-in is not wired up in this example.'); });
+    if (state === 'error') {
+      siEmail.input.value = 'ada@moor.org';
+      wrongDetails(); siPw.input.focus();
+    } else if (state === 'busy') {
+      siEmail.input.value = 'ada@moor.org'; siPw.input.value = 'moorland-2026';
+      setBusy(siForm, siBtn, 'Signing in…');
+    }
+  }
+
+  /* ================= Sign up ================= */
+  if (view === 'signup') {
+    var suPwRef;
+    var rule = function () { var met = suPwRef.input.value.length >= 8; return '<span class="rule" data-met="' + met + '"><i class="' + (met ? 'ph-fill ph-check-circle' : 'ph ph-circle') + '" aria-hidden="true"></i>Use at least 8 characters.</span>'; };
+    var suEmail = Field('su-email', vEmail);
+    var suPw = suPwRef = Field('su-pw', vNewPw, { help: rule });
+    render(suPw); passwordExtras(suPw);
+    var suForm = $('signup'), suBtn = $('su-submit');
+    suForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (isBusy(suBtn)) return;
+      if (firstInvalid([suEmail, suPw])) return;
+      setBusy(suForm, suBtn, 'Creating account…');
+      setTimeout(function () { go('code', { email: suEmail.input.value.trim() }); }, 900);
+    });
+  }
+
+  /* ================= Reset password ================= */
+  if (view === 'reset') {
+    var rsEmail = Field('rs-email', vEmail), rsForm = $('reset'), rsBtn = $('rs-submit');
+    var sent = state === 'sent', addr = params.get('email') || 'ada@moor.org';
+    $('reset-ask').hidden = sent; $('reset-sent').hidden = !sent;
+    if (sent) {
+      $('rs-sent-text').textContent = 'If ' + addr + ' has an account, a link is on its way.';
+      var again = $('rs-again');
+      again.addEventListener('click', function () {
+        again.textContent = 'Link sent again'; again.setAttribute('aria-disabled', 'true'); say('A new link is on its way.');
+        setTimeout(function () { again.textContent = 'Send the link again'; again.removeAttribute('aria-disabled'); }, 5000);
+      });
+      again.addEventListener('click', function (e) { if (again.getAttribute('aria-disabled') === 'true') e.stopImmediatePropagation(); }, true);
+    }
+    rsForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (isBusy(rsBtn)) return;
+      if (firstInvalid([rsEmail])) return;
+      setBusy(rsForm, rsBtn, 'Sending…');
+      setTimeout(function () { go('reset', { state: 'sent', email: rsEmail.input.value.trim() }); }, 800);
+    });
+  }
+
+  /* ================= Verification code ================= */
+  if (view === 'code') {
+    var cdAddr = params.get('email') || 'ada@moor.org', at = cdAddr.indexOf('@');
+    var masked = at > 0 ? cdAddr.charAt(0) + '••' + cdAddr.slice(at) : cdAddr;
+    $('cd-text').textContent = 'We sent a 6-digit code to ' + masked + '. It works for ten minutes.';
+    var cdForm = $('codeform'), cdBtn = $('cd-submit');
+    var cdCode = Field('cd-code', function (v) { return /^\d{6}$/.test(v) ? '' : 'Enter the 6-digit code.'; }, { help: 'Signs you in when the code is complete.' });
+    render(cdCode);
+    var verify = function () {
+      if (isBusy(cdBtn)) return;
+      if (firstInvalid([cdCode])) return;
+      setBusy(cdForm, cdBtn, 'Verifying…');
+      setTimeout(function () {
+        if (cdCode.input.value === '123456') { go('sites'); return; }
+        clearBusy(cdForm, cdBtn, 'Verify');
+        cdCode.error = "That code isn't right. Check it and try again."; render(cdCode); cdCode.input.focus(); cdCode.input.select();
+      }, 800);
+    };
+    cdCode.input.addEventListener('input', function () {
+      var d = cdCode.input.value.replace(/\D/g, '').slice(0, 6);
+      if (d !== cdCode.input.value) cdCode.input.value = d;
+      if (d.length === 6) verify();   /* submits when the last digit arrives */
+    });
+    cdForm.addEventListener('submit', function (e) { e.preventDefault(); verify(); });
+    var resend = $('cd-resend'), left = state === 'resend' ? 0 : 30, timer = null;
+    var drawResend = function () {
+      if (left > 0) {
+        resend.innerHTML = '<span>Send a new code in <span class="countdown">0:' + (left < 10 ? '0' : '') + left + '</span></span>';
+      } else {
+        resend.innerHTML = '<button class="link" type="button" id="cd-new">Send a new code</button>';
+        $('cd-new').addEventListener('click', function () { say('A new code is on its way.'); left = 30; start(); drawResend(); cdCode.input.focus(); });
+      }
+    };
+    var start = function () { clearInterval(timer); if (left > 0) timer = setInterval(function () { left--; drawResend(); if (left <= 0) clearInterval(timer); }, 1000); };
+    drawResend(); start();
+  }
+
+  /* ================= Page form: new survey site ================= */
+  if (view === 'site') {
+    var stName = Field('st-name', vRequired('Enter a name for the site, like North gate.'));
+    var stGrid = Field('st-grid', vGrid);
+    var stHab = Field('st-habitat', vRequired('Choose a habitat.'));
+    var stDate = Field('st-date', vRequired('Choose the date of the first visit.'));
+    stHab.input.addEventListener('change', function () { if (stHab.error || stHab.input.value) check(stHab); });
+    stGrid.input.addEventListener('blur', function () {   /* tidy a valid reference once typing is over */
+      var v = stGrid.input.value.trim();
+      if (vGrid(v) === '' ) { var c = v.replace(/\s/g, '').toUpperCase(); stGrid.input.value = c.slice(0, 2) + ' ' + c.slice(2, 5) + ' ' + c.slice(5); }
+    });
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    $('st-date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());   /* prefill what the app knows */
+    var stForm = $('siteform'), stBtn = $('st-submit');
+    stForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (isBusy(stBtn)) return;
+      if (firstInvalid([stName, stGrid, stHab, stDate])) return;
+      $('st-formerror').hidden = true;
+      setBusy(stForm, stBtn, 'Adding site…');
+      setTimeout(function () { go('sites', { added: stName.input.value.trim(), grid: stGrid.input.value.trim() }); }, 900);
+    });
+    if (state === 'errors') {
+      $('st-name').value = 'North gate'; $('st-habitat').value = 'Upland heath'; $('st-grid').value = 'SK 123 45';
+      check(stGrid); $('st-formerror').hidden = false;
+    }
+  }
+
+  /* ================= Sites list ================= */
+  if (view === 'sites') {
+    var rows = [['North gate', 'SK 123 456'], ['East ridge', 'SK 140 502'], ['Whin Moss', 'SK 118 489'], ['Hollin Beck crossing', 'SK 131 470']];
+    var added = params.get('added'), html = '';
+    if (added) html += '<li><div><p class="name"></p><p class="sub"></p></div><span class="badge">Added</span></li>';
+    rows.forEach(function () { html += '<li><div><p class="name"></p><p class="sub"></p></div></li>'; });
+    var list = $('sites-list'); list.innerHTML = html;
+    var data = (added ? [[added, params.get('grid') || '']] : []).concat(rows);
+    list.querySelectorAll('li').forEach(function (li, i) { li.querySelector('.name').textContent = data[i][0]; li.querySelector('.sub').textContent = data[i][1]; });
+    if (added) say(added + ' added');
+  }
+
+  /* ================= Sheet: edit observer ================= */
+  if (view === 'observer') {
+    var people = [
+      { name: 'Ada Marsh', email: 'ada@moor.org', role: 'Counter' },
+      { name: 'Priya Nair', email: 'priya.nair@hollinmoss.org', role: 'Team lead' },
+      { name: 'Owen Tait', email: 'owen@taitfarms.co.uk', role: 'Landowner liaison' }
+    ];
+    var sheet = $('sheet'), discard = $('discard'), obForm = $('obform'), obDone = $('ob-done'), obBody = $('sheet-body'), obBar = $('sheet-bar'), footer = $('ob-footer');
+    var FOOT = 'Used to send the weekly rota. Other observers cannot see it.';
+    var current = 0, original = null, opener = null, working = false, pushed = false, ignorePop = false;
+
+    var obName, obEmail, obRole;
+    var group = function () {
+      var msgs = [obName, obEmail, obRole].filter(function (f) { return f.error; });
+      footer.className = 'group-footer' + (msgs.length ? ' is-error' : '');
+      footer.textContent = msgs.length ? msgs[0].error : FOOT;
+      sync();
+    };
+    obName = Field('ob-name', vRequired('Enter a name.'), { group: group, onInput: sync });
+    obEmail = Field('ob-email', function (v) { v = v.trim(); return v && EMAIL.test(v) ? '' : 'Enter the whole address, like name@example.com.'; }, { group: group, onInput: sync });
+    obRole = Field('ob-role', vRequired('Choose a role.'), { group: group });
+    obRole.input.addEventListener('change', sync);
+    function values() { return { name: obName.input.value.trim(), email: obEmail.input.value.trim(), role: obRole.input.value }; }
+    function dirty() { var v = values(); return v.name !== original.name || v.email !== original.email || v.role !== original.role; }
+    function valid() { return !obName.validate(obName.input.value) && !obEmail.validate(obEmail.input.value) && !obRole.validate(obRole.input.value); }
+    function sync() { if (working) return; obDone.setAttribute('aria-disabled', valid() && dirty() ? 'false' : 'true'); }   /* aria-disabled until the input is valid and changed */
+
+    function drawPeople() {
+      var h = '';
+      people.forEach(function (p, i) { h += '<li><div><p class="name"></p><p class="sub"></p></div><button class="icon-btn" type="button" data-i="' + i + '" aria-haspopup="dialog"><i class="ph ph-pencil-simple" aria-hidden="true"></i></button></li>'; });
+      var l = $('ob-list'); l.innerHTML = h;
+      l.querySelectorAll('li').forEach(function (li, i) {
+        li.querySelector('.name').textContent = people[i].name;
+        li.querySelector('.sub').textContent = people[i].role + ' · ' + people[i].email;
+        li.querySelector('button').setAttribute('aria-label', 'Edit observer ' + people[i].name + '…');
+      });
+    }
+    drawPeople();
+    $('ob-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) openSheet(+b.getAttribute('data-i'), b); });
+
+    function openSheet(i, from) {
+      current = i; opener = from; var p = people[i];
+      original = { name: p.name, email: p.email, role: p.role };
+      obName.input.value = p.name; obEmail.input.value = p.email; obRole.input.value = p.role;
+      [obName, obEmail, obRole].forEach(function (f) { f.error = ''; f.input.removeAttribute('aria-invalid'); });
+      footer.className = 'group-footer'; footer.textContent = FOOT;
+      obBody.scrollTop = 0; obBar.classList.remove('is-scrolled');
+      sheet.showModal();
+      history.pushState({ sheet: 1 }, ''); pushed = true;   /* the browser's Back closes the sheet */
+      sync();
+    }
+    function closeSheet(value) {
+      sheet.close(value || 'cancel');
+      if (pushed) { pushed = false; ignorePop = true; history.back(); }
+      if (opener && document.contains(opener)) opener.focus();
+    }
+    function requestCancel() {
+      if (working) return;
+      if (dirty()) discard.showModal(); else closeSheet('cancel');
+    }
+    $('ob-cancel').addEventListener('click', requestCancel);
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); requestCancel(); });   /* Esc */
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) requestCancel(); });   /* the scrim */
+    discard.addEventListener('close', function () { if (discard.returnValue === 'discard') closeSheet('cancel'); discard.returnValue = ''; });
+    window.addEventListener('popstate', function () {
+      if (ignorePop) { ignorePop = false; return; }
+      if (!sheet.open) return;
+      pushed = false;
+      if (dirty()) { history.pushState({ sheet: 1 }, ''); pushed = true; discard.showModal(); }
+      else { sheet.close('cancel'); if (opener && document.contains(opener)) opener.focus(); }
+    });
+    obBody.addEventListener('scroll', function () { obBar.classList.toggle('is-scrolled', obBody.scrollTop > 0); });
+    obForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (working) return;
+      if (obDone.getAttribute('aria-disabled') === 'true') {   /* pressing it moves focus to the field that still needs input */
+        var need = [obName, obEmail, obRole].filter(function (f) { return f.validate(f.input.value); })[0];
+        if (need) { need.error = need.validate(need.input.value); render(need); }
+        (need || obName).input.focus();
+        return;
+      }
+      working = true;
+      obDone.style.minInlineSize = obDone.offsetWidth + 'px';
+      obDone.classList.add('is-working'); obDone.setAttribute('aria-disabled', 'true');
+      obDone.innerHTML = '<span class="spinner" aria-hidden="true"></span><span class="visually-hidden">Saving\u2026</span>';
+      obBody.setAttribute('aria-busy', 'true');
+      [obName.input, obEmail.input].forEach(function (i) { i.readOnly = true; });
+      setTimeout(function () {
+        var v = values(); people[current] = v;
+        working = false; obBody.removeAttribute('aria-busy'); [obName.input, obEmail.input].forEach(function (i) { i.readOnly = false; });
+        obDone.classList.remove('is-working'); obDone.style.minInlineSize = ''; obDone.textContent = 'Save';
+        drawPeople(); closeSheet('save');
+        var b = document.querySelector('#ob-list button[data-i="' + current + '"]'); if (b) { opener = b; b.focus(); }
+        say(v.name + ' saved');
+      }, 700);
+    });
+
+    /* Open at load; the pencil of the first person is the opener, so closing puts focus back there */
+    var first = document.querySelector('#ob-list button');
+    openSheet(0, first);
+    if (state === 'invalid') {
+      obEmail.input.value = 'ada@moor'; check(obEmail);
+      obEmail.input.focus();
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -23,6 +23,8 @@ Roles change with density, so a component keeps the right shape in both. Values 
 | `--radius-popover` | 26 (inferred) | 20 | Popovers |
 | `--radius-sheet` | 38 | 26 | Sheets, dialogs |
 
+A multi-line field (a text area) uses `min(var(--radius-control), calc(var(--control-height) / 2))`, so it keeps the single-line field's corner (22px comfortable, 8px compact) instead of becoming a huge pill.
+
 ### Card radius is a project choice
 
 The owner voted "depends" on 26px against 16px for comfortable cards. *(voted: r2p05)*
@@ -48,6 +50,8 @@ inner radius = max(outer radius − padding, --radius-min)
 ```
 
 e.g. `border-radius: max(calc(var(--radius-group) - var(--space-8)), var(--radius-min));`. `--radius-min` is 6px: deep nesting never gets sharper than that. Capsules stay capsules.
+
+The rule is for a shape that hugs its container: a control in a card, a row highlight in a menu, an image in a tile. A card that sits on a larger surface (a page, a sheet) keeps its role radius: grouped cards in a sheet are `--radius-group`, as on a page.
 
 ### Images
 

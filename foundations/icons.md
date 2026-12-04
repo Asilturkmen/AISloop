@@ -58,6 +58,14 @@ Use the familiar metaphor. Phosphor names for Apple's standard action symbols:
 | Like / Dislike | `thumbs-up` / `thumbs-down` | Alarm | `alarm` |
 | Bold / Italic / Underline | `text-b` / `text-italic` / `text-underline` | Align left | `text-align-left` |
 | File (generic) | `file` | PDF / Image / Archive / Document | `file-pdf` / `file-image` / `file-zip` / `file-doc` |
+| Back | `caret-left` | Drill down | `caret-right` |
+| Sidebar toggle | `sidebar-simple` | Menu button (sites, not apps) | `list` |
+| Selected (in a pick list or menu) | `check` | Menu value | `caret-up-down` |
+| Error / Warning | `warning-circle` / `warning` | Retry | `arrow-clockwise` |
+| Offline / Sync failed | `wifi-slash` / `cloud-slash` | Show / Hide password | `eye` / `eye-slash` |
+| Sort (table header) | `caret-up` / `caret-down` | Sort (menu) | `arrows-down-up` |
+| View options | `sliders-horizontal` | Change up / down | `arrow-up` / `arrow-down` |
+| Decrease / Increase (stepper) | `minus` / `plus` | Link onward | `arrow-right` |
 
 ## Web translation
 

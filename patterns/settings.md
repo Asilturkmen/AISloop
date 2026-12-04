@@ -62,8 +62,8 @@ Parts: a **sidebar of panes** (desktop) or a **list of panes** (phone), a **bar*
 ### Behaviour
 
 - **Changes apply immediately.** No Save button.
-- A change that needs input or validation (a new email, a password) opens a **sheet** with Cancel (leading) and Done (trailing; disabled until the input is valid).
-- Destructive actions ask for confirmation in a dialog whose destructive button names the action ("Delete account", not "OK").
+- A change that needs input or validation (a new email, a password) opens a **sheet** with Cancel (leading) and the confirming action (trailing: "Save" or "Done"; disabled until the input is valid). The sheet: [dialogs-and-sheets.md](dialogs-and-sheets.md#sheet); its fields: [forms.md](forms.md#grouped-rows).
+- Destructive actions ask for confirmation in a dialog whose destructive button names the action ("Delete account", not "OK") ([dialogs-and-sheets.md](dialogs-and-sheets.md#dialog)).
 - Every pane has its own URL (`/settings/notifications`), and settings reopen on the last pane (on phones, on the pane list).
 - Desktop web apps: Ctrl/⌘ + , opens settings.
 
@@ -72,6 +72,8 @@ Parts: a **sidebar of panes** (desktop) or a **list of panes** (phone), a **bar*
 Below 700px the sidebar becomes the first screen: a grouped list of panes with icons and chevrons, titled "Settings". Choosing a pane pushes it, with a back button labelled "Settings" in the bar. The pane content is the same grouped lists, inset by `--gutter` on both sides.
 
 ## States
+
+General rules: [states.md](states.md). What is specific here:
 
 - **Loading:** keep the layout and the labels; show values when they arrive. No skeleton shimmer over a whole pane.
 - **Saving failed:** put the control back to its previous value and say why in the group footer, in `--color-red-text`, with a way to retry.
@@ -115,4 +117,4 @@ The live example (`examples/foundations/index.html`) shows one settings pane ins
 
 ## Related
 
-[list-detail.md](list-detail.md) (the same sidebar idea) · foundations: [layout-and-spacing](../foundations/layout-and-spacing.md), [color](../foundations/color.md) (destructive, selected rows), [icons](../foundations/icons.md) · HIG digest: [settings](../research/hig-digest/settings.md), [lists-and-tables](../research/hig-digest/lists-and-tables.md), [toggles](../research/hig-digest/toggles.md)
+[list-detail.md](list-detail.md) (the same sidebar idea) · [forms.md](forms.md) · [dialogs-and-sheets.md](dialogs-and-sheets.md) · [states.md](states.md) · [navigation.md](navigation.md) · foundations: [controls](../foundations/controls.md), [layout-and-spacing](../foundations/layout-and-spacing.md), [color](../foundations/color.md) (destructive, selected rows), [icons](../foundations/icons.md) · HIG digest: [settings](../research/hig-digest/settings.md), [lists-and-tables](../research/hig-digest/lists-and-tables.md), [toggles](../research/hig-digest/toggles.md)

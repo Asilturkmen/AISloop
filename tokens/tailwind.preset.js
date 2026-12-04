@@ -91,6 +91,8 @@ module.exports = {
         grouped: v('color-bg-grouped'),
         'grouped-item': v('color-bg-grouped-item'),
         elevated: v('color-bg-elevated'),
+        'elevated-grouped': v('color-bg-elevated-grouped'),
+        'elevated-grouped-item': v('color-bg-elevated-grouped-item'),
         sidebar: v('color-bg-sidebar'),
       },
 
@@ -191,6 +193,10 @@ module.exports = {
         'content-narrow': v('width-content-narrow'),
         content: v('width-content'),
         'content-wide': v('width-content-wide'),
+        dialog: v('width-dialog'),
+        popover: v('width-popover'),
+        form: v('width-form'),
+        sheet: v('width-sheet'),
       },
 
       borderRadius: {
@@ -232,6 +238,11 @@ module.exports = {
         long: v('duration-long'),
         xlong: v('duration-xlong'),
         expressive: v('duration-expressive'),
+      },
+      // animate-spin at the token's pace (Tailwind's own is 1s). Tailwind's
+      // default spin keyframes already rotate 360 degrees.
+      animation: {
+        spin: `spin ${v('duration-spin')} linear infinite`,
       },
       transitionTimingFunction: {
         DEFAULT: v('ease-out'),

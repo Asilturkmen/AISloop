@@ -6,7 +6,7 @@
 
 [Türkçe](README.tr.md)
 
-> **Status: usable.** Hand an agent this repo and it starts at [`AGENTS.md`](AGENTS.md). Foundations, tokens, live examples, a checklist and the first three patterns (settings, list–detail, landing page) are in place; more patterns come one at a time. See [Roadmap](#roadmap).
+> **Status: usable.** Hand an agent this repo and it starts at [`AGENTS.md`](AGENTS.md). Foundations, tokens, a checklist and nine patterns with live examples are in place: navigation, list–detail, tables and dashboards, forms and sign-in, settings, dialogs and sheets, states, onboarding and landing page. Apps built only for Apple platforms get a SwiftUI translation. See [Roadmap](#roadmap).
 
 ---
 
@@ -75,17 +75,17 @@ Apple's fonts, icons and UI kits are licensed for Apple platforms only. AISloop 
 | [`AGENTS.md`](AGENTS.md) | Where an agent starts: what to read, in which order, and how to set AISloop up in a project |
 | [`preferences.md`](preferences.md) | The taste profile every rule follows |
 | [`decisions.md`](decisions.md) | Every decision, dated, with its reason |
-| [`foundations/`](foundations/) | The rules: type, colour, dark mode, layout, radii, materials, motion, icons, accessibility |
-| [`patterns/`](patterns/) | Common screens built on the foundations: settings, list–detail, landing page |
+| [`foundations/`](foundations/) | The rules: type, colour, dark mode, layout, radii, materials, motion, icons, controls, accessibility |
+| [`patterns/`](patterns/) | Common screens built on the foundations: navigation, list–detail, tables and dashboards, forms and sign-in, settings, dialogs and sheets, empty, loading and error states, onboarding, landing page |
 | [`tokens/`](tokens/) | Every value as CSS custom properties, plus a Tailwind preset |
-| [`examples/`](examples/) | Live pages built only from the tokens, in light and dark, at both densities |
+| [`examples/`](examples/) | Live pages built only from the tokens, one per pattern, in light and dark; each view and state has a URL |
 | [`checklist.md`](checklist.md) | What to check before calling a design done, including the slop test |
 | [`templates/`](templates/) | `DESIGN.md`, the file a project keeps its AISloop choices in |
 | [`research/`](research/) | The evidence: HIG digest, measurements, sources, vote results |
 | [`tools/`](tools/) | Screenshot tool used for research and for verifying designs |
-| [`apple-native/`](apple-native/) | Only for apps built solely for Apple platforms (SwiftUI/UIKit). Everything else is for any project. |
+| [`apple-native/`](apple-native/) | Only for apps built solely for Apple platforms: each foundation and pattern translated to SwiftUI, with UIKit and AppKit equivalents. Everything else is for any project. |
 
-More patterns (forms and sign-in, navigation, dialogs…) arrive as the roadmap moves on.
+When no pattern matches a screen, agents compose it from the foundations.
 
 ## Roadmap
 
@@ -95,7 +95,8 @@ More patterns (forms and sign-in, navigation, dialogs…) arrive as the roadmap 
 | 1 | Taste calibration: research, review board, 51 votes | done |
 | 2 | Foundations: type, colour, spacing, radii, materials, motion → tokens + a live example page | done |
 | 3 | `AGENTS.md` entry point and the final structure, tested with a fresh agent | done |
-| 4 | Patterns one at a time (settings, list–detail, forms, landing…), each tested in a real project | in progress: first three done |
+| 4 | Patterns (nine so far), each tried by an agent that has never seen AISloop, on a product it has never seen | nine written; the last six were built correctly by fresh agents in trial 3 and wait for the owner's round-5 votes |
+| 5 | `apple-native/`: the SwiftUI translation, API names checked against Apple's documentation | first version done |
 
 ## Disclaimer
 

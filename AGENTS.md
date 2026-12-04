@@ -8,10 +8,10 @@ These instructions apply only when a user hands you AISloop. They don't apply to
 
 1. **[`preferences.md`](preferences.md)**: the owner's taste. It wins over every other file here.
 2. **[`foundations/README.md`](foundations/README.md)**: the map of the foundation rules and the list of choices you make per project.
-3. **The foundation files your task touches** (`foundations/*.md`). For any visual work that means at least typography, colour, layout-and-spacing and accessibility.
-4. **The pattern that matches your screen**, if there is one ([`patterns/README.md`](patterns/README.md) lists them: settings, list–detail, landing page). When none matches, compose from the foundations.
+3. **The foundation files your task touches** (`foundations/*.md`). For any visual work that means at least typography, colour, layout-and-spacing, controls and accessibility.
+4. **The patterns your screen touches** ([`patterns/README.md`](patterns/README.md) lists them: navigation, list–detail, tables and dashboards, forms and sign-in, settings, dialogs and sheets, states, onboarding, landing page). Most screens use more than one, and [`patterns/states.md`](patterns/states.md) (empty, loading, error) applies to every screen. When none matches, compose from the foundations.
 5. **[`tokens/tokens.css`](tokens/tokens.css)**: every value as a CSS custom property. Build with these, never with raw numbers. Tailwind projects: [`tokens/tailwind.preset.js`](tokens/tailwind.preset.js).
-6. **The live examples**: [`examples/foundations/index.html`](examples/foundations/index.html) (an app settings screen and a landing hero) and [`examples/patterns/list-detail.html`](examples/patterns/list-detail.html), both built only from the tokens. Read them to see the rules applied.
+6. **The live examples**, built only from the tokens: [`examples/foundations/index.html`](examples/foundations/index.html) (an app settings screen and a landing hero) and one page per pattern in [`examples/patterns/`](examples/patterns/) (`list-detail`, `navigation`, `tables-and-dashboards`, `forms`, `dialogs-and-sheets`, `states`, `onboarding`). Read the one for your pattern to see the rules applied; each lists its views and states as query parameters in a comment at the top.
 
 Read when you need them:
 - [`decisions.md`](decisions.md): why things are the way they are.
@@ -22,9 +22,9 @@ Read when you need them:
 | Part | Applies to |
 |---|---|
 | Everything outside `apple-native/` | Any project: web, cross-platform, any framework |
-| [`apple-native/`](apple-native/) | Only apps built solely for Apple platforms with native frameworks (SwiftUI, UIKit, AppKit). You can tell from the project: an Xcode project with no web or Android target. |
+| [`apple-native/`](apple-native/) | Only apps built solely for Apple platforms with native frameworks (SwiftUI, UIKit, AppKit). You can tell from the project: an Xcode project with no web or Android target. Start at its [README](apple-native/README.md), then [`swiftui.md`](apple-native/swiftui.md). |
 
-When a web or cross-platform project should look like Apple, that look comes from the rest of this repo; `apple-native/` is not part of it.
+When a web or cross-platform project should look like Apple, that look comes from the rest of this repo; `apple-native/` is not part of it. In a native app it is the other way round: the system's own components, text styles, colours and symbols replace the tokens and the CSS, and the patterns' content and behaviour rules still apply.
 
 ## Decide the register first
 
@@ -64,9 +64,13 @@ Never fill the gap with a gradient blob, a glow, stock people or a generic illus
 
 Write interface copy in the project's language. In a new project, use the language the user wrote the brief in, unless they say otherwise. Record it in `DESIGN.md`.
 
+- Format dates and numbers for that language (`Intl.DateTimeFormat`, `Intl.NumberFormat`), and set `<html lang>`.
+- In languages that attach case endings to words (Turkish, Finnish, Hungarian), never glue an ending onto a variable such as a person's or an item's name: the ending depends on the word. Reword so the variable stands alone ("Silinecek kayıt: Ayşe Demir", not "Ayşe Demir'i sil").
+- Translated labels run longer than English. Let buttons, tabs and table headers wrap or grow; never clip them.
+
 ## Before you call it done
 
-Go through [`checklist.md`](checklist.md). In short: look at the result yourself in a browser, in light and dark, at a phone width and a desktop width. (No browser tool? [`tools/capture.mjs`](tools/capture.mjs) takes screenshots with an installed Chrome or Edge; run `npm install` in `tools/` once. Pass an `http://` URL or an absolute `file:///` URL, e.g. `file:///C:/project/index.html` on Windows. It doesn't click; for dialogs and other states, write a short Playwright script.) Check contrast and keyboard focus. Then run the slop test: could this page belong to any product? If yes, it isn't done.
+Go through [`checklist.md`](checklist.md). In short: look at the result yourself in a browser, in light and dark, at a phone width and a desktop width. (No browser tool? [`tools/capture.mjs`](tools/capture.mjs) takes screenshots with an installed Chrome or Edge; run `npm install` in `tools/` once. Pass an `http://` URL or an absolute `file:///` URL, e.g. `file:///C:/project/index.html` on Windows. It writes `<out>-<width>.png`, takes `--locale tr-TR` for other languages, and doesn't click: give every state you want to capture a URL parameter, or write a short Playwright script.) Check contrast and keyboard focus. Then run the slop test: could this page belong to any product? If yes, it isn't done.
 
 ## Reading from GitHub
 
