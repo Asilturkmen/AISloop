@@ -2,108 +2,85 @@
 
 ![Çapraz bir cam ışık bandıyla ikiye ayrılmış bir tanıtım sayfası. Bandın gerisinde tipik yapay zekâ girişi: neon aurora, parıltılar, parlayan butonlar, birbirinin aynı kartlar. Bandın geçtiği yerde aynı sayfa rafine edilmiş: şafakta sisli dağlar, büyük beyaz AISloop yazısı, tek buton ve tek mavi anahtarlı sakin bir ayarlar kartı.](assets/hero.png)
 
-**Yapay zekâ kodlama ajanlarının daha tek piksel çizmeden okuduğu bir tasarım kural kitabı. Böylece yaptıkları şey yapay zekânın değil, Apple'ın elinden çıkmış gibi görünür.**
+**Claude Opus için tasarım dersleri; daha iyi bir tasarımcının çalışması izlenerek yazıldı.**
 
 [English](README.md)
 
-> **Durum: kullanılabilir.** Bu repoyu bir ajana verdiğinde [`AGENTS.md`](AGENTS.md) dosyasından başlar. Temeller, token'lar, kontrol listesi ve canlı örnekleriyle dokuz kalıp yerinde: gezinme, liste–detay, tablolar ve paneller, formlar ve oturum açma, ayarlar, diyaloglar ve sayfalar, durumlar, karşılama ve tanıtım sayfası. Yalnız Apple platformları için yapılan uygulamalara SwiftUI çevirisi var. Bkz. [Yol haritası](#yol-haritası).
->
+Codex'teki GPT-6.3 Astra, Claude Opus'tan gözle görülür biçimde daha iyi arayüzler tasarlıyor. AISloop bunu aktarma denemesi: Astra'nın adım adım ne yaptığını, Opus'un tasarlamadan önce okuyacağı bir rehbere döktük. Düz Markdown ve örnekler. Kurulum yok, çalışan bir program yok, bir çatıya bağımlılık yok.
+
+```
+Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak Astra gibi tasarla."
+Opus:   AGENTS.md'yi okur  →  Astra'nın nasıl çalıştığını okur, gerçek işlerine bakar
+        →  ürününde sevilecek tek şeyi bulur ve özenle yapar
+        →  çevresine tanıdık bir yerleşim kurar  →  tekrar tekrar bakıp düzeltir
+```
+
 > Kuralların asıl hâli İngilizcedir, çünkü onları okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
 
----
+## Astra neyi farklı yapıyor
 
-## Sorun
+![Kilnbook adlı bir web uygulaması. Solda ahşap raflarda duran, elle çizilmiş on iki seramik kap. Sağda, bir sonraki fırın yüklemesinin sayfası ve fırının kalem çizimi.](astra/examples/kilnbook/shots/35-board.webp)
 
-Bir yapay zekâ ajanından arayüz isteyin, çoğu zaman belli olur. Aynı mor-mavi gradyan. Her yerde cam efekti. "Akıllı" olan her şeyin yanında bir parıltı ikonu. Her ürünü satabilecek bir başlığın altında birbirinin aynı altı yuvarlak kart. Buna **AI slop** deniyor.
+- **Yerleşim zaten bildiğin bir yerleşim.** Fikir, öğrenmen gereken bir şemaya değil; bir nesneye, kelimelere ve sıralamaya gidiyor.
+- **Ekranda tek bir şey sevgiyle yapılmış**: cilasında pencere ışığı duran bir radyo, sırrı benekli çömlekler. Geri kalan her şey sakin.
+- **Renk o şeyden geliyor** ve vurgu rengi yalnız üç dört küçük yerde tekrar ediyor.
+- **Otuz kez bakıyor.** Çalışıyor mu diye değil; satırda tek başına kalan kelimeyi, iki anlama gelen yeşili, aslında en üstte olması gereken tarihi bulmak için.
 
-Çözüm daha uzun bir prompt değil. Ajanın ihtiyacı, iyi bir ekibe yeni katılan tasarımcıya ilk gün verilen şey: gerekçeleri ve gerçek sayıları olan bir kural kitabı.
+Bunları önce Astra'yla görüşerek, sonra ona gerçek işler verip günlüğünü, kodunu ve her ekran görüntüsünü okuyarak öğrendik. Söylediği ile yaptığı her yerde aynı değildi; ayrıldıkları yerde rehber yaptığını izliyor. İşler [`astra/examples/`](astra/examples/) içinde.
 
-## AISloop nedir
+## İşe yarıyor mu?
 
-Ajanın tasarlamadan önce okuduğu düz Markdown kurallar, tasarım değişkenleri (token) ve canlı örnekler. Kurulum yok, çalışan bir program yok, bir çatıya bağımlılık yok.
+Tek istek: fatura kesmekten nefret eden serbest çalışanlar için bir uygulama. Birbirinin işini görmeyen üç ayrı tasarımcı.
 
-```
-Sen:    "AISloop'u (github.com/Asilturkmen/AISloop) kullanarak ayarlar sayfasını yap."
-Ajan:   AGENTS.md'yi okur  →  yalnız bu sayfanın gerektirdiği kuralları açar
-        →  AISloop token'larıyla kurar  →  sonucu kontrol listesine göre doğrular
-Sonuç:  Apple'ın kendi yazılımları gibi sakin, anlaşılır ve özenli bir sayfa
-```
-
-İki türü kapsar:
-
-| | Hissi | Nerede |
+| Rehbersiz Opus | Bu rehberle Opus | Astra |
 |---|---|---|
-| **Uygulama arayüzleri** | Apple'ın kendi uygulamaları: Ayarlar, Notlar, Mail, Finder, Pages | listeler, ayarlar, editörler, paneller |
-| **Ürün ve tanıtım sayfaları** | apple.com: büyük yazı, güçlü görsel, atmosfer | ürün sayfaları, lansmanlar, tanıtım sayfaları |
+| ![Her faturanın zaman ekseninde çentikli bir çubuk olduğu yeşil ekran](astra/examples/same-brief/tally-1-opus-alone.webp) | ![Sakin mavi bir alan, "£11,872 is really yours" cümlesi, tek bir ahşap çubuk ve altında sade bir liste](astra/examples/same-brief/tally-2-opus-guided.webp) | ![Üzerinde "Yours to keep $3,825" yazan sarı bir bilet, faturayla koşan çizgi film parası ve altında bir tablo](astra/examples/same-brief/tally-3-astra.webp) |
 
-## Farkı ne
+Rehber Opus'u zekice bir şemadan sakin bir ürüne taşıyor. Bu işte Astra hâlâ önde. Yorumlarıyla birlikte diğer karşılaştırmalar [`astra/examples/same-brief/`](astra/examples/same-brief/) içinde. Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
 
-**Stili değil, özensizliği yasaklar.**
-Çoğu anti-slop listesi görünümleri yasaklar: cam yok, koyu giriş yok, ışıma yok. AISloop yasaklamaz. Özenle yapılmış popüler bir görünüm kabul edilir. Yasaklanan, slop'u slop yapan şeydir:
+## Bir projede kullanmak
 
-| Çöp slop | Kaliteli (popüler bir stil olsa bile) |
+1. Bu repoyu projene klasör ya da submodule olarak ekle, ya da ajana yalnız bağlantısını ver.
+2. `CLAUDE.md` ya da `AGENTS.md` dosyasına, gerçek yolu yazarak tek satır ekle:
+   `Before any design work, read <AISloop yolu>/AGENTS.md and design the way it says.`
+3. Neye ihtiyacın varsa iste. Ajan projenin tasarım kararlarını bir `DESIGN.md` dosyasında tutar, böylece sonraki ekran da aynı ürüne ait olur.
+
+Yalnız bağladığın yerde geçerlidir. Senin isteğin, markan ve var olan tasarımın her zaman önce gelir.
+
+Opus görsel üretemez. Makinede Codex varsa rehber, ona nasıl görsel sipariş edeceğini gösterir. Yoksa kodla çizer ya da gerçek fotoğraf için işaretli bir yer bırakır.
+
+## İçinde ne var
+
+| Yol | |
 |---|---|
-| Her ürüne uyan metin | Yalnız bu ürüne ait söz ve görsel |
-| Aynı altı kart, aynı giriş | Tek güçlü fikir, gerisi sakin |
-| Etkileyici görünsün diye eklenmiş efekt | Hiyerarşiyi ya da atmosferi taşıyan efekt |
-| Stok avatarlar, uydurma sayılar | Gerçek ya da gerçekçi içerik, uç durumlar dahil |
-| Sıkışık satırlar, düşük kontrast, kesik metin | Ölçülmüş hiza, boşluk ve kontrast |
-| Sahte Mac pencereleri | Apple'ın oranları ve davranışı, dürüstçe web'e çevrilmiş |
+| [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer |
+| [`astra/README.md`](astra/README.md) | Yöntem |
+| [`astra/making-things.md`](astra/making-things.md) | Nesne, amblem, ikonlar: görsel siparişi yazmak ve SVG ile hacimli çizim tarifi |
+| [`astra/craft.md`](astra/craft.md) | Yazı, renk, yüzeyler, bileşenler, hareket ve metin; ölçülmüş değerlerle |
+| [`astra/web-apps.md`](astra/web-apps.md) · [`astra/landing-pages.md`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
+| [`astra/looking.md`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden gerçek notlarla |
+| [`astra/thinking.md`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
+| [`astra/examples/`](astra/examples/) | Astra'nın işleri: kod, günlük ve ekran görüntüleri |
 
-**Hafızadan değil, kanıttan kurulur.**
-- Apple'ın tasarım rehberinden (HIG) **92 sayfa**: konu konu, Apple'ın verdiği her sayıyla.
-- Güncel iOS, iPadOS ve macOS uygulamalarından **89 resmi ekran görüntüsü**, **piksel piksel ölçüldü**: satır yükseklikleri, kenar boşlukları, köşe yarıçapları, renk katmanları.
-- **Apple'ın kendi web uygulamaları** (Music, Podcasts, App Store, Maps, Developer) tarayıcıda canlı ölçüldü: "Apple web için tasarlasa nasıl yapardı" sorusunun en yakın cevabı.
-- Tasarım ilkeleri, Liquid Glass ve yapay zekâ destekli prototipleme üzerine **WWDC oturumları**.
+## İsteğe bağlı Apple bölümü
 
-**Ortalama bir zevkten değil, gerçek bir zevkten kurulur.**
-Apple'ın rehberi Apple'ın ne yaptığını söyler; senin neyi sevdiğini söylemez. AISloop'taki her yön, seçeneklerin yan yana konup gözle oylandığı bir panodan geçer. Sonuç [`preferences.md`](preferences.md) dosyasında, her karar ve gerekçesi [`decisions.md`](decisions.md) dosyasında durur.
+AISloop, özenle yapılmış Apple yazılımları gibi hissettiren arayüzler için bir kural kitabı olarak başladı. O bölüm tamam ve ayrı duruyor: temeller, token'lar, dokuz kalıp, kontrol listesi, canlı örnekler ve SwiftUI çevirisi. Apple görünümü istersen ajan [`APPLE.md`](APPLE.md) dosyasından başlar. İkisi asla karıştırılmaz.
 
-**Kopyalamaz, çevirir.**
-Apple'ın yazı tipleri, ikonları ve UI kitleri yalnız Apple platformları için lisanslıdır. AISloop bunların hiçbirini içermez. Oranları, hiyerarşiyi ve davranışı alır, sade web diline çevirir: sistem yazı tipi yığını, CSS değişkenleri, açık lisanslı ikon seti.
-
-## Araştırmanın bulduğu birkaç şey
-
-- Apple'ın kendi web uygulamaları iOS'un 17 px'ini değil, **macOS'un yazı ölçeğini** (13 px gövde) kullanıyor.
-- **Cam çerçeveye aittir, içeriğe asla.** HIG, gerçek uygulamalar ve Apple'ın web CSS'i aynı şeyi söylüyor.
-- İç içe köşeler hesaplanabilir bir kurala uyuyor: **iç yarıçap = dış yarıçap − boşluk**, en az 6 px civarında.
-- **Her ekranda tek vurgu rengi**, en olası tek eylemde; araç çubukları ve ikonlar tek renk.
-- Apple'ın web uygulamalarında koyu mod **siyah değil, koyu gri (#1f1f1f)**.
-
-## Düzen
-
-| Yol | İçinde ne var |
+| Yol | |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer: neyi hangi sırayla okuyacağı ve AISloop'u bir projeye nasıl kuracağı |
-| [`preferences.md`](preferences.md) | Her kuralın uyduğu zevk profili |
-| [`decisions.md`](decisions.md) | Her karar, tarihi ve gerekçesiyle |
-| [`foundations/`](foundations/) | Kurallar: yazı, renk, koyu mod, yerleşim, köşeler, malzeme, hareket, ikonlar, kontroller, erişilebilirlik |
-| [`patterns/`](patterns/) | Temeller üzerine kurulu, sık kullanılan ekranlar: gezinme, liste–detay, tablolar ve paneller, formlar ve oturum açma, ayarlar, diyaloglar ve sayfalar, boş, yükleniyor ve hata durumları, karşılama, tanıtım sayfası |
-| [`tokens/`](tokens/) | Bütün değerler CSS değişkeni olarak, ayrıca Tailwind ön ayarı |
-| [`examples/`](examples/) | Yalnız token'larla yapılmış canlı sayfalar: her kalıp için bir tane, açık ve koyu; her görünümün ve durumun kendi adresi var |
-| [`checklist.md`](checklist.md) | Bir tasarıma "bitti" demeden önce kontrol edilecekler, slop testi dahil |
-| [`templates/`](templates/) | `DESIGN.md`: bir projenin AISloop seçimlerini tuttuğu dosya |
-| [`research/`](research/) | Kanıtlar: HIG özeti, ölçümler, kaynaklar, oy sonuçları |
-| [`tools/`](tools/) | Araştırma ve tasarım doğrulama için ekran görüntüsü aracı |
-| [`apple-native/`](apple-native/) | Yalnız Apple platformları için yapılan uygulamalar: her temel ve kalıbın SwiftUI karşılığı, UIKit ve AppKit eşdeğerleriyle. Geri kalan her şey her proje için. |
+| [`APPLE.md`](APPLE.md) | Giriş kapısı: neyi hangi sırayla okuyacağı |
+| [`preferences.md`](preferences.md) | Kuralların izlediği zevk profili |
+| [`foundations/`](foundations/) · [`patterns/`](patterns/) · [`tokens/`](tokens/) | Kurallar, sık kullanılan ekranlar, bütün değerler CSS değişkeni olarak ve Tailwind ön ayarı |
+| [`examples/`](examples/) · [`checklist.md`](checklist.md) | Yalnız token'larla yapılmış canlı sayfalar ve kontrol listesi |
+| [`apple-native/`](apple-native/) | SwiftUI; yalnız Apple platformları için yapılan uygulamalara |
+| [`research/`](research/) | Kanıtlar: 92 sayfa HIG özeti, ölçülmüş 89 ekran görüntüsü, oy sonuçları |
 
-Bir ekrana uyan kalıp yoksa ajan onu temellerden kurar.
-
-## Yol haritası
-
-| Faz | | Durum |
-|---|---|---|
-| 0 | İskelet, lisans, karar kaydı | bitti |
-| 1 | Zevk kalibrasyonu: araştırma, pano, 51 oy | bitti |
-| 2 | Temeller: yazı, renk, boşluk, köşeler, malzeme, hareket → token'lar + canlı örnek sayfa | bitti |
-| 3 | `AGENTS.md` giriş kapısı ve son yapı, yeni bir ajanla denendi | bitti |
-| 4 | Kalıplar (şimdilik dokuz), her biri AISloop'u hiç görmemiş bir ajanla, görmediği bir üründe denenerek | dokuzu yazıldı; son altısını 3. denemede yeni ajanlar doğru kurdu, sahibinin 5. tur oylarını bekliyor |
-| 5 | `apple-native/`: SwiftUI çevirisi, API adları Apple'ın belgelerinden doğrulandı | ilk sürüm bitti |
+İki bölümün de her kararı ve gerekçesi [`decisions.md`](decisions.md) dosyasında.
 
 ## Uyarı
 
-AISloop, Apple'ın tasarım dilinden esinlenmiştir; Apple Inc. ile bağlantısı yoktur ve Apple tarafından onaylanmamıştır. Repoda Apple'a ait hiçbir dosya yoktur: logo, ikon, yazı tipi (ör. SF Pro), UI kiti ya da ekran görüntüsü bulunmaz. Ürün adları yalnız ürünlere atıf için kullanılır.
+AISloop bağımsız bir projedir. OpenAI, Anthropic ya da Apple ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır; bazı örnek görseller yapay zekâ ile üretilmiştir. Repoda Apple'a ait hiçbir dosya yoktur: logo, ikon, yazı tipi, UI kiti ya da ekran görüntüsü bulunmaz. Ürün adları yalnız ürünlere atıf için kullanılır.
 
 ## Lisans
 
-[MIT](LICENSE)
+[MIT](LICENSE). `astra/examples/` içindeki yazı tipleri kendi lisansını (SIL Open Font License) korur; lisanslar yanlarında durur.

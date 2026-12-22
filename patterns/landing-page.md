@@ -37,7 +37,7 @@ Not for documentation, blog posts or pricing pages; those have their own needs.
 
 - **One idea.** A headline that says what the product does for whom, in words only this product could use. Then a lead (`--text-lead`, one to three lines) with the how. Then one primary action (accent button) and at most one secondary action as a text link with an arrow (`arrow-right`), in `--color-label` (`--color-on-media` over an image), never the accent. The secondary action only leads somewhere ("How it works"); it never starts the main task.
 - Headline in `--text-display-1`, at most three lines at every width. Size and weight are project choices ([typography.md](../foundations/typography.md#display-scale-landing-and-product-pages)).
-- **The image carries the atmosphere.** Follow the image order in [`AGENTS.md`](../AGENTS.md#images). Two layouts work:
+- **The image carries the atmosphere.** Follow the image order in [`APPLE.md`](../APPLE.md#images). Two layouts work:
   - **Full-bleed image** with the text on its calm side: the hero becomes a dark island (`data-theme="dark"`), text in `--color-on-media` over a scrim strong enough for the brightest pixel under each line ([color.md](../foundations/color.md#text-on-photos-and-video)).
   - **Split:** text on one side, the image or the real product screen on the other, on the page background.
 - Hero height: headline, lead and actions must be visible without scrolling at 1366×768 and 390×664, together with the image's subject. A floor like `min-height: min(100svh, 56rem)` is fine; a plain `100vh` that pushes content below the fold on short screens is not.
@@ -87,7 +87,7 @@ One reveal of the hero on load (`--duration-expressive`, `--ease-emphasized`); s
 
 ## States
 
-- **No image yet:** see the image order in `AGENTS.md`; never a gradient placeholder.
+- **No image yet:** see the image order in `APPLE.md`; never a gradient placeholder.
 - **Signed-in visitor:** the primary action changes to "Open <product>"; nothing else moves.
 - **Slow image:** reserve its space (`width`/`height` or `aspect-ratio`) so the layout doesn't jump; give the hero image `fetchpriority="high"` and lazy-load the rest.
 
@@ -122,4 +122,4 @@ Live example: the Kestrel page ([`examples/foundations/index.html`](../examples/
 
 ## Related
 
-[AGENTS.md](../AGENTS.md#images) (images) · foundations: [typography](../foundations/typography.md), [color](../foundations/color.md), [motion](../foundations/motion.md), [layout-and-spacing](../foundations/layout-and-spacing.md) · [checklist.md](../checklist.md) (the slop test)
+[APPLE.md](../APPLE.md#images) (images) · foundations: [typography](../foundations/typography.md), [color](../foundations/color.md), [motion](../foundations/motion.md), [layout-and-spacing](../foundations/layout-and-spacing.md) · [checklist.md](../checklist.md) (the slop test)

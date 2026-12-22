@@ -38,7 +38,7 @@ Three web rules flip on native, because the reason behind them is gone:
 
 ## How to work
 
-1. Read [`AGENTS.md`](../AGENTS.md) and [`preferences.md`](../preferences.md) as for any project, then this folder instead of `tokens/` and the CSS parts of the foundations.
+1. Read [`APPLE.md`](../APPLE.md) and [`preferences.md`](../preferences.md) as for any project, then this folder instead of `tokens/` and the CSS parts of the foundations.
 2. Read the pattern that matches the screen for its content and behaviour rules, then its row in [swiftui.md](swiftui.md#patterns) for the container.
 3. Check every API against the project's deployment target. swiftui.md gives the minimum OS wherever it is newer than iOS 17 or macOS 14.
 4. Before calling it done: light and dark, the largest accessibility text size, Increase Contrast, Reduce Transparency, Reduce Motion, VoiceOver, the smallest phone and a wide window. Then the slop test.

@@ -1,0 +1,95 @@
+# Web apps
+
+Tools, lists, booking, dashboards. You usually make either a tidy admin panel that could belong to anyone, or a clever diagram people have to learn. Astra makes a familiar tool with something of the product's own world in it.
+
+## Familiar layout, own world
+
+Five real examples:
+
+| Product | Layout everyone knows | What makes it its own |
+|---|---|---|
+| Pottery kiln | Items on the left, a cart on the right | The items are pots standing on wooden ledges; the cart is the load, with a pen drawing of the kiln |
+| Mountain hut | A guest table, most overdue first, with a side column | A panorama of the ridge and the hut behind the date; at the side, a plan of the bunks and tonight's soup pot with "20 kişilik" (for 20 people) |
+| Invoicing | A summary on top, a plain table below | The summary is a yellow ticket that does the subtraction ("Yours to keep"), with a coin running off with a bill; each job in the table has a small drawing |
+| Law office deadlines | A week strip, the day's list, the open case beside it | A dark letterhead with an engraved courthouse, repeated on every page; in the open case, the deadline drawn from the date of service to the last day |
+| Error tracker | A mail reader: list, then a large open message | The open message shows the deploy, the burst of errors after it, the changed lines and their author |
+
+So choose the skeleton first, by the job:
+
+- **Work through a queue:** list and open item (mail reader).
+- **Put things together:** source and sheet (shop and cart).
+- **Watch and react:** list ordered by urgency, with the reason and the action in each row.
+- **Look after one thing over time:** cards with a picture and steps.
+- **Do one task:** a single column with the result beside it or below.
+
+A shape can carry through as well. In the invoicing app, the ticket on the home screen has a tear-off end with two errands. The confirmation after sending is the same ticket in green, and on the phone it tears the other way. That makes five screens feel like one product, without a single extra decoration.
+
+Then ask where the product's object lives in it. Usually in the items themselves, the header, or one panel at the side. In a tool, it supports the work and never pushes it below the fold.
+
+## Not another dashboard
+
+Four number cards and a chart are what you draw when you haven't decided what the person needs. Give a figure its own place only when somebody acts on it, and put it next to the thing it's about: "for 20 people, 15 standard, 5 vegetarian" beside the soup pot. Counts that only sort a list belong on its tabs. If money is the subject, do the subtraction for them and show the answer, then the list they can check it against.
+
+A greeting is fine if something useful follows it immediately.
+
+## The order of things
+
+- **Most urgent first, with the reason in the row:** the guest who is 55 minutes late comes first, with "55 min late" in the status column and the last message one tap away.
+- **The one-tap action is in the row**, and it can be undone: "Geldi" (arrived), then "Undo" in the message and in the record.
+- **Connected things light up together.** Point at a guest, and their bunk lights up on the plan. Point at the bunk, and the guest does.
+- **What is confused must be shown side by side.** Cone 6 and Cone 06, large, in one box. A sentence explaining the difference doesn't work.
+- **If people must trust a result, let them check it with a finger.** Astra's deadline app first showed two dates and an arrow. At look 14 it noticed that nobody could verify the 14 days without another calendar, called this more important than all the small adjustments, and added a small month with the days numbered 1 to 14. A guided Opus put the two conflicting dates on either side of the envelope they were counted from.
+- **A confirmation must not cover what it confirms.** Twice in the same app, Astra's message lay on top of the row or the clock that had just changed. It gave the message its own space, and wrote the result into the record too (who, when), for whoever misses the message.
+- **A warning is bigger than the thing it's about**, and offers the fix as its main button: "Move to Cone 06 queue". The second button does nothing on purpose: "Leave on hold".
+
+## Charts
+
+Draw one only when its shape is the evidence, and mark the moment that explains it. In the error tracker, a dashed line labelled "v2.14.0" stands at 10:24. Before it, nothing. After it, red bars. Nobody has to read an axis to know which deploy did it. Below the chart come the changed lines, and the person who wrote them with one button: "Assign to Maya".
+
+Small bars in each row of the list show which problems are growing. They have no axis and no legend, and need none.
+
+Keep the accent for that evidence. In a red-accented tool, if the buttons, the links and the badges are red too, the evidence disappears: there the main button is ink.
+
+## The answer on the phone
+
+The phone version is often for a different person with a different question. The studio manager loads kilns on a laptop. The member stands at a bus stop and wants to know when to collect a bowl.
+
+- Write the phone person's sentence separately.
+- Put the answer in the top third, beside the object, in the heading face. Astra's largest correction in the pottery app was exactly this: the date had been last on the card, in 14px. It moved up 300px and grew to 29px.
+- When the state changes, the answer changes with it. Once the cup is ready, the date isn't interesting any more: "Shelf B" takes its place, and the card turns from oat to pale green.
+- Sheets from the bottom instead of dialogs, one main button within reach, targets of 44px.
+- Check 390 × 844, then 320 wide, then a short phone.
+
+## Data
+
+- Write the data before the layout, as a small world that agrees with itself. If there are 12 pieces on the shelf, count them. Totals, lists, badges and details must match after every action.
+- Use names, places and dates that sound real for the product. Avoid real companies.
+- Include the difficult ones: the longest name, the person with two bookings, the item with a missing field, the group of six.
+- State the current time in the demo, and calculate from it.
+- Native date and time fields follow the browser, not the page. On a Turkish screen Astra found `12/18/2026` and `05:00 PM`. Where a date matters, show it in the page's own format and look at the field in a picture.
+
+## States
+
+Design these as real screens and look at each one:
+
+- **Ordinary**, half way through the day.
+- **One thing wrong:** late, blocked, mismatched, offline.
+- **Just done:** the item has moved to its new place and is marked for a few seconds.
+- **Full:** the eighth pot, the last bed. The layout tightens instead of scrolling inside a panel.
+- **Empty the first time:** the object again, one sentence, one button. It isn't the ordinary screen with zeros in it. Astra's first version greeted a new user with "All caught up!" and three zeros, and it called that "a bad first impression". The same ticket now says "Let's get you paid."
+- **Nothing found:** what was searched, and a way back.
+- **Finished:** what happens next, and when.
+- **Didn't work:** what was kept, what didn't change, try again.
+
+Four things are often forgotten: focus returns to where it was, Back works, input survives an error, and a second tab doesn't sell the same bed twice.
+
+## Density
+
+- Someone who uses it all day: 14px text, rows of about 50px, at least eight useful rows on a 1280 × 720 laptop. Count them.
+- Someone who comes once: space, one question at a time, larger type.
+- Between 768 and 1100px good layouts fall apart. Check there, and let the side sheet go below or behind a button.
+- No scrolling area inside a panel if you can avoid it. If the fifth item hides under an edge, make a compact row.
+
+## Check that it works
+
+Click through the main task with a real browser: add, remove, undo, finish, reload. Test with the keyboard. Run an accessibility check. Look for sideways overflow from 320 to 1920. Fix what you find before you show it.

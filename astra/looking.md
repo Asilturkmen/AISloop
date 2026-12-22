@@ -1,0 +1,75 @@
+# Looking at your own screen
+
+In the five jobs with a log, Astra looked at its screens 33 to 41 times before it stopped. You usually look four or five times, mostly to confirm that things work. This is the easiest of its habits to copy, and it shows in the result.
+
+## What really happens
+
+Asked about its habits, Astra said its first revision is often large and disruptive. Its logs show something else. **The first render was already close**, because the picture was decided in words beforehand and the main object was made first. In the pottery app, the opening composition "changed surprisingly little" between look 1 and look 35: the shelf moved up by 12 pixels. What followed was dozens of small, exact corrections, and one large one in the place where the answer had been buried.
+
+So don't tear up a good first screen to prove that you're revising. But if the first render isn't close, something was skipped earlier: go back to the picture or to the object. Polishing won't save it.
+
+## The loop
+
+1. Render one view at one real size, in one real state. Save it with a number, and keep the bad ones.
+2. **Open it and write what you noticed**, in the first person: where your eye went first, what you like, what bothers you. If nothing bothers you, write that and move on.
+3. Fix that, and say how big the change is. Leave the rest alone.
+4. Next view or state. Reach states by really clicking, and not only through a prepared URL.
+
+Rotate through the sizes: 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
+
+## What it notices
+
+These are Astra's own words from two logs, cut to the relevant part. Read them for the kind of thing it sees.
+
+**The answer is in the wrong place**
+- "I read 'Loaded' twice before I found what Nora is most likely to want, a little date all the way down on the right." It moved the date up 300px, next to her pot, from 14px sans to 29px serif.
+- "'Ready' three times, 'shelf B' once and tiny." The shelf number took the date's place, and the extra sentence went.
+- "The piece and the dismiss control are both louder than the problem."
+
+**Text that breaks badly**
+- "The worst break on this screen is 'Cone' at the end of one line and '06' on the next. That's exactly the distinction this product is supposed to make easy." The two codes became a pair, side by side, in large figures.
+- A last line with a single word on it: "There's a stray 'yours.'", and a lone "crackle." at the end of a paragraph that "irritates me". It rewrites the sentence or balances the paragraph. Every time.
+- "The headline reads almost 'Isitworth'." Tracking was too tight for that face, so it backed off and gave the words more space.
+
+**Something sends the wrong signal**
+- "The close button is getting an enormous red focus ring on entry, which reads as an error." Focus now starts on the dialog's title.
+- "Cooling and ready are also identical greens here." One moved to blue, and then the same blue was carried through on the phone.
+- "There is a green zero beside Ready, which makes little sense."
+- "'Start firing?' above an actual picture of an electric kiln, followed by a paragraph explaining that this doesn't start the kiln." The button became "Mark as firing".
+
+**Words that promise or repeat too much**
+- "A date for an unassigned pot could sound like a promise." The caption became "Earliest possible firing".
+- "I'm saying 22 years twice."
+- "'Check your clay' tells Ben to do something. The next sentence says Mina needs to do it."
+
+**Things that are nearly there**
+- "The little pots in the load list look bottom-heavy against the text." Each was lifted by an amount that depends on its shape, 0 to 13px.
+- "I see four and a few pixels of a fifth underneath a rule […] I did this to myself with the 31vh height limit." It removed the scrolling inside the panel and made a compact row for full loads.
+- "The peach highlight is too square and the remove icon is right on its edge."
+- "The underline on Aksel's signature, on the other hand, is a *spear*."
+
+**And what it leaves alone**
+- "The tape just catches his hair. I like this."
+- "The third ledge just meets the bottom edge. I prefer this to shrinking everything until the last labels fit."
+- Often it changes nothing, and says so: in 9 of its 40 looks at the pottery app.
+
+## Checks that aren't about looks
+
+Between the looks it runs the real thing: choose a file, change it, remove it, mistype the email, close and come back; two tabs booking the same bed; Back, Escape and Tab; an automatic accessibility check; no sideways scroll at any width from 320 to 1920. This found real bugs, and several changed the design.
+
+## When something large is wrong
+
+Signs, and the first thing to try:
+
+| You see | Try |
+|---|---|
+| Everything is equally loud, and the thumbnail is even and busy | Remove one competing element. Quiet the colour of everything except the main object and the main action. |
+| It looks like a diagram, an infographic or a children's book | The object isn't made well enough. Go back to [`making-things.md`](making-things.md), or take the drawing out and use a familiar list or table. |
+| You have to explain how to read it | Use a layout people already know. Keep the idea in the object, the words and the order of things. |
+| It could belong to any product | It has no thing, no mark and no words of its own. Add those, not effects. |
+| The first screen is an introduction and the work starts below | Shorten the introduction to a heading |
+| On the phone, the answer needs a scroll | Put the answer beside the object, at the top |
+
+## When to stop
+
+When two or three looks in a row end with "no change", and the states you haven't looked at are used up. Then write down what you would still change, and what you couldn't test: a real phone, a real user, the real photos.

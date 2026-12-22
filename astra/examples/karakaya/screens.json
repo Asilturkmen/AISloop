@@ -1,0 +1,10 @@
+[
+  {"name":"gunluk","url":"index.html?ekran=defter","width":1440,"height":900},
+  {"name":"geciken-misafir","url":"index.html?ekran=misafir&id=20260912-07","width":1440,"height":900},
+  {"name":"yeni-kayit","url":"index.html?ekran=yeni&yatak=05","width":1440,"height":900},
+  {"name":"bos-gece","url":"index.html?ekran=defter&gun=2026-09-14","width":1440,"height":900},
+  {"name":"mutfak","url":"index.html?ekran=mutfak","width":1440,"height":900},
+  {"name":"yolcu","url":"index.html?ekran=telefon&id=20260912-12","width":390,"height":844},
+  {"name":"saat-bildir","url":"index.html?ekran=saat&id=20260912-12","width":390,"height":844},
+  {"name":"guncellendi","url":"index.html?ekran=bildirim&id=20260912-12","width":390,"height":844}
+]

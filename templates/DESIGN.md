@@ -1,6 +1,6 @@
 # Design
 
-This project's design follows [AISloop](https://github.com/Asilturkmen/AISloop). AISloop's rules apply unless this file says otherwise.
+This project's design follows the Apple part of [AISloop](https://github.com/Asilturkmen/AISloop) (`APPLE.md`). Its rules apply unless this file says otherwise.
 
 - **AISloop version:** <!-- commit hash or date of the tokens.css copy -->
 - **Tokens:** <!-- path to the copied tokens.css, and the Tailwind preset if used -->

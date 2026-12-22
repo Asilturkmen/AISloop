@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 450" fill="#191a18">
+ <defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="2.5" cy="2.5" r="1.15"/>
+  </pattern>
+  <pattern id="light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="2.5" cy="2.5" r=".76"/>
+  </pattern>
+  <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+    <path d="M2 0v5" stroke="#191a18" stroke-width="2"/>
+  </pattern>
+  <path id="star" d="M0-21C3-4 3-3 17 0C3 3 3 5 0 21C-3 5-3 3-17 0C-3-3-3-4 0-21Z"/>
+ </defs>
+ <!-- Flight path and printer's shadow -->
+ <path d="M6 310C42 307 85 273 86 243C87 211 48 216 53 249C60 294 125 290 175 234" fill="none" stroke="#191a18" stroke-width="3.4" stroke-dasharray="9 11" stroke-linecap="round"/>
+ <path d="M181 417C181 409 251 403 353 404C465 404 527 409 526 415C525 422 458 426 352 426C259 426 181 423 181 417Z" fill="url(#dots)"/>
+ <path d="M308 415Q365 411 459 411Q524 411 520 415Q496 420 342 417Z"/>
+ <use href="#star" transform="translate(474 94) rotate(9) scale(1.1)"/>
+ <use href="#star" transform="translate(504 67) scale(.57)"/>
+ <use href="#star" transform="translate(125 342) rotate(-8) scale(.82)"/>
+ <use href="#star" transform="translate(155 364) scale(.48)"/>
+ <path d="M118 99Q96 83 87 74C81 67 92 62 98 70L121 96Q123 101 118 99ZM105 116L69 108Q59 105 60 100Q62 94 72 98L107 112Q111 116 105 116ZM102 132L77 138Q67 140 68 133Q68 129 76 129L102 128Q107 130 102 132Z"/>
+ <!-- Handle -->
+ <g transform="translate(276 183) rotate(42)">
+   <path d="M150-18H208V22H149Z" stroke="#191a18" stroke-width="6" fill="#fffdf6"/>
+   <path d="M155-4H198V21H155Z" fill="url(#lines)"/>
+   <path d="M157 7H199V21H157Z"/>
+   <rect x="180" y="-26" width="149" height="63" rx="29"/>
+   <path d="M188-30Q189-33 199-33L317-36C351-36 353 32 318 33L201 34Q190 33 187 23C181 6 181-15 188-30Z" stroke="#191a18" stroke-width="4"/>
+   <path d="M204-23C211-28 303-29 315-26Q332-25 335-4Q328-18 313-18L210-17Q201-17 204-23Z" fill="#fffdf6"/>
+   <path d="M183-25Q182-29 188-29H197C191-16 191 13 198 31H191Q184 30 183 25Q177 1 183-25Z" fill="#fffdf6" stroke="#191a18" stroke-width="4"/>
+   <path d="M181-4H191V23H181Z" fill="url(#lines)"/>
+ </g>
+ <!-- Lens and rim -->
+ <circle cx="281" cy="192" r="160" stroke="#191a18" stroke-width="4"/>
+ <circle cx="275" cy="182" r="160"/>
+ <path d="M136 265A162 162 0 0 0 420 113" fill="none" stroke="#fffdf7" stroke-width="2.3"/>
+ <circle cx="275" cy="182" r="144" fill="#fffef8" stroke="#fffef8" stroke-width="3"/>
+ <circle cx="276" cy="183" r="142" fill="none" stroke="#191a18" stroke-width="2.5"/>
+ <path d="M147 239A141 141 0 0 0 398 113C432 210 346 337 220 302Q170 286 147 239Z" fill="url(#light)"/>
+ <path d="M118 204A158 158 0 0 1 263 25C191 35 123 104 118 204ZM307 28Q363 39 399 91Q365 51 307 28" fill="#fffdf7"/>
+ <path d="M325 65Q364 82 380 121M385 133L388 141M152 169Q159 113 210 82" stroke="#191a18" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M312 74Q341 81 353 107Q332 87 312 74"/>
+ <!-- The fugitive -->
+ <ellipse cx="269" cy="283" rx="69" ry="4.5" fill="url(#dots)"/>
+ <g stroke="#191a18" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none">
+   <path d="M251 135Q245 91 211 90M273 128Q283 83 304 88" stroke-width="5"/>
+   <path d="M223 194Q193 218 180 190M302 180Q332 157 348 192" stroke-width="8"/>
+   <path d="M250 232Q214 230 208 263M284 236Q296 270 341 243" stroke-width="10"/>
+  </g>
+  <g stroke-width="2">
+   <circle cx="210" cy="90" r="7.5"/><circle cx="305" cy="88" r="7.5"/>
+   <path d="M191 191Q187 179 178 178Q168 178 169 188Q170 198 180 200Q188 199 191 191"/>
+   <path d="M337 190Q338 201 350 203Q362 204 359 192Q356 182 348 182Q340 183 337 190"/>
+   <path d="M215 262Q214 246 204 244C199 241 190 243 188 253Q186 264 199 276Q208 282 212 275Z"/>
+   <path d="M333 243Q330 234 333 228Q337 221 344 228Q355 239 347 251L339 253Z"/>
+  </g>
+  <path d="M211 184C214 149 234 118 270 115C307 112 334 155 326 202C320 239 280 249 248 238C217 228 207 212 211 184Z" fill="#ff502c" stroke-width="5.5"/>
+  <path d="M298 126C326 165 315 208 290 221Q263 239 221 217C256 259 327 247 327 189C328 162 314 135 298 126Z" fill="url(#dots)" stroke="none"/>
+  <path d="M243 210Q250 196 266 206" stroke-width="4.5" fill="none"/>
+  <path d="M250 212L254 211" stroke-width="2" fill="none"/>
+  <g transform="rotate(12 241 155)">
+   <ellipse cx="222" cy="157" rx="19" ry="30" fill="#fffef7" stroke-width="4"/>
+   <ellipse cx="211.8" cy="158" rx="8.6" ry="15.5" stroke="none"/>
+   <ellipse cx="261" cy="155" rx="22.5" ry="32" fill="#fffef7" stroke-width="4"/>
+   <ellipse cx="250" cy="156" rx="9.7" ry="17.5" stroke="none"/>
+   <g fill="#fffef7" stroke="none"><circle cx="214" cy="152" r="3.2"/><circle cx="253" cy="149" r="3.4"/></g>
+  </g>
+  <path d="M335 141Q354 117 361 134Q363 145 335 141ZM330 131Q333 110 342 113Q351 117 330 131Z" stroke="none"/>
+  <path d="M347 214l31-5M362 224l12-2M313 272l23-5" fill="none" stroke-width="3"/>
+ </g>
+</svg>

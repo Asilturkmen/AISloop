@@ -57,7 +57,7 @@ Parts: a **welcome screen** (name, one sentence, up to three points, one image, 
 - Content, in order: the product's name ("Welcome to Kestrel"), one sentence saying what the person will do first, at most three points, one primary action.
 - Headline: `--text-large-title`, on a full page and in a sheet. Sentence: `--text-body`, `--color-label-secondary`, within `--width-prose`.
 - Points are concrete facts about this product ("Every note is stamped with place, time and weather"), not virtues ("Fast", "Simple"). Title in `--text-headline`, one line in `--text-subheadline` `--color-label-secondary`, a leading icon (`regular`, `--icon-size-lg`, `--color-label`) only when it names the fact. No cards around points.
-- **One real image**, by the image order in [`AGENTS.md`](../AGENTS.md#images): a product-specific photo or illustration, or the product's real interface. `--radius-group`, real `alt` text. No mascots, stock people, abstract shapes or gradient art.
+- **One real image**, by the image order in [`APPLE.md`](../APPLE.md#images): a product-specific photo or illustration, or the product's real interface. `--radius-group`, real `alt` text. No mascots, stock people, abstract shapes or gradient art.
 - Layout: text leading and image trailing within `--width-content`; without an image, one centred column of `--width-content-narrow` with the text left-aligned. Background `--color-bg`.
 - The action says "Get started" when setup follows and "Continue" when the app opens next. It is the only accent on the screen.
 

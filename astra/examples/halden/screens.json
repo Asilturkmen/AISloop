@@ -1,0 +1,9 @@
+[
+  {"name":"The shop window","url":"index.html","width":1440,"height":900},
+  {"name":"The shop window on a phone","url":"index.html","width":390,"height":844},
+  {"name":"At the workbench","url":"index.html?section=workshop","width":1440,"height":900},
+  {"name":"Clock repairs","url":"index.html?item=clock","width":390,"height":844},
+  {"name":"Request an estimate","url":"index.html?view=request","width":1440,"height":900},
+  {"name":"Photo and fault","url":"index.html?view=example","width":390,"height":844},
+  {"name":"After sending","url":"index.html?view=sent","width":390,"height":844}
+]

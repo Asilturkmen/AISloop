@@ -1,0 +1,10 @@
+[
+  {"name":"Nermin’in süre ajandası","url":"index.html?ornek=masa","width":1440,"height":900},
+  {"name":"Ece’nin adliyedeki ajandası","url":"index.html?ornek=avukat","width":390,"height":844},
+  {"name":"Yeni tebligat · Bir günlük fark","url":"index.html?ornek=hata","width":1440,"height":900},
+  {"name":"İkinci kontrol · Gün gün hesap","url":"index.html?ornek=kontrol","width":1440,"height":900},
+  {"name":"Ekip · Dört avukatın açık işleri","url":"index.html?ornek=ekip","width":1440,"height":900},
+  {"name":"Ece işi üstlendi","url":"index.html?ornek=ustlenildi","width":390,"height":844},
+  {"name":"Nermin işlemi tamamladı","url":"index.html?ornek=tamamlandi","width":1440,"height":900},
+  {"name":"Boş pazar ve sonraki iş","url":"index.html?ornek=bos","width":1440,"height":900}
+]

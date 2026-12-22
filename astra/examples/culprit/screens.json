@@ -1,0 +1,10 @@
+[
+  {"name":"Landing page","url":"index.html","width":1440,"height":900},
+  {"name":"Landing page on phone","url":"index.html","width":390,"height":844},
+  {"name":"Issues and suspect deploy","url":"index.html#app","width":1440,"height":900},
+  {"name":"Issue inbox on phone","url":"index.html#app","width":390,"height":844},
+  {"name":"Guest checkout error on phone","url":"index.html#issue/CHK-128","width":390,"height":844},
+  {"name":"Missing source map","url":"index.html#issue/WEB-256","width":1440,"height":900},
+  {"name":"First project","url":"index.html#start","width":390,"height":844},
+  {"name":"Checkout issue assigned to Maya","url":"index.html#assigned","width":1440,"height":900}
+]

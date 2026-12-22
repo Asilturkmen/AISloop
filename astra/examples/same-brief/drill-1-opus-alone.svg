@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="t d">
+<title id="t">A dachshund bringing back a borrowed drill</title>
+<desc id="d">A black and tan dachshund trots along with a red power drill in its mouth, the cord looped round its body and trailing behind. On the shelf above, a drill-shaped outline marks the empty place.</desc>
+<style>
+.ink{fill:#1d2430}.paper{fill:#fbf8ef}.wall{fill:#a8d1c4}.tan{fill:#e9a23b}.red{fill:#e2452b}
+.l{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.li{stroke:#1d2430}.lw{stroke:#a8d1c4}.lr{stroke:#e2452b;stroke-width:5}.lp{stroke:#fbf8ef}
+</style>
+<defs>
+<path id="drill-body" pathLength="54" d="M4-19H58Q70-19 74-13H88Q92-13 92-9V9Q92 13 88 13H74Q70 19 60 19H38L33 56H39Q43 56 43 60V69H1V60Q1 56 5 56H8L10 19H4Q-5 19-5 10V-10Q-5-19 4-19Z"/>
+<path id="drill-bit" d="M92-4H124L131 0 124 4H92Z"/>
+<path id="dog" d="M62 232C64 212 84 204 110 206 150 210 190 212 222 204 240 198 250 184 258 168 266 148 290 140 308 148 318 152 324 159 332 164 344 166 352 166 357 165 364 163 374 167 375 176 376 186 371 191 365 192 350 197 335 201 322 206 312 216 302 226 297 240 294 264 280 284 256 285 225 285 190 266 160 268 130 270 80 288 66 268 58 255 60 245 62 232Z"/>
+<clipPath id="in-dog"><use href="#dog"/></clipPath>
+</defs>
+<rect class="wall" width="480" height="360"/>
+<rect class="paper" y="322" width="480" height="38"/>
+
+<!-- ladder, leaning on the wall -->
+<path class="paper" d="M30 322 42 22h11L42 322ZM114 322 102 22H91l11 300Z"/>
+<path class="paper" d="M46 52h52v9H46ZM45 96h54v9H45ZM43 140h58v9H43ZM41 184h62v9H41ZM39 228h66v9H39ZM38 272h68v9H38Z"/>
+
+<path class="ink" d="M29 315H43.500L42 322H28ZM100.500 315H115L116 322H102Z"/>
+
+<!-- shelf -->
+<path class="ink" d="M156 118h286v9H156Z"/>
+<path class="l li" d="M180 128v20l18-20M418 128v20l-18-20"/>
+<!-- sander -->
+<path class="paper" d="M176 109V94Q176 86 184 86H193L196 74H188Q180 74 180 64 180 50 204 50 228 50 228 64 228 74 220 74H212L215 86H236Q244 86 244 94V109Z"/>
+<path class="paper" d="M246 90H252Q270 86 270 98 270 110 252 106H246Z"/>
+<path class="tan" d="M170 114h80v4h-80z"/><path class="ink" d="M170 107h80v7h-80z"/>
+<path class="l li" d="M188 97h14M224 97h8"/>
+<!-- the drill's empty place -->
+<g class="l li" stroke-dasharray=".01 .99" transform="translate(294 47)"><use href="#drill-body"/><path pathLength="9.010" d="M99-4H124L131 0 124 4H99"/></g>
+
+<!-- cord, far side -->
+<path class="l lr" d="M198 230C196 262 192 286 176 304 160 322 128 336 96 340"/>
+<!-- plug -->
+<g transform="translate(96 340) rotate(172)"><path class="red" d="M-2-5H6L12-10H26V10H12L6 5H-2Z"/><path class="l li" d="M28-5h9M28 5h9"/></g>
+
+<!-- dog: far legs -->
+<path class="ink" d="M96 240 134 250C136 270 146 282 156 296L137 305C116 292 100 272 96 240Z"/>
+<path class="tan" d="M155 293C159 302 164 305 171 308 179 312 178 322 170 322H152C142 320 139 312 136 305Z"/>
+<path class="ink" d="M236 262H276C268 280 258 290 246 298L230 286C238 278 238 270 236 262Z"/>
+<path class="tan" d="M247 297C243 301 241 306 236 311 229 317 218 312 218 303 218 295 226 289 231 284.500Z"/>
+<!-- tail -->
+<path class="ink" d="M74 212C50 206 34 190 26 160 24 154 18 156 19 163 22 200 42 228 70 238Z"/>
+<!-- lower jaw -->
+<path class="tan" d="M318 196 352 196C354 206 344 214 334 214L306 218Z"/>
+<!-- drill -->
+<g transform="translate(374 158) rotate(50)">
+<use href="#drill-bit" class="ink"/><use href="#drill-body" class="red"/>
+<path class="ink" d="M74-13H88Q92-13 92-9V9Q92 13 88 13H74Z"/>
+<path class="l lp" d="M22-8V8M31-8V8M40-8V8"/>
+<path class="paper" d="M37.300 21H45Q45 32 35.800 34Z"/>
+</g>
+<!-- dog: body -->
+<use href="#dog" class="ink"/>
+<!-- markings -->
+<path class="tan" d="M362 186C352 176 338 178 326 184 314 190 308 200 310 212 314 212 320 207 324 205 338 200 352 197 365 192Z"/>
+<path class="tan" clip-path="url(#in-dog)" d="M310 218C294 226 274 234 275 248L284 250 304 252Z"/>
+<circle class="tan" cx="313" cy="158" r="4"/>
+<circle class="paper" cx="318" cy="169" r="4.5"/><circle class="ink" cx="319.500" cy="169" r="2.800"/>
+<!-- near legs -->
+<path class="ink" d="M62 232C70 220 118 226 116 254 112 274 90 280 80 295L61 288C64 276 58 256 62 232Z"/>
+<path class="tan" d="M80.500 294C78 301 82 305 90 308 99 311 99 322 90 322H68C57 322 55 302 61 287Z"/>
+<path class="l lw" d="M92 224C112 228 120 246 110 262"/>
+<path class="ink" d="M246 262C262 254 282 253 295 252 297 268 302 279 313 289L299 306C276 296 256 282 246 256Z"/>
+<path class="tan" d="M312.500 288C319 298 326 303 334 307 343 311 342 322 333 322H315C306 320 302 313 298 305.500Z"/>
+<g class="l li" stroke-width="2"><path d="M84 316v5M75 317v4M328 316v5M319 317v4M165 316v5M156 317v4" style="stroke-width:2.2"/></g>
+<!-- ear -->
+<path class="ink" d="M296 156C276 150 262 164 250 184 240 200 236 212 246 218 262 224 288 208 298 184 302 172 304 162 296 156Z"/>
+<path class="l lw" d="M296 156C304 162 302 172 298 184 288 208 262 224 246 218"/>
+<!-- cord, near side -->
+<path class="l lr" d="M334 220C330 246 316 254 296 252 262 248 226 236 206 208"/>
+</svg>

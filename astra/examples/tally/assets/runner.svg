@@ -1,0 +1,63 @@
+<svg viewBox="0 0 310 224" xmlns="http://www.w3.org/2000/svg" fill="#171713">
+<g stroke="#171713" stroke-linecap="round" stroke-linejoin="round">
+<!-- Flecks of ink and a little speed -->
+<path d="M85 210c0-4 42-7 83-7 29 0 57 2 57 5 0 4-55 7-80 6-33 0-60-1-60-4Z" stroke="none"/>
+<path d="M28 65q27-3 52-2M48 56l25-1M15 74l37-2M58 146l30-1M19 174l18-1M25 185l21-1M228 207h14" fill="none" stroke-width="2.6"/>
+<path d="M81 17q0 14-11 17 12 0 13 16 1-16 12-17-12-1-14-16ZM274 120q0 11-9 14 9 1 10 12 1-11 9-13-8-1-10-13ZM24 106q-1 9-8 11 8 1 9 9 1-9 7-10-7-1-8-10Z" stroke-width="1.5"/>
+<path d="M257 113v10m-5-5 10-1M102 17l2 8m-5-3 8-2M62 195l1 8m-5-4h9" fill="none" stroke-width="2.4"/>
+<!-- Legs and far arm -->
+<g fill="none" stroke-width="11">
+<path d="M141 134q-9 57-61 36M161 133q31 4 42 35"/>
+<path d="M183 98q34 37 54-8"/>
+</g>
+<!-- Back shoe -->
+<g stroke-width="2.8" fill="#fffdf4">
+<path d="M89 162q4 2 1 9t-6 9l-7-2-8-13 8-9Z"/>
+<path d="M81 163q-3 2-5 9" fill="none"/>
+<path d="M88 143q4-9-5-11c-12-5-29 2-40 15-9 10-14 20-12 25 2 8 27 16 40 12 6-2 14-8 8-13-4-4-2-9 2-11 7-5 9-11 7-17Z"/>
+<path d="M88 143c-14-12-32 2-42 15-5 6-8 13-9 20q-13-4 0-22c7-12 28-32 47-23q6 2 4 10Z" fill="#fffdf4"/>
+<path d="M53 149q12 0 18 9m8 13q-3 11-16 14M83 147l-7 2m3 4-6 1" fill="none"/>
+<path d="M48 169c7-9 15-10 19-7l-16 10Z"/>
+</g>
+<!-- Leading shoe -->
+<g stroke-width="2.8" fill="#fffdf4">
+<path d="M193 167q-4-3 6-9 10-5 12-1l7 10-16 10Z"/>
+<path d="m198 166 9-4" fill="none"/>
+<path d="M195 173c-6 1-4 9 2 15 6 7 19 13 25 11 9-4 36-24 41-33 2-8-13-22-24-25-13-4-21 2-23 14l-1 10c-6-7-8-5-11-1-1 3-3 7-9 9Z"/>
+<path d="M216 166q3 5 9 6M219 160l9 3M221 154l9 2M234 142q-10 7 0 26M194 175q7 1 19 12" fill="none"/>
+<path d="M201 192q16 2 30-12c13-11 17-19 24-28 2-3 8-4 11 0 10 10 3 22-10 34-12 10-22 16-32 16q-14 0-23-10Z"/>
+<path d="M263 153q10 8-9 26-11 11-23 15-8 2 0-7 16-13 28-33Z"/>
+</g>
+<!-- Milled edge -->
+<g transform="rotate(-13 149 86)" stroke-width="3">
+<path d="M161 28c-48-11-80 18-80 57 0 35 27 66 72 62l22-5Z" fill="#ffac23"/>
+<path d="m99 46 16 1M92 54l13 1M86 65h14m-17 9 13 1m-14 9 14 2m-13 9 13 2m-11 8 16 2m-10 8 14 2m-6 7 14 2m-6 6 15 3m-2 4 15 2" fill="none" stroke-width="2"/>
+<ellipse cx="152" cy="87" rx="57" ry="60" fill="#ffc32f"/>
+<ellipse cx="153" cy="87" rx="49" ry="52" stroke-width="2" fill="#ffcf40"/>
+<path d="M111 77q2-19 20-29M136 46l5-2" stroke="#fffbe7" stroke-width="5" fill="none"/>
+<path d="M133 126q22 15 45-1" stroke="#ed9326" stroke-width="5" fill="none"/>
+<!-- Face -->
+<path d="M143 79c-5-22 8-28 11-13l-5 4 6 1c2 11-8 17-12 8Zm31-2c-5-20 6-28 10-13l-5 4 6 1c2 13-8 19-11 8Z" stroke="none"/>
+<path d="M156 82q14-10 16 0 0 6-10 6m-24-32q2-5 7-5m25-1q5-3 9 2" fill="none" stroke-width="2.6"/>
+<path d="M138 91q16 12 40 1-5 26-22 21-9-2-18-22Z" stroke-width="2.4"/>
+<path d="M148 106q10-9 22 3-11 11-22-3Z" stroke-width="1.8" fill="#ff674b"/>
+<path d="M134 94q0-4 6-6m36 2 5 4" fill="none" stroke-width="2.6"/>
+<path d="m121 85-2 5m8-6-2 6m8-6-2 5m57-5-2 5m7-5-2 4" stroke-width="2"/>
+</g>
+<!-- Swinging arm -->
+<path d="M109 94Q77 71 54 104" stroke-width="10" fill="none"/>
+<g fill="#fffdf4" stroke-width="2.8">
+<path d="M45 99q-1-8 12-3 12 6 8 14-2 4-11-1-9-4-9-10Z"/>
+<path d="M46 102q-13 0-16 12-3 7 4 12-1 11 10 11 6 6 13 0 7-5 4-14 7 2 9-5 1-8-8-10-6-1-16-6Z"/>
+<path d="M34 126q-1-7 5-11m5 22q-5-6 0-12m17-2-7-3q-4-2-4 3t5 8" fill="none"/>
+<!-- Bill -->
+<path d="M207 61q24-17 22-47 23 9 64 10c1 26-8 51-29 62l-44-14Z"/>
+<path d="M207 61q16 0 21 9l-1-15Z" fill="#191914"/>
+<path d="M242 32q5-1 11 2m-13 6 7 1m-11 6 37 8m-38-1 24 6m-9 5 15 5" fill="none" stroke-width="2.2"/>
+<path d="m282 30-2 6-3-1v-6Zm-10-1-2 6" fill="none"/>
+<!-- Glove -->
+<path d="M222 92q4-6 15-3 10 3 9 9-1 6-15 2-13-4-9-8Z"/>
+<path d="M228 91c-6-4-10-11-8-18q-7-13 1-15 6-1 11 11c5-9 14-10 17-3 7 0 10 4 8 9q6 4 0 13c-3 6-12 9-18 8Z"/>
+<path d="M232 69q8 5 1 16m16-19q-10 5-6 13 3 5 8 2m6-6q-8 0-7 8t9 1" fill="none"/>
+</g>
+</g></svg>

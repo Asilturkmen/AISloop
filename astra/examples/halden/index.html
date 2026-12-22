@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d1ece5">
+  <title>Halden &amp; Son — Watch, Clock &amp; Radio Repairs</title>
+  <meta name="description" content="Aksel repairs watches, clocks and old radios at Halden &amp; Son. Send a photo and find out what a repair would cost.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="repair.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="camera" viewBox="0 0 24 24">
+        <path d="M3.8 6.7h3.1l1.5-2.5c.2-.4.6-.6 1.1-.6h5c.5 0 .9.2 1.1.6l1.5 2.5h3.1c1.2 0 2.3 1 2.3 2.2v9.2c0 1.2-1.1 2.3-2.3 2.3H3.8a2.3 2.3 0 0 1-2.3-2.3V8.9c0-1.2 1-2.2 2.3-2.2Z"/>
+        <circle cx="12" cy="13" r="4.15"/>
+        <path d="M19.2 9.8h.1"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M2.8 12h18.4M13.4 4.4l7.8 7.6-7.8 7.6"/>
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="sound" viewBox="0 0 80 76">
+        <path fill="currentColor" d="M7 33C3 33 4 29 5 25L11 4C14-1 20 0 19 6L10 31Q9 34 7 33ZM28 44C25 41 33 33 37 28L57 5C62 0 68 6 64 10L34 42Q30 46 28 44ZM47 66Q40 66 43 62C46 58 67 51 74 50C80 49 82 56 76 57Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="shop-window" id="top" data-item="radio">
+    <header class="wrap">
+      <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="44" height="44">Halden &amp; Son</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      <nav id="menu" aria-label="Main">
+        <a href="#workshop">The workshop</a>
+        <a href="#repairs">What I repair</a>
+        <a href="#faq">FAQs</a>
+        <span class="availability">Taking on repairs</span>
+      </nav>
+    </header>
+    <main id="main" class="wrap intro">
+      <div class="pitch">
+        <h1>Is it worth<br><em>repairing?</em></h1>
+        <p>For 22 years I’ve repaired watches, clocks and old radios. Send me a photo and I’ll tell you what I’d charge to fix yours.</p>
+        <div class="action">
+          <button class="button" data-request><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Send a photo</button>
+          <span class="hand">
+            <svg aria-hidden="true" viewBox="0 0 72 32"><path d="M69 3C56 21 31 28 4 18m12-8Q13 13 3 18q5 3 13 11"/></svg>
+            Free estimate
+          </span>
+        </div>
+      </div>
+      <section class="objects" aria-label="Things I repair" aria-roledescription="carousel">
+        <div class="plates">
+          <div data-object="radio" class="current">
+            <img src="assets/radio.webp" fetchpriority="high" alt="Glossy red valve radio with ivory tuning knobs" width="1536" height="1024" draggable="false">
+            <svg class="rays" aria-hidden="true"><use href="#sound"/></svg>
+          </div>
+          <div data-object="watch" aria-hidden="true">
+            <img src="assets/watch.webp" alt="Gold wristwatch with a worn brown leather strap" width="1536" height="1024" draggable="false">
+            <svg class="rays" aria-hidden="true"><use href="#sound"/></svg>
+          </div>
+          <div data-object="clock" aria-hidden="true">
+            <img src="assets/clock.webp" alt="Green wind-up alarm clock with brass feet and twin bells" width="1536" height="1024" draggable="false">
+            <svg class="rays" aria-hidden="true"><use href="#sound"/></svg>
+          </div>
+        </div>
+        <div class="plate-controls">
+          <button class="round previous" aria-label="Previous repair"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="caption" aria-live="polite" aria-atomic="true">
+            <span class="number">01 / 03</span><span class="plate-title">1950s valve radio</span>
+          </div>
+          <button class="round next" aria-label="Next repair"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <section class="wrap workshop" id="workshop" aria-labelledby="about-title">
+    <div class="print">
+      <img width="1536" height="1024" src="assets/aksel.webp" alt="Aksel at his workbench, examining a wristwatch under a lamp">
+    </div>
+    <div class="letter">
+      <h2 id="about-title">Hello, I’m <em>Aksel.</em></h2>
+      <p>I’m the son in Halden &amp; Son. It’s just me in the workshop. I answer every email and do every repair myself.</p>
+      <p>Sometimes a watch is worth more to you than it would ever fetch in a shop. I’ll tell you what I think can be saved, what it’ll cost and when I’d leave well enough alone.</p>
+      <p>I still love that first bit of music through the crackle.</p>
+      <span class="signature" aria-hidden="true">Aksel<svg viewBox="0 0 104 16"><path d="M2 13Q39 2 101 3Q77 5 53 10"/></svg></span>
+    </div>
+  </section>
+  <section class="wrap repairs" id="repairs" aria-labelledby="repairs-title">
+    <h2 id="repairs-title">What I <em>repair</em></h2>
+    <div class="services">
+      <div>
+        <svg class="drawing" viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="rotate(23 32 32)">
+            <path d="M21 19 23 4h18l2 15m0 26-2 15H23l-2-15m2-31h18M23 50h18M50 30h3v5h-3"/>
+            <circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="14.5"/>
+            <path d="m25 28 7 4 8-7m-8-5v2m0 20v2m-12-12h2m20 0h2"/>
+            <path class="accent" d="m32 32-4 11"/>
+          </g>
+        </svg>
+        <h3>Watches</h3>
+        <p>From a cracked crystal or a loose crown to a mechanical watch that loses ten minutes by lunchtime.</p>
+      </div>
+      <div>
+        <svg class="drawing" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="35" r="20"/><circle cx="32" cy="35" r="16.5"/>
+          <path d="M15 23 6 16A10 10 0 0 1 21 5l4 11m14 0 4-11a10 10 0 0 1 15 11l-9 7M18 18 8 7m38 11L56 7M32 14V9m-3 0h6m-16 42-5 9h4l5-7m22-2 5 9h-4l-5-7M32 21v2m0 24v2M18 35h2m24 0h2m-22-5 8 5 10-8"/>
+          <path class="accent" d="m32 35 4 12"/>
+        </svg>
+        <h3>Clocks</h3>
+        <p>Bedside alarms, wall clocks and mantel clocks. Bring me the ones that won’t wind, tick or chime.</p>
+      </div>
+      <div>
+        <svg class="drawing" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="13" width="58" height="40" rx="6"/>
+          <path d="M12 54v2h6v-2m28 0v2h6v-2M10 20h44M10 24h44M10 28h44M10 32h44M8 36h48M21 44h22m-20-3v3m6-3v3m6-3v3m6-3v3"/>
+          <circle cx="13" cy="44" r="4"/><circle cx="51" cy="44" r="4"/>
+          <path class="accent" d="M33 40v8"/>
+        </svg>
+        <h3>Old radios</h3>
+        <p>Valve and transistor sets that hum, crackle or have gone quiet. I like to keep the original case and fittings.</p>
+      </div>
+    </div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div>
+        <h2 id="faq-title">A few <em>questions</em></h2>
+        <button class="button" data-request><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Send a photo</button>
+      </div>
+      <div class="questions">
+        <details id="cost">
+          <summary>Does an estimate cost anything?</summary>
+          <p>No. The first estimate by email is free. If I need to open it up to give you a firm price, I’ll tell you that up front. I’ll wait for your go-ahead before doing any work.</p>
+        </details>
+        <details id="photo">
+          <summary>What should I photograph?</summary>
+          <p>Take one clear picture of the whole piece in daylight. If the damage is visible, try to get it in the shot. You can add any names or numbers you see to your note.</p>
+        </details>
+        <details id="delivery">
+          <summary>How do I get it to you?</summary>
+          <p>Send a photo first. If the estimate suits you, we’ll arrange a time to meet at the workshop or work out the best way to send it.</p>
+        </details>
+        <details id="time">
+          <summary>How long will a repair take?</summary>
+          <p>It depends on what’s wrong and whether I have the parts in my drawers. I’ll give you a sense of timing with the estimate, especially if something needs tracking down.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap">
+    <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="44" height="44">Halden &amp; Son</a>
+    <a class="back" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="estimate" aria-labelledby="form-title">
+    <div class="sheet">
+      <button aria-label="Close" class="close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <form novalidate>
+        <h2 id="form-title" tabindex="-1" autofocus>Send me a <em>photo</em></h2>
+        <p>I’ll email you a free repair estimate.</p>
+        <input type="file" id="file" accept="image/*" hidden>
+        <div class="photo-field">
+          <button type="button" class="picker" aria-describedby="file-error">
+            <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>
+            <span>Choose a photo</span>
+            <small class="desktop">or drag and drop it here</small>
+            <small class="mobile">Take a picture or use your library</small>
+          </button>
+          <div class="preview" hidden>
+            <button class="enlarge" type="button" aria-label="View full photo" aria-haspopup="dialog">
+              <img id="preview-image" alt="Your selected photo">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            </button>
+            <div>
+              <strong id="filename"></strong>
+              <div class="photo-options">
+                <button type="button" class="change-photo" aria-describedby="file-error">Change</button>
+                <button type="button" class="remove-photo">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="file-error" class="error" role="alert"></p>
+        <label for="fault">What’s wrong?</label>
+        <textarea id="fault" rows="3" placeholder="The clock runs for a minute, then stops." required aria-describedby="fault-error"></textarea>
+        <p id="fault-error" class="error" role="alert"></p>
+        <label for="email">Your email</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-error">
+        <p id="email-error" class="error" role="alert"></p>
+        <button class="button send" type="submit"><span>Send to Aksel</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <small class="demo">Demo only. Your photo and details stay on this device.</small>
+      </form>
+      <div class="success" hidden>
+        <div class="stamp">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 48 48"><path d="M4 14h40v27H4zM4 14l20 16 20-16M4 41l15-15m10 0 15 15"/><path d="M4 14 24 2l20 12"/></svg>
+          <svg class="rays" aria-hidden="true"><use href="#sound"/></svg>
+        </div>
+        <h2 id="sent-title" tabindex="-1">Thanks for <em>sending!</em></h2>
+        <p>I’ll take a look and send my estimate to <strong class="recipient"></strong>.</p>
+        <button class="button done">Done</button>
+        <small class="demo">This was a simulation. No photo or email was sent.</small>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="full-photo" aria-label="Your photo">
+    <img tabindex="-1" autofocus alt="Your selected photo at full size">
+    <button class="close" aria-label="Back to your request"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+  </dialog>
+</body>
+</html>

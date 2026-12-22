@@ -1,0 +1,10 @@
+[
+  {"name":"Home and take-home pay","url":"index.html#home","width":1440,"height":900},
+  {"name":"Home on the go","url":"index.html#home","width":390,"height":844},
+  {"name":"Make a new invoice","url":"index.html?scene=editor#new","width":1440,"height":900},
+  {"name":"Review and fix the email address","url":"index.html?scene=error#review/1049","width":390,"height":844},
+  {"name":"Invoice sent and ready to download","url":"index.html?scene=sent#sent/1049","width":390,"height":844},
+  {"name":"Eight days overdue","url":"index.html#invoice/1048","width":390,"height":844},
+  {"name":"Write a reminder","url":"index.html#remind/1048","width":1440,"height":900},
+  {"name":"First invoice in a blank workspace","url":"index.html?scene=empty#home","width":1440,"height":900}
+]

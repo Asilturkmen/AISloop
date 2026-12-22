@@ -2,106 +2,83 @@
 
 ![A landing page split by a diagonal band of refracting glass. Behind it, a generic AI hero: neon aurora, sparkles, glowing buttons, identical cards. Past it, the same page refined: misty mountains at dawn, the word AISloop in large white type, one button, and a calm settings card with a single blue toggle.](assets/hero.png)
 
-**A design rulebook that AI coding agents read before they draw a single pixel, so what they build feels like Apple made it, not like AI made it.**
+**Design lessons for Claude Opus, taken from watching a better designer work.**
 
 [Türkçe](README.tr.md)
 
-> **Status: usable.** Hand an agent this repo and it starts at [`AGENTS.md`](AGENTS.md). Foundations, tokens, a checklist and nine patterns with live examples are in place: navigation, list–detail, tables and dashboards, forms and sign-in, settings, dialogs and sheets, states, onboarding and landing page. Apps built only for Apple platforms get a SwiftUI translation. See [Roadmap](#roadmap).
-
----
-
-## The problem
-
-Ask an AI agent for an interface and you can usually tell. The same purple-blue gradient. Glass on everything. A sparkle icon next to anything "smart". Six identical rounded cards under a headline that could sell any product. People call it **AI slop**.
-
-The fix is not a longer prompt. An agent needs what a new designer on a good team gets on day one: a rulebook, with reasons and real numbers.
-
-## What AISloop is
-
-Plain Markdown rules, design tokens and live examples that an agent reads before it designs. No install, no runtime, no framework lock-in.
+GPT-6.3 Astra, in Codex, designs noticeably better interfaces than Claude Opus does. AISloop is an attempt to hand that over: what Astra does, step by step, written as a guide that Opus reads before it designs anything. Plain Markdown and examples. No install, no runtime, no framework.
 
 ```
-You:    "Build the settings page using github.com/Asilturkmen/AISloop."
-Agent:  reads AGENTS.md  →  opens only the rules this page needs
-        →  builds with AISloop's tokens  →  checks the result against the checklist
-Result: a page that feels calm, clear and deliberate, like Apple's own software
+You:    "Design the booking page. Use AISloop (github.com/Asilturkmen/AISloop)."
+Opus:   reads AGENTS.md  →  reads how Astra works and looks at its real jobs
+        →  finds the one thing in your product worth loving, and makes it
+        →  builds a familiar layout around it  →  looks at it again and again
 ```
 
-It covers two registers:
+## What Astra does differently
 
-| | Feels like | For |
+![A web app called Kilnbook. On the left, twelve hand-drawn ceramic pots stand on wooden shelves. On the right, a sheet for the next kiln load with a pen drawing of the kiln.](astra/examples/kilnbook/shots/35-board.webp)
+
+- **The layout is one you already know.** The idea goes into an object, the words and the order of things, not into a diagram you have to learn.
+- **One thing on the screen is made with love**: a radio with window light on its lacquer, pots with speckled glaze. Everything else is quiet.
+- **Colour comes from that thing**, and the accent returns in only three or four small places.
+- **It looks thirty times.** Not to check that it works, but to find the word alone on its line, the green that means two things, the date that should have been at the top.
+
+This was learned by interviewing Astra, then by giving it real briefs and reading its work: logs, code and every screenshot. The two didn't agree everywhere, and where they differ the guide follows the work. The jobs are in [`astra/examples/`](astra/examples/).
+
+## Does it work?
+
+One brief: invoicing for freelancers who hate invoicing. Three fresh designers, none of whom saw the others' work.
+
+| Opus alone | Opus with this guide | Astra |
 |---|---|---|
-| **App interfaces** | Apple's own apps: Settings, Notes, Mail, Finder, Pages | lists, settings, editors, dashboards, panels |
-| **Product and landing pages** | apple.com: large type, strong imagery, atmosphere | product pages, launches, landing pages |
+| ![A green screen where every invoice is a notched stick on a time axis](astra/examples/same-brief/tally-1-opus-alone.webp) | ![A calm blue field with the line £11,872 is really yours, one wooden stick, and a plain list below](astra/examples/same-brief/tally-2-opus-guided.webp) | ![A yellow ticket reading Yours to keep, $3,825, with a cartoon coin running off with a bill, and a table below](astra/examples/same-brief/tally-3-astra.webp) |
 
-## What makes it different
+The guide moves Opus from a clever diagram to a calm product. Astra is still ahead here. More of these, with comments, are in [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples, not as a benchmark.
 
-**It bans carelessness, not styles.**
-Most anti-slop lists ban looks: no glass, no dark heroes, no glows. AISloop doesn't. A trendy look done with care is welcome. What it bans is what makes slop slop:
+## Use it in a project
 
-| Trash slop | Quality, even when trendy |
+1. Add this repository to your project as a folder or a submodule, or just give the agent the link.
+2. Add one line to `CLAUDE.md` or `AGENTS.md`, with the real path:
+   `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
+3. Ask for what you need. The agent keeps the project's design decisions in a `DESIGN.md`, so the next screen belongs to the same product.
+
+It applies only where you connect it. Your brief, brand and existing design always come first.
+
+Opus can't generate images. If Codex is on the machine, the guide shows it how to brief a picture there. Otherwise it draws in code, or leaves a marked place for a real photo.
+
+## What's inside
+
+| Path | |
 |---|---|
-| Copy that fits any product | Words and imagery only this product could have |
-| The same six cards, the same hero | One strong idea, everything else quiet |
-| Effects added to look impressive | Effects that carry hierarchy or atmosphere |
-| Stock avatars, invented numbers | Real or realistic content, edge cases included |
-| Crowded lines, low contrast, clipped text | Measured alignment, spacing and contrast |
-| Fake macOS windows and traffic lights | Apple's proportions and behaviour, translated honestly |
+| [`AGENTS.md`](AGENTS.md) | Where an agent starts |
+| [`astra/README.md`](astra/README.md) | The method |
+| [`astra/making-things.md`](astra/making-things.md) | The object, the mark, the icons: image briefs, and a recipe for drawing with volume in SVG |
+| [`astra/craft.md`](astra/craft.md) | Type, colour, surfaces, components, motion and words, with measured values |
+| [`astra/web-apps.md`](astra/web-apps.md) · [`astra/landing-pages.md`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
+| [`astra/looking.md`](astra/looking.md) | How to look at your own screen, with real remarks from Astra's logs |
+| [`astra/thinking.md`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
+| [`astra/examples/`](astra/examples/) | Astra's jobs, with code, logs and screenshots |
 
-**It is built from evidence, not from memory.**
-- **92 pages** of Apple's Human Interface Guidelines, digested topic by topic with every number Apple gives.
-- **89 official screenshots** of current iOS, iPadOS and macOS apps, **measured pixel by pixel**: row heights, margins, corner radii, colour layers.
-- **Apple's own web apps** (Music, Podcasts, App Store, Maps, Developer) measured live in the browser: the closest thing to "Apple designing for the web".
-- **WWDC sessions** on design principles, Liquid Glass and AI-assisted prototyping.
+## The optional Apple part
 
-**It is built from a real taste, not an average.**
-Apple's guidelines say what Apple does; they don't say what you like. Every direction in AISloop goes through a review board where options sit side by side and get voted on by eye. The result lives in [`preferences.md`](preferences.md), and every decision and its reason in [`decisions.md`](decisions.md).
+AISloop began as a rulebook for interfaces that feel like carefully made Apple software. That part is complete and separate: foundations, tokens, nine patterns, a checklist, live examples and a SwiftUI translation. Ask for an Apple look and the agent starts at [`APPLE.md`](APPLE.md) instead. The two are never mixed.
 
-**It translates; it doesn't copy.**
-Apple's fonts, icons and UI kits are licensed for Apple platforms only. AISloop contains none of them. It takes the proportions, hierarchy and behaviour and expresses them in plain web terms: the system font stack, CSS custom properties, an open icon set.
-
-## A few things the research found
-
-- Apple's own web apps use the **macOS type scale** (13 px body), not iOS's 17 px.
-- **Glass belongs to chrome, never to content.** The HIG, the shipping apps and Apple's web CSS all agree.
-- Nested corners follow a rule you can compute: **inner radius = outer radius − padding**, with a floor around 6 px.
-- **One accent per screen**, used on the single most likely action; toolbars and icons stay monochrome.
-- Dark mode in Apple's web apps is **dark grey (#1f1f1f), not black**.
-
-## How it is organised
-
-| Path | What's inside |
+| Path | |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Where an agent starts: what to read, in which order, and how to set AISloop up in a project |
-| [`preferences.md`](preferences.md) | The taste profile every rule follows |
-| [`decisions.md`](decisions.md) | Every decision, dated, with its reason |
-| [`foundations/`](foundations/) | The rules: type, colour, dark mode, layout, radii, materials, motion, icons, controls, accessibility |
-| [`patterns/`](patterns/) | Common screens built on the foundations: navigation, list–detail, tables and dashboards, forms and sign-in, settings, dialogs and sheets, empty, loading and error states, onboarding, landing page |
-| [`tokens/`](tokens/) | Every value as CSS custom properties, plus a Tailwind preset |
-| [`examples/`](examples/) | Live pages built only from the tokens, one per pattern, in light and dark; each view and state has a URL |
-| [`checklist.md`](checklist.md) | What to check before calling a design done, including the slop test |
-| [`templates/`](templates/) | `DESIGN.md`, the file a project keeps its AISloop choices in |
-| [`research/`](research/) | The evidence: HIG digest, measurements, sources, vote results |
-| [`tools/`](tools/) | Screenshot tool used for research and for verifying designs |
-| [`apple-native/`](apple-native/) | Only for apps built solely for Apple platforms: each foundation and pattern translated to SwiftUI, with UIKit and AppKit equivalents. Everything else is for any project. |
+| [`APPLE.md`](APPLE.md) | Entry point: what to read, in which order |
+| [`preferences.md`](preferences.md) | The taste profile its rules follow |
+| [`foundations/`](foundations/) · [`patterns/`](patterns/) · [`tokens/`](tokens/) | The rules, the common screens, and every value as CSS custom properties with a Tailwind preset |
+| [`examples/`](examples/) · [`checklist.md`](checklist.md) | Live pages built only from the tokens, and what to check |
+| [`apple-native/`](apple-native/) | SwiftUI, only for apps built solely for Apple platforms |
+| [`research/`](research/) | The evidence: 92 pages of the Human Interface Guidelines digested, 89 screenshots measured, vote results |
 
-When no pattern matches a screen, agents compose it from the foundations.
-
-## Roadmap
-
-| Phase | | Status |
-|---|---|---|
-| 0 | Skeleton, licence, decision log | done |
-| 1 | Taste calibration: research, review board, 51 votes | done |
-| 2 | Foundations: type, colour, spacing, radii, materials, motion → tokens + a live example page | done |
-| 3 | `AGENTS.md` entry point and the final structure, tested with a fresh agent | done |
-| 4 | Patterns (nine so far), each tried by an agent that has never seen AISloop, on a product it has never seen | nine written; the last six were built correctly by fresh agents in trial 3 and wait for the owner's round-5 votes |
-| 5 | `apple-native/`: the SwiftUI translation, API names checked against Apple's documentation | first version done |
+Every decision and its reason, for both parts, is in [`decisions.md`](decisions.md).
 
 ## Disclaimer
 
-AISloop is inspired by Apple's design language. It is not affiliated with or endorsed by Apple Inc. It contains no Apple assets: no logos, icons, fonts (such as SF Pro), UI kits or screenshots. Product names are used only to refer to the products.
+AISloop is an independent project. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. The example products, names and data are invented, and some example pictures are AI-generated. It contains no Apple assets: no logos, icons, fonts, UI kits or screenshots. Product names are used only to refer to the products.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The fonts inside `astra/examples/` keep their own licence (SIL Open Font License), included next to them.
