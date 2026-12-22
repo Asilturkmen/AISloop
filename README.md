@@ -59,25 +59,13 @@ Opus can't generate images. If Codex is on the machine, the guide shows it how t
 | [`astra/looking.md`](astra/looking.md) | How to look at your own screen, with real remarks from Astra's logs |
 | [`astra/thinking.md`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
 | [`astra/examples/`](astra/examples/) | Astra's jobs, with code, logs and screenshots |
+| [`tools/capture.mjs`](tools/capture.mjs) | Takes screenshots with an installed Chrome or Edge, for agents without a browser tool |
 
-## The optional Apple part
-
-AISloop began as a rulebook for interfaces that feel like carefully made Apple software. That part is complete and separate: foundations, tokens, nine patterns, a checklist, live examples and a SwiftUI translation. Ask for an Apple look and the agent starts at [`APPLE.md`](APPLE.md) instead. The two are never mixed.
-
-| Path | |
-|---|---|
-| [`APPLE.md`](APPLE.md) | Entry point: what to read, in which order |
-| [`preferences.md`](preferences.md) | The taste profile its rules follow |
-| [`foundations/`](foundations/) · [`patterns/`](patterns/) · [`tokens/`](tokens/) | The rules, the common screens, and every value as CSS custom properties with a Tailwind preset |
-| [`examples/`](examples/) · [`checklist.md`](checklist.md) | Live pages built only from the tokens, and what to check |
-| [`apple-native/`](apple-native/) | SwiftUI, only for apps built solely for Apple platforms |
-| [`research/`](research/) | The evidence: 92 pages of the Human Interface Guidelines digested, 89 screenshots measured, vote results |
-
-Every decision and its reason, for both parts, is in [`decisions.md`](decisions.md).
+Every decision and its reason is in [`decisions.md`](decisions.md).
 
 ## Disclaimer
 
-AISloop is an independent project. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. The example products, names and data are invented, and some example pictures are AI-generated. It contains no Apple assets: no logos, icons, fonts, UI kits or screenshots. Product names are used only to refer to the products.
+AISloop is an independent project. It is not affiliated with or endorsed by OpenAI or Anthropic. The example products, names and data are invented, and some example pictures are AI-generated. Product names are used only to refer to the products.
 
 ## License
 

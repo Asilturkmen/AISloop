@@ -4,14 +4,9 @@ You were pointed at this repository to design something. AISloop teaches you to 
 
 **Applies only when AISloop is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
-## Which part
+## Start here
 
-| The user says | Read |
-|---|---|
-| "Use AISloop", "design like Astra", or nothing about style | [`astra/README.md`](astra/README.md), and the files it sends you to |
-| Asks for an Apple look, or the project's `DESIGN.md` says it uses the Apple part | [`APPLE.md`](APPLE.md) instead |
-
-Never mix them. The Apple part has fixed tokens, a checklist and one taste. Astra's way starts from the product and has no house style. Its checklist would reject things Astra does on purpose, and Astra's method would break its tokens. While you design like Astra, don't open `preferences.md`, `foundations/`, `patterns/`, `tokens/`, `examples/`, `checklist.md` or `apple-native/`: they all belong to the Apple part.
+Read [`astra/README.md`](astra/README.md), and the files it sends you to. Astra's way starts from the product and has no house style: no fixed colours, no tokens, no component set to copy.
 
 ## What the user wants wins
 

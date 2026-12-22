@@ -10,7 +10,7 @@ So don't tear up a good first screen to prove that you're revising. But if the f
 
 ## The loop
 
-1. Render one view at one real size, in one real state. Save it with a number, and keep the bad ones.
+1. Render one view at one real size, in one real state. Save it with a number, and keep the bad ones. (No browser tool? [`tools/capture.mjs`](../tools/capture.mjs) takes screenshots with an installed Chrome or Edge, or with `--browser <path>`. Run `npm install` in `tools/` once.)
 2. **Open it and write what you noticed**, in the first person: where your eye went first, what you like, what bothers you. If nothing bothers you, write that and move on.
 3. Fix that, and say how big the change is. Leave the rest alone.
 4. Next view or state. Reach states by really clicking, and not only through a prepared URL.

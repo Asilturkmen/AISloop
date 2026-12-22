@@ -61,25 +61,13 @@ Opus görsel üretemez. Makinede Codex varsa rehber, ona nasıl görsel sipariş
 | [`astra/looking.md`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden gerçek notlarla |
 | [`astra/thinking.md`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
 | [`astra/examples/`](astra/examples/) | Astra'nın işleri: kod, günlük ve ekran görüntüleri |
+| [`tools/capture.mjs`](tools/capture.mjs) | Tarayıcı aracı olmayan ajanlar için, kurulu Chrome ya da Edge ile ekran görüntüsü alır |
 
-## İsteğe bağlı Apple bölümü
-
-AISloop, özenle yapılmış Apple yazılımları gibi hissettiren arayüzler için bir kural kitabı olarak başladı. O bölüm tamam ve ayrı duruyor: temeller, token'lar, dokuz kalıp, kontrol listesi, canlı örnekler ve SwiftUI çevirisi. Apple görünümü istersen ajan [`APPLE.md`](APPLE.md) dosyasından başlar. İkisi asla karıştırılmaz.
-
-| Yol | |
-|---|---|
-| [`APPLE.md`](APPLE.md) | Giriş kapısı: neyi hangi sırayla okuyacağı |
-| [`preferences.md`](preferences.md) | Kuralların izlediği zevk profili |
-| [`foundations/`](foundations/) · [`patterns/`](patterns/) · [`tokens/`](tokens/) | Kurallar, sık kullanılan ekranlar, bütün değerler CSS değişkeni olarak ve Tailwind ön ayarı |
-| [`examples/`](examples/) · [`checklist.md`](checklist.md) | Yalnız token'larla yapılmış canlı sayfalar ve kontrol listesi |
-| [`apple-native/`](apple-native/) | SwiftUI; yalnız Apple platformları için yapılan uygulamalara |
-| [`research/`](research/) | Kanıtlar: 92 sayfa HIG özeti, ölçülmüş 89 ekran görüntüsü, oy sonuçları |
-
-İki bölümün de her kararı ve gerekçesi [`decisions.md`](decisions.md) dosyasında.
+Her karar ve gerekçesi [`decisions.md`](decisions.md) dosyasında.
 
 ## Uyarı
 
-AISloop bağımsız bir projedir. OpenAI, Anthropic ya da Apple ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır; bazı örnek görseller yapay zekâ ile üretilmiştir. Repoda Apple'a ait hiçbir dosya yoktur: logo, ikon, yazı tipi, UI kiti ya da ekran görüntüsü bulunmaz. Ürün adları yalnız ürünlere atıf için kullanılır.
+AISloop bağımsız bir projedir. OpenAI ya da Anthropic ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır; bazı örnek görseller yapay zekâ ile üretilmiştir. Ürün adları yalnız ürünlere atıf için kullanılır.
 
 ## Lisans
 
