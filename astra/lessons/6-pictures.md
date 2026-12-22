@@ -65,6 +65,8 @@ You can see it in the orders already. The first one has 24 words of praise in 44
 
 The sentence says that somebody is missing, and there was nobody to miss them. So **take your sentence word by word and ask where the picture shows it.** Now every window has its own evening. In the first draft of the new order everybody looked at the dark window. Astra changed one thing: only the next-door neighbour looks, and has two glasses of tea on the sill. If all of them look, you wonder what has happened in there. With the second glass, somebody is expected. At the end of the page [the neighbour hands it over](../examples/same-brief/hotel-4-opus-after-end.webp).
 
+The second picture is here to show what was missing. It isn't an approved example: the owner looked at the first version again and said, *"it just can't work this one out, leave it, let the idea go"*. So: **rework an idea once. If it still doesn't land, drop it, however much you like it.** What it taught stays, and the next idea costs less than a third repair.
+
 **To ask for a change, write four things:** what to keep, what you see, one change, how you'll check it. "Keep the table, the light, the cup and the pattern of the foam. In the phone crop the spoon reaches over the receipt. Only turn the spoon a little to the left around the plate. At 390px I want to see an unbroken strip of wood between spoon and receipt." With "make it a bit more natural" you can lose what was good. **The most valuable word in a correction is "keep".**
 
 ## Judge

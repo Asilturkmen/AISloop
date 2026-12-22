@@ -142,7 +142,7 @@ Two by Opus, two by Astra, names hidden. The owner chose the two photographs, an
 
 ## A small hotel: an opening and a booking screen
 
-Nine rooms by the sea, a home page and a booking screen that works. Two sites by Opus, two by Astra, names hidden. The owner chose Astra's two, the first for its opening and the second for its booking screen. About the openings: the first and the third are "very successful", the second is "extremely weak, directly AI generated", and the fourth has "a very beautiful idea that you couldn't work out". All of it was followed.
+Nine rooms by the sea, a home page and a booking screen that works. Two sites by Opus, two by Astra, names hidden. The owner chose Astra's two, the first for its opening and the second for its booking screen. About the openings: the first and the third are "very successful", the second is "extremely weak, directly AI generated", and the fourth has "a very beautiful idea that you couldn't work out". All of it was followed. About the results: "the others are very beautiful", except for the fourth hotel, whose idea we were asked to let go.
 
 | | |
 |---|---|
@@ -151,8 +151,7 @@ Nine rooms by the sea, a home page and a booking screen that works. Two sites by
 | ![Dates, rooms, stay](hotel-1-booking.webp) | **The finished booking screen:** the order of the second hotel, with the clear rows of the first. |
 | ![A hand in the water, an island ahead](hotel-2-astra-moment.webp) | **Astra's second hotel, with its new opening.** Before and after, and why: [lesson 6](../../lessons/6-pictures.md), "When a picture looks generated". |
 | ![A guest asleep in a hammock beside a packed suitcase](hotel-3-opus-checkout.webp) | **Opus.** "Check-out was at 11." The taxi driver has fallen asleep as well. The owner likes the opening. What Astra said about the [booking screen](hotel-3-opus-booking.webp) is in [`web-apps.md`](../../web-apps.md). |
-| ![Nine windows, eight of them full of life](hotel-4-opus-after.webp) | **Opus's idea, worked out on the second try.** Every window has a sentence of its own ("The second tea is for you"). |
-| ![The neighbour hands the tea over](hotel-4-opus-after-end.webp) | **The end of that page:** "Now we're complete." |
+| ![Nine windows, eight of them full of life](hotel-4-opus-after.webp) | **Opus's second try at "One light is missing".** Not an example to follow, the idea was dropped. It's kept for the comparison in [lesson 6](../../lessons/6-pictures.md), "When the idea is good and the picture isn't there yet". |
 
 What these booking screens teach: [`../../web-apps.md`](../../web-apps.md), "The idea rewards a choice".
 

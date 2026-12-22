@@ -59,7 +59,7 @@ Four booking screens for a hotel with nine rooms. The owner found the plainest o
 - A taken room says what's in the way ("12 to 13 July taken"), so people can move their dates.
 - While somebody is choosing the last day, the list already follows the pointer.
 
-**Where the idea goes:** into the answer. In the [new version](examples/same-brief/hotel-4-opus-after-booking.webp) of the second screen everything is as plain as above. Then you choose a room, and in a small picture of the hotel at night one window lights up: yours.
+**Where the idea goes:** into the answer. In the [new version](examples/same-brief/hotel-4-opus-after-booking.webp) of the second screen everything is as plain as above. Then you choose a room, and in a small picture of the hotel at night one window lights up: yours. (Our conclusion. The owner has let this hotel go, and hasn't judged the new screen.)
 
 ## Use the width
 
