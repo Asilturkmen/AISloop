@@ -75,7 +75,9 @@ Opus görsel üretemez. Makinede Codex varsa Opus siparişi yazar, görseli Code
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
 | [`looking`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden notlarla |
 | [`thinking`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
+| [`lessons`](astra/lessons/) | Astra'nın Opus'a görmeyi öğrettiği dersler: ağırlık, yazı, renk, boşluk. Her birinde öncesi ve sonrasıyla bir alıştırma |
 | [`examples`](astra/examples/) | Astra'nın altı işi: kod ve ekran görüntüleri |
+| [`tools/squint.mjs`](tools/squint.mjs) | Ekranı gözünü kısan birinin göreceği gibi gösterir, parçalarının ağırlığını ölçer |
 | [`decisions.md`](decisions.md) | Rehberle ilgili her karar ve nedeni |
 
 ## Uyarı

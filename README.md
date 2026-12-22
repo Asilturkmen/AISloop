@@ -73,7 +73,9 @@ Opus can't make pictures. If Codex is on the machine, Opus writes the brief and 
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
 | [`looking`](astra/looking.md) | How to look at your own screen, with remarks from Astra's logs |
 | [`thinking`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
+| [`lessons`](astra/lessons/) | Astra teaching Opus to see: weight, type, colour, space. Each with an exercise, before and after |
 | [`examples`](astra/examples/) | Six of Astra's jobs, with code and screenshots |
+| [`tools/squint.mjs`](tools/squint.mjs) | Shows a screen as somebody sees it who squints, and weighs its parts |
 | [`decisions.md`](decisions.md) | Every decision about the guide, and why |
 
 ## Disclaimer

@@ -12,7 +12,7 @@ So don't tear up a good first screen to prove that you're revising. But if the f
 
 1. Render one view at one real size, in one real state. Save it with a number, and keep the bad ones. (No browser tool? [`tools/capture.mjs`](../tools/capture.mjs) takes screenshots with an installed Chrome or Edge, or with `--browser <path>`. Run `npm install` in `tools/` once.)
 2. **Open it and write what you noticed**, in the first person: where your eye went first, what you like, what bothers you. If nothing bothers you, write that and move on.
-3. Fix that, and say how big the change is. Leave the rest alone.
+3. Fix that, and say how big the change is. (How Astra looks for weight, type, colour and space, step by step: [`lessons/`](lessons/).) Leave the rest alone.
 4. Next view or state. Reach states by really clicking, and not only through a prepared URL.
 
 Rotate through the sizes: 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
@@ -81,7 +81,7 @@ Signs, and the first thing to try:
 | Several pictures of the same size | Keep the best one and make it larger. The others become icons or go. |
 | It looks like a sister of one of the examples | You took the arrangement, not the way of working. Go back to the person's sentence and choose the container again. |
 | The heading of an app screen is a sentence of news | Name the place. Move the news into the first row, a badge or a figure. |
-| It's calm, but looks empty or unfinished | Put the object inside a band or a card, give statuses their badges, and close the holes between the blocks. |
+| It's calm, but looks empty or unfinished | Put the object inside a band or a card, give statuses an icon and a colour, and close the holes between the blocks. |
 | You have to explain how to read it | Use a layout people already know. Keep the idea in the object, the words and the order of things. |
 | It could belong to any product | It has no thing, no mark and no words of its own. Add those, not effects. |
 | The first screen is an introduction and the work starts below | Shorten the introduction to a heading |

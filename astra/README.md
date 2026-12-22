@@ -25,7 +25,7 @@ The owner compared four briefs, each designed by Opus alone, by Opus with this g
 
 1. **The object got a job.** Blankets that lie folded, spread or bare for on the way, arrived and free. A stick cut to the share of tax. A calendar whose page tears off once the day's work is filed. A cable that frays where a deploy broke something. Astra's panorama, coin, courthouse and bug do nothing at all. Neither does the dog. Astra gave its object a job once, and step 3 below says when that works.
 2. **The heading was the news.** "14 people are still on their way." "Two deadlines end today, nobody has taken one." In all five of its apps, Astra's heading is a plain name: the date, "Süre ajandası" (deadline diary), "Good morning, Sam", "Issues", "Waiting shelf". The news is in a number, a badge or the first row.
-3. **Quiet turned into bare.** Statuses in plain text, hairlines on a grey ground, the object loose on the page. Astra puts the object *inside* something (a header band, a ticket, a card), and gives small things small colour: tinted badges, initials in different tints, an icon at each menu item.
+3. **Quiet turned into bare.** Statuses in plain grey text, hairlines on a grey ground, the object loose on the page. Astra puts the object *inside* something (a header band, a ticket, a card), and gives small things small colour: tinted badges, initials in different tints, an icon at each menu item.
 
 In the fifth brief, running a block of 24 flats, two new things showed. Opus put three medium pictures on one screen (a street, a basket, a lift door), where Astra had one large night view of the building. And Opus's screen was a sister of Astra's mountain hut: the same picture band, the same table, the same cream card beside it. It had taken an example for a template.
 
@@ -93,6 +93,7 @@ It isn't one look either. In six jobs it used Fraunces, Newsreader, Inter and Br
 
 | File | When |
 |---|---|
+| [`lessons/`](lessons/) | **Before your first design with this guide.** Astra teaching Opus to see: weight, type, colour, space. Exercises with before and after. |
 | [`making-things.md`](making-things.md) | Always. The object, the mark, the icons: briefs for generated images and a recipe for drawing with volume. The biggest gap between you and Astra. |
 | [`craft.md`](craft.md) | Always. Type, colour, surfaces, components, motion and words, with the values Astra really used. |
 | [`looking.md`](looking.md) | Always, once something is rendered. |
