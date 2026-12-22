@@ -9,6 +9,7 @@ Most of what you see as "refined" is restraint in everything that isn't the poin
 - One thing at full strength per view: the object, or one number, or one sentence. One filled button in the primary colour.
 - Everything else is close to the page: thin warm lines, muted small text, tints instead of fills.
 - **Quiet isn't bare.** Turning things down means smaller areas of colour, not none. A status keeps its icon and its colour, a person their tinted initials, a menu item its icon. If a list has become grey text between hairlines, you went too far. But a pale ground behind every status in every row is a column of boxes: keep it for the one that has to be found ([lesson 3](lessons/3-colour.md)).
+- **Lettering is not a picture.** One large headline is fine. A screen built from giant letters or numerals shouts with every line and says no more than small ones would. The owner turned down two of them in a day.
 - **Squint test.** Shrink the screenshot to 300px wide. You should see one or two shapes and calm. If you see an even mosaic, turn things down: fill to tint, tint to nothing, border to space.
 - Large areas of saturated colour only when the picture sits on them (a mint page under a red radio). In a tool, solid colour belongs in small things that are a map of something, such as the 36px bunk tiles in the hut's bed plan, and not in bars and blocks across the page.
 

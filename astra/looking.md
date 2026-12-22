@@ -15,7 +15,7 @@ So don't tear up a good first screen to prove that you're revising. But if the f
 3. Fix that, and say how big the change is. (How Astra looks for weight, type, colour and space, step by step: [`lessons/`](lessons/).) Leave the rest alone.
 4. Next view or state. Reach states by really clicking, and not only through a prepared URL.
 
-Rotate through the sizes: 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
+Rotate through the sizes: 1920 × 930 (look at it, don't only measure it), 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
 
 ## What it notices
 
@@ -81,6 +81,8 @@ Signs, and the first thing to try:
 | Several pictures of the same size | Keep the best one and make it larger. The others become icons or go. |
 | It looks like a sister of one of the examples | You took the arrangement, not the way of working. Go back to the person's sentence and choose the container again. |
 | The heading of an app screen is a sentence of news | Name the place. Move the news into the first row, a badge or a figure. |
+| Empty sides at 1920, and the header's edges don't match the content's | Let the content use the full width: another pane, another column ([`web-apps.md`](web-apps.md), "Use the width") |
+| Somebody asks what kind of site it is | The largest thing shows the subject and not the product. Inside a tool, make the tool's own thing the largest. At the door, show the problem it solves. |
 | It's calm, but looks empty or unfinished | Put the object inside a band or a card, give statuses an icon and a colour, and close the holes between the blocks. |
 | You have to explain how to read it | Use a layout people already know. Keep the idea in the object, the words and the order of things. |
 | It could belong to any product | It has no thing, no mark and no words of its own. Add those, not effects. |

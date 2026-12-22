@@ -29,6 +29,8 @@ So the first screen may leave the product's screens out when all of this is true
 
 If one is missing, show a piece of the product in the first screen. When it works, add nothing to it: no card, no badge, no row of icons.
 
+**What the owner can't stand is type alone.** For a dinner planner a guided Opus filled the whole first screen with the week's seven dishes, each line stretched to the full width in huge cream letters on red. No picture. We liked it. The owner: "I hate this kind of thing, it looks awful." Seven lines shout at once, there's no story, and it has to be read where the shutter could be seen. A rhythm app made of giant numerals went the same way that day. So: a short sentence beside one picture, and never a wall of lettering.
+
 Astra's test for any opening: show it for three seconds, then close it. Can the visitor say in their own words what it does for them, what's left for them to do, and what it costs to try? "How does it work?" carries them down the page. "What are they selling?" loses them.
 
 ## Give people something to do with the object

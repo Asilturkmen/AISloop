@@ -16,6 +16,8 @@ So before the layout, ask: **what is the thing here that someone would want to p
 | An icon, a simple mark, a line, a chart, a pattern, motion | You, in code |
 | Nothing: people come for text, numbers or a map | Then the type and the row are what you make with care |
 
+**Photograph or drawing?** For whatever is judged by appetite or by being real (food, a room, a product, a place) take a photograph. The owner liked one layout with painted dishes, and chose another concept for its photographs of the same dishes. A drawing is right for something abstract, or for a scene that no photograph could show. An icon doesn't replace either: a third concept with a small icon for each dish wasn't chosen.
+
 Real people, workplaces and products need real photos before launch. Use a generated one to design with, and say so. A generated picture quietly changes the details a customer is judging.
 
 ## Generated images

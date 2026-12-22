@@ -48,6 +48,16 @@ Before you build an app screen, read "The home screen" and "Menu on top or at th
 
 **1. Find the person's sentence.** What would they say out loud when they arrive? "Is it worth repairing?" "When can I pick up my pot?" "Who's still out on the mountain, and how much soup do I make?" That sentence decides what is on the first screen and what comes first. On a landing page it can be the headline. In an app it isn't: the heading names the place, and the answer stands below it as a figure, a badge or the first row.
 
+**Then ask which side of the door they're on.** The two need opposite openings, and one product usually needs both:
+
+| | At the door | Inside |
+|---|---|---|
+| Who | Somebody who has never seen it | Somebody who has come to work |
+| The first screen | A hero: one picture, one sentence, one button. Within three seconds it makes them curious or tells them what this is, and best of all both | The work itself: the board, the list, the day. No hero |
+| The picture | Large. It shows the *problem the product solves* | Small. It marks things: a project, a patient, a kind of job |
+
+A guided Opus put a hero inside a task app: a beautiful ferry behind the day's most important task, an interview about ferries. The owner's first words were "what kind of site is this?" The picture showed the subject of one task and hid the tool. **Test: show the first screen to somebody for three seconds. Can they say what it's for?**
+
 **2. Choose a familiar layout.** A list with a detail sheet beside it. A mail reader. A shelf with a cart. An opening with a picture and one button. People should know how to use it before they read a word. If you have to explain the layout, choose another one.
 
 **3. Choose the thing worth loving.** One object, scene or character from the product's own world, ordinary and likeable. For the repair shop, Astra imagined a dark portrait of a watchmaker at work, and chose a red kitchen radio instead. The portrait would prove his skill, but "I'd worry my grandmother's plastic kitchen radio was beneath him." For something abstract, find the character in the story: for an error tracker, a small red bug caught under a magnifying glass.

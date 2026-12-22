@@ -39,6 +39,17 @@ Where guided Opus still loses to Astra. Build it from these parts, then leave ou
 - **Small things carry the colour:** initials in four or five pale tints, a small tile per kind of job, an icon beside every menu item and beside the labels in a detail view. Large areas stay calm. That's what makes a quiet screen look alive and not empty.
 - **The blocks form a rectangle.** Columns start on one line and end close to each other. Look at a thumbnail: a hole in the middle of a column, or a tall block beside a short one, is what makes a screen look unfinished.
 
+## Use the width
+
+The owner doesn't like a page that uses only its middle, and they're right about tools: a centred column under a full-width header, with empty sides, looks like a mistake.
+
+- **Look at 1920 × 930**, a browser window on a common desktop screen, and not only at 1440. Checking it for overflow isn't looking at it.
+- **Extra width becomes another pane or another column**, not longer lines and not margins. In a task app, the free space beside "my tasks" became the whole team's board: 18 tasks and one's own list on one screen, without scrolling.
+- **One left edge.** The logo, the first panel and the content start on the same line at every width.
+- When it gets narrower, take away the least important column first. There the finished tasks became a strip with a number, which opens when you tap it.
+
+Running text is the exception: a line for reading stays at 60 to 75 characters, whatever the window does.
+
 ## Menu on top or at the side
 
 Decide it for each product. A side menu isn't the default. It costs about 200px of width on every screen, and on a laptop somebody pays for that. In a clinic's app the price was the vet's name in every row: with the side menu it disappeared at 1280px.

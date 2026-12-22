@@ -100,6 +100,34 @@ The schedule goes round as a screenshot in a group chat, and on Friday evening t
 
 </details>
 
+## A task app: a hero in the wrong place
+
+A magazine's team of six keeps track of its work. The owner didn't like the first try, for two reasons: the page used only its middle on a 1920px window, and "what kind of site is this?" The second try has a door for visitors and a board for the people inside. How to tell which one you need: "Then ask which side of the door they're on" in [`../../README.md`](../../README.md).
+
+| | |
+|---|---|
+| ![First try](tasks-first-try.webp) | **First try, not liked.** A large picture about the subject of one task, where the work should be. |
+| ![The door](tasks-door.webp) | **The door.** "Who took this job?" The picture shows the problem that the tool solves. |
+| ![The inside](tasks-inside.webp) | **The inside.** One's own list and the whole team's board, from edge to edge. The pictures have shrunk to the projects they stand for. |
+
+## A dinner planner: one's layout, the other's photographs
+
+Three concepts for a week of dinners and the shopping list, each with a door and an inside. The owner chose two: "B's layout is nicer, C's pictures are nicer." So the two were joined, and only that was finished.
+
+| | |
+|---|---|
+| ![Astra, the product itself](dinner-1-astra-product.webp) | **Astra: the product as the opening.** Bright cards and small icons. You can plan right there. Not chosen. |
+| ![Astra, a photograph](dinner-2-astra-photo.webp) | **Astra: one photograph.** Chosen for its pictures. ([Inside](dinner-2-astra-photo-inside.webp): the week as rows.) |
+| ![Opus, a drawing](dinner-3-opus-drawing.webp) | **Opus: a drawing with a joke.** "Looking doesn't fill it." Chosen for its layout. ([Inside](dinner-3-opus-drawing-inside.webp): the week as columns, each with its dish, the ideas for the empty evening on the same columns, the list beside them.) |
+| ![Together](dinner-4-together.webp) | **Together.** Opus's joke and layout, as photographs. |
+| ![Together, inside](dinner-4-together-inside.webp) | The same layout as above, with photographs in Astra's manner. Compare it with the painted dishes. |
+
+<details><summary>The whole page: the empty fridge at the start is full at the end</summary>
+
+![The whole page](dinner-4-together-whole-page.webp)
+
+</details>
+
 ## One drawing: a tool library whose drills never come back
 
 Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).

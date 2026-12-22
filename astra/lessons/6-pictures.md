@@ -9,6 +9,8 @@ Don't take the first object that comes to mind. Think of the scene as three smal
 - **Photograph** when it matters what light does on a real face, on cloth or wood.
 - **Painting** when you want soft transitions with fewer details, like an animal's coat.
 - **Ink** for a pose or a movement that stands on a few strong lines.
+- **If you want a photograph, don't give a drawing as the reference.** Asked to turn an illustration into a photo, Codex kept a painted look. The same scene ordered in words alone, with camera, lens and film, came out as a film still ([before](../examples/same-brief/dinner-3-opus-drawing.webp), [after](../examples/same-brief/dinner-4-together.webp)).
+- **Food is sold by words like these**, from Astra's order: *straight out of the oven, uneven browned crust, sauce baked onto the rim, tiny charred bits, handmade, not artificially arranged, food you really want to eat.*
 
 Decide at the size it will finally be seen.
 
