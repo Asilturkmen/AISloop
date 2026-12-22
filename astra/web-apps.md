@@ -4,7 +4,7 @@ Tools, lists, booking, dashboards. You usually make either a tidy admin panel th
 
 ## Familiar layout, own world
 
-Five real examples:
+Six real examples:
 
 | Product | Layout everyone knows | What makes it its own |
 |---|---|---|
@@ -12,6 +12,7 @@ Five real examples:
 | Mountain hut | A guest table, most overdue first, with a side column | A panorama of the ridge and the hut behind the date; at the side, a plan of the bunks and tonight's soup pot with "20 kişilik" (for 20 people) |
 | Invoicing | A summary on top, a plain table below | The summary is a yellow ticket that does the subtraction ("Yours to keep"), with a coin running off with a bill; each job in the table has a small drawing |
 | Law office deadlines | A week strip, the day's list, the open case beside it | A dark letterhead with an engraved courthouse, repeated on every page; in the open case, the deadline drawn from the date of service to the last day |
+| Block of flats | A summary: one large card, two small ones beside it | The large card is the building at night. Each window is a flat, lit when the dues are paid, with the total above and a switch to a plain list |
 | Error tracker | A mail reader: list, then a large open message | The open message shows the deploy, the burst of errors after it, the changed lines and their author |
 
 So choose the skeleton first, by the job:
@@ -25,6 +26,18 @@ So choose the skeleton first, by the job:
 A shape can carry through as well. In the invoicing app, the ticket on the home screen has a tear-off end with two errands. The confirmation after sending is the same ticket in green, and on the phone it tears the other way. That makes five screens feel like one product, without a single extra decoration.
 
 Then ask where the product's object lives in it. Usually in the items themselves, the header, or one panel at the side. In a tool, it supports the work and never pushes it below the fold.
+
+## The home screen
+
+Where guided Opus still loses to Astra. Build it from these parts, then leave out what the product doesn't need (Astra's error tracker has no picture inside the app at all).
+
+- **The heading names the place, the day or the person.** One to three words, 46 to 54px in Astra's apps, about 21px in a dense tool. A sentence with the news in it changes every hour, has to be read, and takes the room of three rows.
+- **The object lives inside something with an edge**, near the top: a band across the page, a ticket, a card. Astra's hut has a 200px band with the panorama fading in behind the date; the law office a dark header with the courthouse, and the week strip overlapping its lower edge; the invoicing app a yellow ticket; the block of flats a dark card that takes a third of the screen. These are four answers to four products, and not a template: find the container this product suggests. An object standing free on the page becomes a column of its own and leaves a hole under it.
+- **One picture carries the screen**, a second small one at most. Three medium pictures compete, however good each one is.
+- **Data uses ordinary parts.** Beds are numbered squares in four colours with a key of four words. Days are a week strip with dots. Nobody has to learn that a folded blanket means "on the way". When the object itself may show a fact: step 3 in [`README.md`](README.md).
+- **Status is a tinted badge**, with an icon or a dot and one or two words, in every row, in the same column. Plain grey "expected", five times under each other, says nothing at a glance.
+- **Small things carry the colour:** initials in four or five pale tints, a small tile per kind of job, an icon beside every menu item and beside the labels in a detail view. Large areas stay calm. That's what makes a quiet screen look alive and not empty.
+- **The blocks form a rectangle.** Columns start on one line and end close to each other. Look at a thumbnail: a hole in the middle of a column, or a tall block beside a short one, is what makes a screen look unfinished.
 
 ## Not another dashboard
 

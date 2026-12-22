@@ -19,15 +19,34 @@ You are good at ideas and at structure. Given a mountain hut to design, you arra
 | **Identity** | the product's name in the heading font | an invented mark, a wordmark, a voice, a detail nobody else would have |
 | **Finish** | works, looks right, done | thirty more looks: the last word alone on a line, a green that means two things |
 
+## What guided Opus still gets wrong
+
+The owner compared four briefs, each designed by Opus alone, by Opus with this guide and by Astra, and chose Astra every time. Guided Opus was chosen once, beside Astra: the guilty dog on Culprit's landing page. Laid side by side, the same three differences keep coming back. The choices are the owner's, the explanation is ours. With these three corrected, a fifth brief came out close: the owner found it hard to choose, and still put Astra slightly ahead.
+
+1. **The object got a job.** Blankets that lie folded, spread or bare for on the way, arrived and free. A stick cut to the share of tax. A calendar whose page tears off once the day's work is filed. A cable that frays where a deploy broke something. Astra's panorama, coin, courthouse and bug do nothing at all. Neither does the dog. Astra gave its object a job once, and step 3 below says when that works.
+2. **The heading was the news.** "14 people are still on their way." "Two deadlines end today, nobody has taken one." In all five of its apps, Astra's heading is a plain name: the date, "Süre ajandası" (deadline diary), "Good morning, Sam", "Issues", "Waiting shelf". The news is in a number, a badge or the first row.
+3. **Quiet turned into bare.** Statuses in plain text, hairlines on a grey ground, the object loose on the page. Astra puts the object *inside* something (a header band, a ticket, a card), and gives small things small colour: tinted badges, initials in different tints, an icon at each menu item.
+
+In the fifth brief, running a block of 24 flats, two new things showed. Opus put three medium pictures on one screen (a street, a basket, a lift door), where Astra had one large night view of the building. And Opus's screen was a sister of Astra's mountain hut: the same picture band, the same table, the same cream card beside it. It had taken an example for a template.
+
+Before you build an app screen, read "The home screen" in [`web-apps.md`](web-apps.md).
+
 ## How to work
 
-**1. Find the person's sentence.** What would they say out loud when they arrive? "Is it worth repairing?" "When can I pick up my pot?" "Who's still out on the mountain, and how much soup do I make?" That sentence decides what is largest. It is sometimes the headline itself.
+**1. Find the person's sentence.** What would they say out loud when they arrive? "Is it worth repairing?" "When can I pick up my pot?" "Who's still out on the mountain, and how much soup do I make?" That sentence decides what is on the first screen and what comes first. On a landing page it can be the headline. In an app it isn't: the heading names the place, and the answer stands below it as a figure, a badge or the first row.
 
 **2. Choose a familiar layout.** A list with a detail sheet beside it. A mail reader. A shelf with a cart. An opening with a picture and one button. People should know how to use it before they read a word. If you have to explain the layout, choose another one.
 
 **3. Choose the thing worth loving.** One object, scene or character from the product's own world, ordinary and likeable. For the repair shop, Astra imagined a dark portrait of a watchmaker at work, and chose a red kitchen radio instead. The portrait would prove his skill, but "I'd worry my grandmother's plastic kitchen radio was beneath him." For something abstract, find the character in the story: for an error tracker, a small red bug caught under a magnifying glass.
 
-Two checks before you go on. **Would a stranger like it in the first second, without a caption?** For an invoicing app called Tally, a guided Opus chose a notched tally stick, the medieval record of a debt. That's a fine piece of history, and most people see a dirty branch. Astra chose a coin running off with a bill. **Is it free of duties?** The stick was also cut to the proportion of tax, so it had turned back into a chart. An object may *stand for* an item: a member's pot, or a guest's own striped blanket on their bunk. It shouldn't *measure* anything. Figures and lists do that better.
+Two checks before you go on. **Would a stranger like it in the first second, without a caption?** For an invoicing app called Tally, a guided Opus chose a notched tally stick, the medieval record of a debt. That's a fine piece of history, and most people see a dirty branch. Astra chose a coin running off with a bill. **Does it have a job?** Usually it shouldn't. Giving it one is your strongest habit, and it turns the object back into a diagram: a guided Opus made a wall calendar whose page tears off when the work is done. Let the object show something only if all four are true:
+
+- The object *is* the subject. The app runs a building, and the windows are its flats. The app is about pots, and these are the pots.
+- It shows one yes-or-no fact: paid or not. (A payment waiting to be confirmed gets a small clock on its window, and nothing more.)
+- Everybody can already read the sign. A lit window means yes. A folded blanket doesn't mean "on the way".
+- The same facts stand beside it as figures, and a plain list is one tap away.
+
+Astra's block of flats passes all four, and it's the best thing on that screen. (An Opus that was told "never" had the same idea and threw it away.) If one is missing, a badge, a figure or a list does the job, and the object is only a picture.
 
 Don't take it from the dictionary either. An unguided Opus chose the very same stick, because that's what the word "tally" once meant. Look in the person's story (someone finally sending the bill, money getting away), not in the name's.
 
@@ -45,10 +64,10 @@ Don't take it from the dictionary either. An unguided Opus chose the very same s
 
 ## Before you deliver: five questions
 
-1. Could someone use this without learning anything? 
+1. Could someone use this without learning anything? Take the object away: is every fact still there?
 2. What is the one thing here that someone would show a friend? Is it made well enough to be looked at twice?
 3. Is everything else quieter than that, really? Squint at a thumbnail.
-4. Is the answer to the person's sentence visible without scrolling, on the phone too, and is it large?
+4. Is the answer to the person's sentence visible without scrolling, on the phone too, as a figure, a badge or the first row, and not only in a clever heading?
 5. Does every word tell the truth about what the system knows and does?
 
 ## About taste

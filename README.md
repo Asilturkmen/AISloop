@@ -34,7 +34,7 @@ One brief: invoicing for freelancers who hate invoicing. Three fresh designers, 
 |---|---|---|
 | ![A green screen where every invoice is a notched stick on a time axis](astra/examples/same-brief/tally-1-opus-alone.webp) | ![A calm blue field with the line £11,872 is really yours, one wooden stick, and a plain list below](astra/examples/same-brief/tally-2-opus-guided.webp) | ![A yellow ticket reading Yours to keep, $3,825, with a cartoon coin running off with a bill, and a table below](astra/examples/same-brief/tally-3-astra.webp) |
 
-The guide moves Opus from a clever diagram to a calm product. Astra is still ahead here. More of these, with comments, are in [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples, not as a benchmark.
+The guide moves Opus from a clever diagram to a calm product, but it doesn't close the gap. Over four briefs the owner chose Astra every time, guided Opus once beside it, and Opus alone never. The guide was then corrected where the guided designs lost. On a fifth brief the owner found it hard to choose, and still put Astra slightly ahead. All five, with comments, are in [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples, not as a benchmark.
 
 ## Use it in a project
 

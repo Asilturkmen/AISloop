@@ -1,6 +1,8 @@
 # The same brief, three times
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. A fifth, later, with the corrected guide. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+
+**The owner's choice:** Astra in all five. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
 
 ## Tally: invoicing for freelancers who hate invoicing
 
@@ -15,8 +17,8 @@ Four client briefs, each given to a fresh Opus without this guide, to a fresh Op
 | | |
 |---|---|
 | ![Opus alone](hut-1-opus-alone.webp) | **Opus alone.** The whole screen is a mountain, and people sit at their walking distance from the hut. |
-| ![Opus with the guide](hut-2-opus-guided.webp) | **Opus with the guide.** A guest list anyone can use, next to real bunks. Every guest has their own striped blanket, in the list, on the bunk and on their phone. The late guest is the only thing at full strength. |
-| ![Astra](hut-3-astra.webp) | **Astra.** A guest table and a bed plan under a printed panorama, and tonight's soup with its number. |
+| ![Opus with the guide](hut-2-opus-guided.webp) | **Opus with the guide.** A guest list anyone can use, next to real bunks. Every guest has their own striped blanket, in the list, on the bunk and on their phone. The late guest is the only thing at full strength. But folded, spread and bare are three statuses that need a key, and sixteen bunks take about 40% of the screen. |
+| ![Astra](hut-3-astra.webp) | **Astra.** A guest table and a bed plan under a printed panorama, and tonight's soup with its number. The beds are plain numbered squares. The panorama and the pot tell you nothing you need, and they make you like the place. |
 
 ## Culprit: an error tracker for developers who distrust marketing
 
@@ -34,11 +36,22 @@ A serious product: one day late and the case is lost. "Not a toy, but not an ord
 | | |
 |---|---|
 | ![Opus alone](law-1-opus-alone.webp) | **Opus alone.** Its best unguided work here, because the object comes from the office itself: a wall calendar, and everyone's initials for each step. The table is a table. But the calendar is a flat rectangle, a dark block takes a quarter of the screen, and three boxes in every row compete with the dates. |
-| ![Opus with the guide](law-2-opus-guided.webp) | **Opus with the guide.** The same calendar, chosen independently, and now it's a thing: brass pins, torn paper. The headline is the answer ("Two deadlines end today, nobody has taken one of them"). Red appears where a person is needed. |
+| ![Opus with the guide](law-2-opus-guided.webp) | **Opus with the guide.** The same calendar, chosen independently, and now it's a thing: brass pins, torn paper. The headline is the answer ("Two deadlines end today, nobody has taken one of them"). Red appears where a person is needed. What lost: the calendar stands in a column of its own with nothing under it, its page tears off when the work is done, and the news sits in a two-line heading. |
 | ![Opus with the guide, two results that differ](law-2-opus-guided-conflict.webp) | **The same product, one thing wrong.** Two people counted differently. Both results stand beside the envelope they counted from, and neither button is favoured. |
-| ![Astra](law-3-astra.webp) | **Astra.** The office's own stationery: an engraved courthouse in a dark header, a week, a list, the open case with its count. |
+| ![Astra](law-3-astra.webp) | **Astra.** The office's own stationery: an engraved courthouse in a dark header, a week, a list, the open case with its count. The heading only says "deadline diary", and every row ends in a tinted badge. |
 
-Between the first two pictures the idea is the same. The difference is how well the object is made, and how quiet everything around it is.
+Between the first two pictures the idea is the same. The difference is how well the object is made, and how quiet everything around it is. Between the last two, it's that Astra's picture has no job.
+
+## A block of 24 flats, with the corrected guide
+
+Dues in a notebook, announcements in a group chat, and a fight about the money at every meeting. Opus had the guide with the three corrections. Opus without a guide wasn't run.
+
+| | |
+|---|---|
+| ![Opus with the corrected guide](flats-1-opus-guided.webp) | **Opus with the corrected guide.** A plain heading, tinted badges, blocks that close into a rectangle, and a list that starts with the two payments waiting for a yes. Nothing to learn. What's left: three pictures of about the same size, and an arrangement borrowed from Astra's mountain hut. |
+| ![Astra](flats-2-astra.webp) | **Astra.** One picture, a third of the screen: the building at night. The windows are the flats, and a flat that has paid has its light on. The total stands above, and a switch turns it into a list. When a payment is recorded, a light goes on. |
+
+Opus had thought of the lit windows too, and dropped them because the guide then said an object must never show a status. That rule was too strict, and has been rewritten.
 
 ## One drawing: a tool library whose drills never come back
 

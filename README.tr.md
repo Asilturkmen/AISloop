@@ -36,7 +36,7 @@ Tek istek: fatura kesmekten nefret eden serbest çalışanlar için bir uygulama
 |---|---|---|
 | ![Her faturanın zaman ekseninde çentikli bir çubuk olduğu yeşil ekran](astra/examples/same-brief/tally-1-opus-alone.webp) | ![Sakin mavi bir alan, "£11,872 is really yours" cümlesi, tek bir ahşap çubuk ve altında sade bir liste](astra/examples/same-brief/tally-2-opus-guided.webp) | ![Üzerinde "Yours to keep $3,825" yazan sarı bir bilet, faturayla koşan çizgi film parası ve altında bir tablo](astra/examples/same-brief/tally-3-astra.webp) |
 
-Rehber Opus'u zekice bir şemadan sakin bir ürüne taşıyor. Bu işte Astra hâlâ önde. Yorumlarıyla birlikte diğer karşılaştırmalar [`astra/examples/same-brief/`](astra/examples/same-brief/) içinde. Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
+Rehber Opus'u zekice bir şemadan sakin bir ürüne taşıyor ama farkı kapatmıyor. Reponun sahibi dört işin dördünde de Astra'yı seçti; rehberli Opus'u bir kez onun yanında seçti, rehbersiz Opus'u hiç seçmedi. Rehber, bu tasarımların kaybettiği yerlerde düzeltildi. Beşinci işte seçmek zorlaştı, Astra yine de bir tık önde kaldı. Beş iş de yorumlarıyla [`astra/examples/same-brief/`](astra/examples/same-brief/) içinde. Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
 
 ## Bir projede kullanmak
 

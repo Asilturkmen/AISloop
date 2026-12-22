@@ -12,7 +12,7 @@ This project is designed the way [AISloop](https://github.com/Asilturkmen/AISloo
 
 ## The thing worth loving
 
-<!-- The object, scene or character. Where it appears, how it was made (brief or drawing recipe), and what must stay the same when a new one is added. -->
+<!-- The object, scene or character. Where it appears, how it was made (brief or drawing recipe), and what must stay the same when a new one is added. If it shows a fact, say which one, and where the same fact stands as a figure or in a list. -->
 
 ## Brand
 
