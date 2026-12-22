@@ -30,7 +30,7 @@ Its briefs run 150 to 250 words, and it usually keeps the first result, because 
 
 Then, in this order (examples shortened):
 
-1. **Use and format.** "Studio still life photograph, landscape 3:2, for a craft repair shop." "Extremely wide panoramic illustration for the masthead of a mountain refuge, 3:1."
+1. **Use and format, in the shape of the screen it's for.** An opening for a desktop window is about 2.1 times as wide as it's high, and the generator can do that (1844 × 853). A 3:2 picture loses a quarter of its height there. If you have the right picture in the wrong shape, hand it in and ask for the same picture "in a wider frame": say that everything in it stays, what the new part contains (calm sea, dark street, for the lettering), and where things sit in the new frame. "Studio still life photograph, landscape 3:2, for a craft repair shop." "Extremely wide panoramic illustration for the masthead of a mountain refuge, 3:1."
 2. **Where things sit in the frame, with numbers.** "Hut at 74% of the width, about one sixth as wide as the image. Sun at 37% from the left. Leave the top third blank." "Fills about 83% of the width, clear air all round, whole object in frame." Say what will lie on the empty part, and on which screen.
 3. **The object, by its parts and materials.** "Compact body with generous rounded corners, wide cream ribbed grille, thin brass trims, two large fluted ivory knobs."
 4. **Age and use.** "Little traces of wear and scuffs, pristine but real." "Strap with slight creases of use." This is what stops it looking synthetic.

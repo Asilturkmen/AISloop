@@ -25,7 +25,18 @@ So the first screen may leave the product's screens out when all of this is true
 - **The picture tells the same problem with one thing,** and nobody needs to explain it. A shutter that's down is "nobody has opened". It isn't there because cats are liked.
 - **One plain sentence below says what it is,** for whom, and what it does: "a shift schedule for small cafés and restaurants". The visitor may wonder *how* it works, never *what* it is.
 - **The product comes right after it, working.** Its heading already shows at the bottom of the first screen, and it goes on with the story: "Mert can't come tomorrow."
-- **The story is finished at the end.** The last section is the same street with the shutter half up, the lights on and the cat fed: "Who's opening is settled."
+- **The story is finished at the end**, in a picture of the same place.
+
+**Order the last picture together with the first.** Same place, same camera, and one thing has changed. Every opening the owner has chosen so far ends like this:
+
+| | The first screen | The last section |
+|---|---|---|
+| Shift planner | The shutter is down, a cat waits: "Who's opening tomorrow?" | Shutter half up, the cat is fed |
+| Coffee roaster | A cat asleep on the sack: "Our coffee rests for three days." | An empty sack and a hot cup: "Friday. It's awake." |
+| Late-night coffee bar | The only lit window in the street: "The neighbourhood sleeps. We brew." | Lights off, the barista cycles home: "Our turn to sleep." |
+| Dinner planner | Somebody stares into an empty fridge: "Looking doesn't fill it." | The same fridge, full |
+
+The address, the hours and the button stand in that last picture. So the visitor gets the end of the story and the practical part at once.
 
 If one is missing, show a piece of the product in the first screen. When it works, add nothing to it: no card, no badge, no row of icons.
 

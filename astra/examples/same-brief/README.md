@@ -128,6 +128,18 @@ Three concepts for a week of dinners and the shopping list, each with a door and
 
 </details>
 
+## A neighbourhood coffee shop: four sites, two chosen
+
+Two by Opus, two by Astra, names hidden. The owner chose the two photographs, and said about this round's openings: "very good, all in all". The two drawings are good drawings, with a joke that needs no explaining. They lost to pictures that make you want to be there.
+
+| | |
+|---|---|
+| ![A cat asleep on a sack of coffee](coffee-1-opus-cat.webp) | **Opus. Chosen.** "Our coffee rests for three days." The cat is the fact: freshly roasted beans have to rest. ([Whole page](coffee-1-opus-cat-whole-page.webp): of the three bags for home, the one that isn't ready sleeps too. At the end the sack is empty, and there's a cup on the stool: "Friday. It's awake.") |
+| ![The only lit window in a dark street](coffee-2-astra-night.webp) | **Astra. Chosen.** "The neighbourhood sleeps. We brew." Open until 02.30, and the picture says so before the sentence does. ([Whole page](coffee-2-astra-night-whole-page.webp).) |
+| ![The same street, lights off, the barista rides home](coffee-2-astra-night-end.webp) | **The end of the same page.** 02.30, the neon is off, and the yellow bicycle from the first picture takes the barista home: "Our turn to sleep." |
+| ![A house in ink, the smell climbs to the third floor](coffee-3-opus-drawing.webp) | **Opus.** "The smell has reached the third floor." Not chosen. |
+| ![A blue dachshund follows a red ribbon of smell](coffee-4-astra-drawing.webp) | **Astra.** "Follow the smell." Not chosen. The same thought as above, found separately. |
+
 ## One drawing: a tool library whose drills never come back
 
 Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).
