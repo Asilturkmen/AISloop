@@ -39,6 +39,28 @@ Where guided Opus still loses to Astra. Build it from these parts, then leave ou
 - **Small things carry the colour:** initials in four or five pale tints, a small tile per kind of job, an icon beside every menu item and beside the labels in a detail view. Large areas stay calm. That's what makes a quiet screen look alive and not empty.
 - **The blocks form a rectangle.** Columns start on one line and end close to each other. Look at a thumbnail: a hole in the middle of a column, or a tall block beside a short one, is what makes a screen look unfinished.
 
+## The idea rewards a choice. It's never needed to make one.
+
+Four booking screens for a hotel with nine rooms. The owner found the plainest one the most successful, and that's a lesson about yours.
+
+| | |
+|---|---|
+| [![Calendar, rooms, summary](examples/same-brief/hotel-2-astra-booking.webp)](examples/same-brief/hotel-2-astra-booking.webp) | **Astra, "the most successful".** Three stations in the order people decide: dates, rooms, stay. Each has its name as the heading. Under every day "6 free". A room has a photo, a price and a number to press. |
+| [![Nine rooms, 14 nights, green is free](examples/same-brief/hotel-1-astra-booking-first.webp)](examples/same-brief/hotel-1-astra-booking-first.webp) | **Astra.** One row per room with its photo and price, 14 nights, green is free. Choosing a room is "a bit easier to understand" here. |
+| [![A calendar made of small houses, a large house in the middle](examples/same-brief/hotel-4-opus-before-booking.webp)](examples/same-brief/hotel-4-opus-before-booking.webp) | **Opus.** The hotel's own windows as the control: lit is taken, dark is free, and every day of the calendar is a tiny house. You have to learn it, it contradicts itself (the window you choose lights up too), and nobody sees what a room looks like before choosing it. |
+| [![Nine rooms, 31 nights](examples/same-brief/hotel-3-opus-booking.webp)](examples/same-brief/hotel-3-opus-booking.webp) | **Opus.** Nine rooms by 31 nights, with a joke in other guests' bars ("extended"). Astra: "I'd take those out. Those nights are closed to me anyway." |
+
+**Decide what to leave out.** Asked what it had left out on purpose, Astra said: which rooms are free on which day. The calendar only has the number. The list then shows the rooms you can have *for all the nights you chose*. That's the one question the guest has.
+
+**The finished version** ([picture](examples/same-brief/hotel-1-booking.webp)) joins the two screens the owner liked:
+
+- One row per room: photo, name, price, and a word for its state. Free, taken, chosen. Colour repeats the word and never replaces it.
+- One light tint means "you can choose this" everywhere, in the calendar and in the list. The product's strongest colour means "yours".
+- A taken room says what's in the way ("12 to 13 July taken"), so people can move their dates.
+- While somebody is choosing the last day, the list already follows the pointer.
+
+**Where the idea goes:** into the answer. In the [new version](examples/same-brief/hotel-4-opus-after-booking.webp) of the second screen everything is as plain as above. Then you choose a room, and in a small picture of the hotel at night one window lights up: yours.
+
 ## Use the width
 
 The owner doesn't like a page that uses only its middle, and they're right about tools: a centred column under a full-width header, with empty sides, looks like a mistake.

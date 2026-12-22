@@ -37,6 +37,34 @@ The phone got its own order with this picture as the reference: same cat, same s
 
 </details>
 
+### When a picture looks generated
+
+The owner about an opening by Astra: *"extremely weak, directly AI generated."* Astra made it again, for the same hotel and the same sentence, "The last ten minutes by boat".
+
+| Before | After |
+|---|---|
+| [![An island hotel at sunset, every window lit](../examples/same-brief/hotel-2-astra-postcard.webp)](../examples/same-brief/hotel-2-astra-postcard.webp) | [![A passenger leans over the side of the boat and lets her hand trail in the water](../examples/same-brief/hotel-2-astra-moment.webp)](../examples/same-brief/hotel-2-astra-moment.webp) |
+| Sunset, symmetry, every window lit, every plant in bloom, two lanterns, nobody there. Everything is beautiful and nothing happens. | Twenty past two in the afternoon, haze. Somebody's hand touches the water, and the hotel is small and a little out of focus. |
+
+You can see it in the orders already. The first one has 24 words of praise in 445 (exquisite, impossibly lovely, irresistible, glowing) and "no visible people". The second has none, and neither has the one for [the guest asleep in the hammock](../examples/same-brief/hotel-3-opus-checkout.webp), which the owner likes. Praise alone doesn't decide it: the order for [the swimmer](../examples/same-brief/hotel-1-astra-swimmer.webp), another favourite, has eleven. But it also has a person in the middle of a movement, marked "MOST IMPORTANT visual story". Before you send yours:
+
+1. **Cross out the praise.** Exquisite, dreamy, elegant and cinematic are invitations to paint a postcard.
+2. **Write who is doing what.** If there's no person, write what somebody has just left behind: a towel and two sandals at the end of the pier.
+3. **Give it an ordinary hour, as a clock time.** Pink skies and windows that all glow are what the generator makes when you don't decide.
+4. **Put the camera where somebody would have to climb or bend.** Straight above, a hand's width over the water, in a rocking boat.
+5. **Allow faults, and name them:** "blown points on the wavelets, wet wood, pores, salt on paint", "a crooked shutter".
+6. **When it comes, look for stamps.** Things that repeat give it away. The wet footprints on a pier were all alike, and larger than the sandals beside them. The correction asked for a puddle at the ladder and prints that fade as they dry.
+
+### When the idea is good and the picture isn't there yet
+
+"One light is missing": eight lit windows, one dark. The owner: *"The idea is very beautiful, but you couldn't work it out."*
+
+| Before | After |
+|---|---|
+| [![Eight identical lit windows and a dark one](../examples/same-brief/hotel-4-opus-before.webp)](../examples/same-brief/hotel-4-opus-before.webp) | [![Eight windows with people in them, and an old man with two glasses of tea looking at the dark one](../examples/same-brief/hotel-4-opus-after.webp)](../examples/same-brief/hotel-4-opus-after.webp) |
+
+The sentence says that somebody is missing, and there was nobody to miss them. So **take your sentence word by word and ask where the picture shows it.** Now every window has its own evening. In the first draft of the new order everybody looked at the dark window. Astra changed one thing: only the next-door neighbour looks, and has two glasses of tea on the sill. If all of them look, you wonder what has happened in there. With the second glass, somebody is expected. At the end of the page [the neighbour hands it over](../examples/same-brief/hotel-4-opus-after-end.webp).
+
 **To ask for a change, write four things:** what to keep, what you see, one change, how you'll check it. "Keep the table, the light, the cup and the pattern of the foam. In the phone crop the spoon reaches over the receipt. Only turn the spoon a little to the left around the plate. At 390px I want to see an unbroken strip of wood between spoon and receipt." With "make it a bit more natural" you can lose what was good. **The most valuable word in a correction is "keep".**
 
 ## Judge

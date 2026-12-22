@@ -140,6 +140,22 @@ Two by Opus, two by Astra, names hidden. The owner chose the two photographs, an
 | ![A house in ink, the smell climbs to the third floor](coffee-3-opus-drawing.webp) | **Opus.** "The smell has reached the third floor." Not chosen. |
 | ![A blue dachshund follows a red ribbon of smell](coffee-4-astra-drawing.webp) | **Astra.** "Follow the smell." Not chosen. The same thought as above, found separately. |
 
+## A small hotel: an opening and a booking screen
+
+Nine rooms by the sea, a home page and a booking screen that works. Two sites by Opus, two by Astra, names hidden. The owner chose Astra's two, the first for its opening and the second for its booking screen. About the openings: the first and the third are "very successful", the second is "extremely weak, directly AI generated", and the fourth has "a very beautiful idea that you couldn't work out". All of it was followed.
+
+| | |
+|---|---|
+| ![A swimmer leaves the pier, seen from above](hotel-1-astra-swimmer.webp) | **Astra. Chosen.** "A few strokes before breakfast." Somebody has just dropped a towel and jumped in. |
+| ![The same pier, breakfast on the terrace](hotel-1-end.webp) | **The end that was missing** (added by Opus). The same pier forty minutes later, with wet footprints to the table: "Now breakfast." |
+| ![Dates, rooms, stay](hotel-1-booking.webp) | **The finished booking screen:** the order of the second hotel, with the clear rows of the first. |
+| ![A hand in the water, an island ahead](hotel-2-astra-moment.webp) | **Astra's second hotel, with its new opening.** Before and after, and why: [lesson 6](../../lessons/6-pictures.md), "When a picture looks generated". |
+| ![A guest asleep in a hammock beside a packed suitcase](hotel-3-opus-checkout.webp) | **Opus.** "Check-out was at 11." The taxi driver has fallen asleep as well. The owner likes the opening. What Astra said about the [booking screen](hotel-3-opus-booking.webp) is in [`web-apps.md`](../../web-apps.md). |
+| ![Nine windows, eight of them full of life](hotel-4-opus-after.webp) | **Opus's idea, worked out on the second try.** Every window has a sentence of its own ("The second tea is for you"). |
+| ![The neighbour hands the tea over](hotel-4-opus-after-end.webp) | **The end of that page:** "Now we're complete." |
+
+What these booking screens teach: [`../../web-apps.md`](../../web-apps.md), "The idea rewards a choice".
+
 ## One drawing: a tool library whose drills never come back
 
 Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).

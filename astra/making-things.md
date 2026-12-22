@@ -68,6 +68,8 @@ Open the picture at full size and write what you see, good and bad. "I like the 
 - A scene in a masthead fades out towards the text: `mask-image:linear-gradient(90deg,transparent,#0002 5%,#000 30%)`, and the text sits on the plain part.
 - A spot illustration on white goes onto a tinted card with `mix-blend-mode:multiply`.
 - One picture can change the whole field: when the visitor turns from the radio to the watch, the page goes from mint to powder blue.
+- **Two photographs that fit on top of each other can show live data.** Hand the finished picture in and ask for an edit: "keep everything outside the nine window openings exactly as it is, pixel for pixel; in all nine rooms a lamp is on". Lay the two over each other with `mix-blend-mode:difference`: only the windows may light up. Then `clip-path:inset(…)` switches on a single one. That's how a photographed hotel can show which room is yours.
+- A picture taken from straight above has no top. Turn it by 90 degrees, and the pier that ran across the laptop stands upright on the phone (Astra's trick).
 - `object-position` is not "where the subject is": position = (left edge of the crop) ÷ (width that is cut off). If the phone crop loses the point, make a separate picture for the phone.
 - If text on a picture is hard to read, move the text, crop differently or make another picture. A dark gradient over it destroys what made it worth using.
 - WebP, about 100 to 300 KB each, with width, height and an alt text.

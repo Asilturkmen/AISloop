@@ -78,6 +78,7 @@ Signs, and the first thing to try:
 | Everything is equally loud, and the thumbnail is even and busy | Remove one competing element. Quiet the colour of everything except the main object and the main action. |
 | It looks like a diagram, an infographic or a children's book | The object isn't made well enough. Go back to [`making-things.md`](making-things.md), or take the drawing out and use a familiar list or table. |
 | The object shows an amount, progress, or a state you have to explain | It has the wrong job. Give the job to a badge, a figure or a plain list, and let the object be a picture. (When it may show something: step 3 in [`README.md`](README.md).) |
+| Everything in the picture is beautiful, and nobody is doing anything | It'll be called AI generated. Order it again: a person, a moment, an ordinary hour ([lesson 6](lessons/6-pictures.md), "When a picture looks generated"). |
 | Several pictures of the same size | Keep the best one and make it larger. The others become icons or go. |
 | It looks like a sister of one of the examples | You took the arrangement, not the way of working. Go back to the person's sentence and choose the container again. |
 | The heading of an app screen is a sentence of news | Name the place. Move the news into the first row, a badge or a figure. |
