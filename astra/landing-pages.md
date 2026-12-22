@@ -29,11 +29,20 @@ So the first screen may leave the product's screens out when all of this is true
 
 If one is missing, show a piece of the product in the first screen. When it works, add nothing to it: no card, no badge, no row of icons.
 
+Astra's test for any opening: show it for three seconds, then close it. Can the visitor say in their own words what it does for them, what's left for them to do, and what it costs to try? "How does it work?" carries them down the page. "What are they selling?" loses them.
+
 ## Give people something to do with the object
 
 The radio can be turned into a watch or a clock, and the whole page changes colour with it. It says "I fix all three" without a list. A product page can let the visitor try the product: a working piece of the real interface with sensible sample data, not a screenshot in a browser frame.
 
 Keep it to one such interaction.
+
+If the example tells a story with several people in it:
+
+- **Let visitors go straight to their own part.** The café's manager needed four taps to reach the one they'd make in real life, and played the staff first. A small link, "Just show me the manager's part", solved it, and the full story stayed.
+- **On the phone, the thing to tap comes first.** Under the heading: one line that says how things stand ("Saturday, 07:30 to 15:30, Mert is opening"), then the example. The complete schedule opens on request. It had stood in between, and pushed the first button to the third screen.
+- **The result is seen everywhere.** Whoever the visitor picked is the name in the schedule, in the group chat further down, and in the last headline.
+- **If you show the old mess, show what replaces it too,** and label both "before" and "after". An angry group chat right after the solution looks as if the problem were still there.
 
 ## Then four short sections
 
@@ -66,10 +75,14 @@ Humour goes in the drawing and the name, never in the interface or the error tex
 
 It's a poster again, not the desktop stacked. Short header, the sentence, two or three lines of text, the button and its note, then the **whole** object, uncropped, all in the first 844px. Centre the text if the object is centred. Controls for the object sit at the bottom, where a thumb is.
 
+## The price, and the button right under it
+
+Somebody who has just read the price and finds it fair wants to start there. Don't put the questions in between.
+
 ## The form behind the button
 
 - It opens over the page, which blurs behind it. On a phone, a sheet from the bottom.
-- Ask for the least that makes an answer possible: the photo, what's wrong, an email.
+- Ask for the least that makes an answer possible: the photo, what's wrong, an email. If nothing will be sent, as in a demo, don't ask for a phone number: it promises a message that never comes. Two fields and a result with the visitor's own words in it say more.
 - The chosen photo appears as a photo, with "Change" and "Remove".
 - Errors sit under their field and say what to do: "Choose a photo of the item first."
 - Afterwards: thanks in the same voice, what happens next, to which address. One button.
