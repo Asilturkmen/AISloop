@@ -1,8 +1,8 @@
 # The same brief, three times
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Three more, later, with the corrected guide: a block of flats, an existing app to redesign, and a panel full of numbers. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
-**The owner's choice:** Astra in the first five, guided Opus in the last two, the clinic and the bakery. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
+**The owner's choice:** Astra in the first five, guided Opus in the last three: the clinic, the bakery and the shift planner. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
 
 ## Tally: invoicing for freelancers who hate invoicing
 
@@ -84,6 +84,21 @@ Every morning at 07.30 the owner has a minute or two: what sold, what was thrown
 | ![Opus with the guide, the shop's phone](bakery-1-opus-guided-phone.webp) | **The shop's phone.** The list as sent, and one button: "I've got the list". |
 | ![Astra](bakery-2-astra.webp) | **Astra.** "Yesterday's counter": three painted shops, one scale for all bars, what's left in hatching. Beautiful and easy to read. The baking list is one click away. |
 | ![After Astra had looked at Opus's version](bakery-3-after-astra-looked.webp) | **Opus's version after Astra had looked at it.** It looks almost the same. What changed is what it says and does: see "Screens full of numbers" in [`../../web-apps.md`](../../web-apps.md). |
+
+## A landing page: shifts for small cafés
+
+The schedule goes round as a screenshot in a group chat, and on Friday evening the fight starts: who's opening tomorrow? The reader runs a café, knows nothing about software and has two minutes.
+
+| | |
+|---|---|
+| ![Opus with the guide](shifts-1-opus-guided.webp) | **Opus with the guide. The owner's choice**, "much better". One problem, one picture, one sentence. What the owner said about it is in [`../../landing-pages.md`](../../landing-pages.md), "An opening like an advertisement". |
+| ![Astra](shifts-2-astra.webp) | **Astra.** The same headline, a person opening the door, and a card from the product with a button that works. It explains itself faster, and is less of a surprise. |
+
+<details><summary>Opus's whole page: the example that can be played, the group chat, the bill, and the shutter half open at the end</summary>
+
+![The whole page](shifts-1-opus-guided-whole-page.webp)
+
+</details>
 
 ## One drawing: a tool library whose drills never come back
 

@@ -15,6 +15,20 @@ The header is quiet: mark, wordmark, three links, one useful fact ("Taking on re
 
 Let the top of the next section show at 1440 × 900. At 1280 × 720, check that the button is still visible.
 
+## An opening like an advertisement
+
+For a shift planner for small cafés, guided Opus and Astra found the same headline without seeing each other's work: "Yarın kim açıyor?" (Who's opening tomorrow?). Astra put a card from the product on its photo. Opus put nothing: a closed blue shutter, and a cat on a stool, waiting to be let in. The owner first wondered whether that was off the subject, since you have to scroll to see the product. Then: "This curiosity is great for a hero. The shutter stresses the opening, the details come when I scroll. No need to crowd it. It's like what advertisers do."
+
+So the first screen may leave the product's screens out when all of this is true:
+
+- **The headline is the visitor's own problem,** in the words they use for it.
+- **The picture tells the same problem with one thing,** and nobody needs to explain it. A shutter that's down is "nobody has opened". It isn't there because cats are liked.
+- **One plain sentence below says what it is,** for whom, and what it does: "a shift schedule for small cafés and restaurants". The visitor may wonder *how* it works, never *what* it is.
+- **The product comes right after it, working.** Its heading already shows at the bottom of the first screen, and it goes on with the story: "Mert can't come tomorrow."
+- **The story is finished at the end.** The last section is the same street with the shutter half up, the lights on and the cat fed: "Who's opening is settled."
+
+If one is missing, show a piece of the product in the first screen. When it works, add nothing to it: no card, no badge, no row of icons.
+
 ## Give people something to do with the object
 
 The radio can be turned into a watch or a clock, and the whole page changes colour with it. It says "I fix all three" without a list. A product page can let the visitor try the product: a working piece of the real interface with sensible sample data, not a screenshot in a browser frame.

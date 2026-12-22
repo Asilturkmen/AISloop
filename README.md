@@ -29,7 +29,7 @@ The right column is from Opus's own work with this guide. The left one is what t
 |---|---|
 | ![A street at dusk behind the greeting, a list of flats with tinted badges, a cash card with a cat and a basket](astra/examples/same-brief/flats-1-opus-guided.webp) | ![A building at night whose lit windows are the flats that have paid, beside two quiet cards](astra/examples/same-brief/flats-2-astra.webp) |
 
-The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's. On the next two, a clinic's app and a bakery's morning panel, they chose Opus.
+The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's. On the next three, a clinic's app, a bakery's morning panel and a landing page, they chose Opus.
 
 ## Together
 
@@ -43,7 +43,7 @@ Astra found eight things in a design we already liked. The worst: the calendar d
 
 ## How it got here
 
-It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All seven, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
+It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All eight, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
 
 ## Use it
 
