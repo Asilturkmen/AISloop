@@ -65,6 +65,32 @@ Four number cards and a chart are what you draw when you haven't decided what th
 
 A greeting is fine if something useful follows it immediately.
 
+## Screens full of numbers
+
+For somebody who isn't an analyst. The example is a bakery with three shops: every morning the owner wants to know what was sold, what was thrown away, what ran out, and how much to bake today.
+
+**Open with the decision, not with the report.** Guided Opus opened with today's baking list, and wrote yesterday in small type above each number ("Ended 12.35", "18 left"). Astra opened with yesterday's report, and put the list one click away. The owner chose the first. (No reason was given, this is our reading.)
+
+| When | Do |
+|---|---|
+| The user will say this number to somebody, or act on it | Write it large, with its unit |
+| The difference between a few values matters | Bars, all on one scale |
+| It matters at what hour something changed | A time chart |
+| An exact amount has to be entered | A number they can edit, not a slider or a chart |
+| It's an estimate | Say so beside it, and what it rests on |
+| It changes no decision | Take it off the first screen |
+
+A chart is the wrong choice when one number is the answer: someone about to bake simit needs "165", and the chart only if they ask why.
+
+Then check that the numbers tell the truth. All of these were in a finished, good-looking screen:
+
+- **Add up the rounding.** Every suggestion was rounded up to the next five. That was 49 extra pieces a day, and 50 slices suggested after a day on which 46 of 48 had sold. Compare the sum of the rounded figures with the sum of the unrounded ones.
+- **Axis and bars start at the same point,** in every filter. With one shop selected the names disappeared, the bars moved left and the hours didn't, so 12.35 stood under 08.
+- **Only time goes on a time axis.** A bar for "left over" at the end of the day looked like a rush at closing time. Put that number in the heading.
+- **Don't turn a count into money without saying at what price.** Waste at the selling price isn't the loss. "141 pieces" is certain.
+- **Missing data stays missing.** The totals say how many shops they cover, and the main button leaves out the shop whose figures didn't arrive.
+- **Approving one change sends that change only,** and not everything else that happens to be in the draft. If the user has changed figures, show old and new before sending. If nothing was changed, don't ask.
+
 ## The order of things
 
 - **Most urgent first, with the reason in the row:** the guest who is 55 minutes late comes first, with "55 min late" in the status column and the last message one tap away.

@@ -31,7 +31,7 @@ Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin 
 |---|---|
 | ![Selamlamanın arkasında akşam vakti bir sokak, renkli durum etiketli daire listesi, kedili ve sepetli kasa kartı](astra/examples/same-brief/flats-1-opus-guided.webp) | ![Gece vakti bir apartman; ışığı yanan pencereler aidatını ödeyen daireler, yanında iki sakin kart](astra/examples/same-brief/flats-2-astra.webp) |
 
-Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı. Bir sonraki işte, bir kliniğin uygulamasını yeniden tasarlarken, Opus'u seçti.
+Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı. Sonraki iki işte, bir kliniğin uygulamasında ve bir fırının sabah panelinde, Opus'u seçti.
 
 ## Birlikte
 
@@ -45,7 +45,7 @@ Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takv
 
 ## Buraya nasıl geldi?
 
-Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Altı iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
+Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Yedi iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
 
 ## Kullanmak
 

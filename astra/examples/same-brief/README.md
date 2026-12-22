@@ -1,8 +1,8 @@
 # The same brief, three times
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Two more, later, with the corrected guide: a block of flats, and an existing app to redesign. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Three more, later, with the corrected guide: a block of flats, an existing app to redesign, and a panel full of numbers. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
-**The owner's choice:** Astra in the first five, guided Opus in the sixth, the clinic. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
+**The owner's choice:** Astra in the first five, guided Opus in the last two, the clinic and the bakery. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
 
 ## Tally: invoicing for freelancers who hate invoicing
 
@@ -66,13 +66,24 @@ This time there was something to start from: a working but ugly panel for a vete
 
 ### Then Astra looked at Opus's version
 
-Astra got the pictures of the chosen design and was asked what it would change ("Let Astra look" in [`../../looking.md`](../../looking.md)). Eight points, then three small ones in a second round. Opus carried them out, and the seven functions were checked again.
+Astra got the pictures of the chosen design and was asked what it would change ("Let Astra look" in [`../../looking.md`](../../looking.md)). Eight points, then three small ones in a second round. Opus carried them out, and the seven functions were checked again. The owner chose the result over the version before.
 
 | | |
 |---|---|
 | ![After](clinic-3-after-astra-looked.webp) | **After.** The menu shares one bar with the search, and the list is wide enough for owner, reason and vet in every row. "Status" and "Next step" have headings, and the buttons name the act. A line ties the selected row to the portrait. |
 | ![The calendar before](clinic-1-opus-guided-calendar.webp) | **The calendar before.** Appointments look about 45 minutes long. Only the start is stored, and the form next door offers 12:30 while Limon's block runs until almost 12:45. |
 | ![The calendar after](clinic-3-after-astra-looked-calendar.webp) | **The calendar after.** A short row hangs from its start. It says no more than the data does. |
+
+## A bakery with three shops: a panel full of numbers
+
+Every morning at 07.30 the owner has a minute or two: what sold, what was thrown away, what ran out, how much to bake today. The owner isn't an analyst. "Not like the dashboards everybody makes."
+
+| | |
+|---|---|
+| ![Opus with the guide](bakery-1-opus-guided.webp) | **Opus with the guide. The owner's choice.** The screen is today's baking list. The breads on the shelf are the column headings, each shop is a row, and yesterday stands in small type above every number. |
+| ![Opus with the guide, the shop's phone](bakery-1-opus-guided-phone.webp) | **The shop's phone.** The list as sent, and one button: "I've got the list". |
+| ![Astra](bakery-2-astra.webp) | **Astra.** "Yesterday's counter": three painted shops, one scale for all bars, what's left in hatching. Beautiful and easy to read. The baking list is one click away. |
+| ![After Astra had looked at Opus's version](bakery-3-after-astra-looked.webp) | **Opus's version after Astra had looked at it.** It looks almost the same. What changed is what it says and does: see "Screens full of numbers" in [`../../web-apps.md`](../../web-apps.md). |
 
 ## One drawing: a tool library whose drills never come back
 

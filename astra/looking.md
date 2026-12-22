@@ -61,11 +61,13 @@ Between the looks it runs the real thing: choose a file, change it, remove it, m
 
 If Codex is on the machine and the user is fine with using it, show Astra your finished screens before you deliver. You see your own intentions; it sees the picture. On the clinic's app, which the owner had already preferred to Astra's own version, it found eight things. The worst were a calendar that drew lengths nobody had recorded, a vet's name lost at 1280px, and one patient with two different statuses on the same phone screen. Opus had saved 66 screenshots of that app and seen none of them.
 
-Give it the pictures as files (a laptop, a small laptop at 1280 × 720, the phone, one conflict), say who uses the screen and what must not change, and ask:
+Give it the pictures as files (a laptop, a small laptop at 1280 × 720, the phone, one conflict) **and the running app**, say who uses the screen and what must not change, and ask:
 
-> Open the pictures and look. If this were your screen, what would you change? The five to eight most important things, in order. For each one: what you see and where, why it bothers you, exactly what you would do. Don't be polite, and don't speak in general. Also say what you would leave alone.
+> Open the pictures and look. If this were your screen, what would you change? The five to eight most important things, in order. For each one: what you see and where, why it bothers you, exactly what you would do. Don't be polite, and don't speak in general. Also say what you would leave alone. Then use it: do the main job while another change is still waiting, with one piece of data missing, and work out one number by hand.
 
-Check each point against the code before you act on it. Fix them, run the functions again, and ask once more for at most three remaining faults. Two rounds are enough. The pictures go to OpenAI, so never send real people's data.
+The last sentence matters most when the screen has numbers. In a bakery's panel, the pictures were fine. Using it showed that approving one shop's request also sent the owner's unfinished draft, and working out the figures showed that the suggestions were always rounded up.
+
+Check each point against the code before you act on it. Fix them, write a test for each one that can be tested, run the functions again, and ask once more for at most three remaining faults. Two rounds are enough. (The owner chose the clinic's app after this look over the one before.) The pictures go to OpenAI, so never send real people's data.
 
 ## When something large is wrong
 
