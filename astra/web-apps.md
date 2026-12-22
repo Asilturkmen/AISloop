@@ -39,6 +39,26 @@ Where guided Opus still loses to Astra. Build it from these parts, then leave ou
 - **Small things carry the colour:** initials in four or five pale tints, a small tile per kind of job, an icon beside every menu item and beside the labels in a detail view. Large areas stay calm. That's what makes a quiet screen look alive and not empty.
 - **The blocks form a rectangle.** Columns start on one line and end close to each other. Look at a thumbnail: a hole in the middle of a column, or a tall block beside a short one, is what makes a screen look unfinished.
 
+## Menu on top or at the side
+
+Decide it for each product. A side menu isn't the default. It costs about 200px of width on every screen, and on a laptop somebody pays for that. In a clinic's app the price was the vet's name in every row: with the side menu it disappeared at 1280px.
+
+Astra looks at three things:
+
+- **The real names and their structure.** Five short names on one level fit on top. Long names with sub-sections, counters and groups that open belong at the side.
+- **What people switch between.** If one of two places they visit all day would end up under "More", the top menu has lost its advantage.
+- **What the space is worth.** A list with an open item beside it needs the width. A long document in one column leaves the sides empty anyway, and there the rows a top bar takes are worth more.
+
+Put the top menu in **one** 64px bar with the mark, the search and the person. A second bar costs a row of the list. The name of the page and its main button go in the line below, above the list.
+
+A side menu is right when the menu itself is work: a shared inbox for several branches, each with its own unanswered messages and results, watched while something else is being read.
+
+## Redesigning what exists
+
+- Write down what must survive before you touch anything: the name, the colour, addresses, stored data, every function. Test each function in the old version and then in yours, with the same script.
+- Look at what the old screen knew. Guided Opus dropped the clinic's four number cards and its chart, rightly, and lost the busy hours with them. They came back as "Day summary", one tap away and closed by default.
+- Keep what people's hands know (the order of the menu, the words), and change what makes them search.
+
 ## Not another dashboard
 
 Four number cards and a chart are what you draw when you haven't decided what the person needs. Give a figure its own place only when somebody acts on it, and put it next to the thing it's about: "for 20 people, 15 standard, 5 vegetarian" beside the soup pot. Counts that only sort a list belong on its tabs. If money is the subject, do the subtraction for them and show the answer, then the list they can check it against.
@@ -50,6 +70,9 @@ A greeting is fine if something useful follows it immediately.
 - **Most urgent first, with the reason in the row:** the guest who is 55 minutes late comes first, with "55 min late" in the status column and the last message one tap away.
 - **The one-tap action is in the row**, and it can be undone: "Geldi" (arrived), then "Undo" in the message and in the record.
 - **Connected things light up together.** Point at a guest, and their bunk lights up on the plan. Point at the bunk, and the guest does.
+- **Draw only what the data knows.** A calendar with 45-minute blocks says when an appointment ends. If only the start is stored, that's an invention, and it will contradict the form that offers the next free time. Draw a short row that hangs from the start line.
+- **A status and a button must not sound alike.** "Expected" beside a button "Arrived" reads as two statuses. The button names the act: "Record arrival". Column headings ("Status", "Next step") help too.
+- **One state, one word**, on the laptop and on the phone.
 - **What is confused must be shown side by side.** Cone 6 and Cone 06, large, in one box. A sentence explaining the difference doesn't work.
 - **If people must trust a result, let them check it with a finger.** Astra's deadline app first showed two dates and an arrow. At look 14 it noticed that nobody could verify the 14 days without another calendar, called this more important than all the small adjustments, and added a small month with the days numbered 1 to 14. A guided Opus put the two conflicting dates on either side of the envelope they were counted from.
 - **A confirmation must not cover what it confirms.** Twice in the same app, Astra's message lay on top of the row or the clock that had just changed. It gave the message its own space, and wrote the result into the record too (who, when), for whoever misses the message.

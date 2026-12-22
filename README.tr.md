@@ -31,9 +31,21 @@ Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin 
 |---|---|
 | ![Selamlamanın arkasında akşam vakti bir sokak, renkli durum etiketli daire listesi, kedili ve sepetli kasa kartı](astra/examples/same-brief/flats-1-opus-guided.webp) | ![Gece vakti bir apartman; ışığı yanan pencereler aidatını ödeyen daireler, yanında iki sakin kart](astra/examples/same-brief/flats-2-astra.webp) |
 
-Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı.
+Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı. Bir sonraki işte, bir kliniğin uygulamasını yeniden tasarlarken, Opus'u seçti.
 
-Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Beş iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
+## Birlikte
+
+*Opus tasarlar. Astra bakar. Opus düzeltir.*
+
+| Kliniğin uygulaması önce | Astra baktıktan sonra Opus'un tasarımı |
+|---|---|
+| ![Koyu bir kenar menüsü, dört sayı kartı ve çizgili bir tablo](astra/examples/same-brief/clinic-0-before.webp) | ![Küçük portreli geniş bir hasta listesi, yanında bir golden retriever'ın büyük portresi ve randevusu](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
+
+Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takvim randevuları yaklaşık 45 dakika uzunluğunda çiziyordu, oysa yalnız başlangıcı biliniyordu. Bilgisayarında Codex varsa rehber bu bakışı işin parçası yapıyor.
+
+## Buraya nasıl geldi?
+
+Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Altı iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
 
 ## Kullanmak
 

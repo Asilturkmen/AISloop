@@ -1,8 +1,8 @@
 # The same brief, three times
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. A fifth, later, with the corrected guide. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Two more, later, with the corrected guide: a block of flats, and an existing app to redesign. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
-**The owner's choice:** Astra in all five. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
+**The owner's choice:** Astra in the first five, guided Opus in the sixth, the clinic. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
 
 ## Tally: invoicing for freelancers who hate invoicing
 
@@ -52,6 +52,27 @@ Dues in a notebook, announcements in a group chat, and a fight about the money a
 | ![Astra](flats-2-astra.webp) | **Astra.** One picture, a third of the screen: the building at night. The windows are the flats, and a flat that has paid has its light on. The total stands above, and a switch turns it into a list. When a payment is recorded, a light goes on. |
 
 Opus had thought of the lit windows too, and dropped them because the guide then said an object must never show a status. That rule was too strict, and has been rewritten.
+
+## A clinic's app, redesigned
+
+This time there was something to start from: a working but ugly panel for a veterinary clinic. Name, logo, the green `#0F766E`, the page addresses, the stored records and every function had to stay. Both designs passed the same seven checks of the old functions, at laptop and phone size.
+
+| | |
+|---|---|
+| ![Before](clinic-0-before.webp) | **Before.** Four number cards, a chart whose hours are out of order, a ruled table with a drop-down in every row. |
+| ![Opus with the corrected guide](clinic-1-opus-guided.webp) | **Opus with the corrected guide. The owner's choice.** The patients are the face of the app: one painted portrait per breed, small in the list and large for whoever is next. The list follows what needs doing (in the clinic, waiting to pay, next, done), not only the clock, and every row has its next step as a button. |
+| ![The patient's page](clinic-1-opus-guided-patient.webp) | **The same hand on the next page.** Portrait, name, the allergy where nobody can miss it. |
+| ![Astra](clinic-2-astra.webp) | **Astra.** A cat and a dog look over the edge of the list, a red line marks the time, the side holds the day in figures. The menu moved from the side to the top, and the list got the whole width. The owner liked that part best: "not for every project, but it uses the screen better". |
+
+### Then Astra looked at Opus's version
+
+Astra got the pictures of the chosen design and was asked what it would change ("Let Astra look" in [`../../looking.md`](../../looking.md)). Eight points, then three small ones in a second round. Opus carried them out, and the seven functions were checked again.
+
+| | |
+|---|---|
+| ![After](clinic-3-after-astra-looked.webp) | **After.** The menu shares one bar with the search, and the list is wide enough for owner, reason and vet in every row. "Status" and "Next step" have headings, and the buttons name the act. A line ties the selected row to the portrait. |
+| ![The calendar before](clinic-1-opus-guided-calendar.webp) | **The calendar before.** Appointments look about 45 minutes long. Only the start is stored, and the form next door offers 12:30 while Limon's block runs until almost 12:45. |
+| ![The calendar after](clinic-3-after-astra-looked-calendar.webp) | **The calendar after.** A short row hangs from its start. It says no more than the data does. |
 
 ## One drawing: a tool library whose drills never come back
 

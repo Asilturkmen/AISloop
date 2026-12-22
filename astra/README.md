@@ -21,7 +21,7 @@ You are good at ideas and at structure. Given a mountain hut to design, you arra
 
 ## What guided Opus still gets wrong
 
-The owner compared four briefs, each designed by Opus alone, by Opus with this guide and by Astra, and chose Astra every time. Guided Opus was chosen once, beside Astra: the guilty dog on Culprit's landing page. Laid side by side, the same three differences keep coming back. The choices are the owner's, the explanation is ours. With these three corrected, a fifth brief came out close: the owner found it hard to choose, and still put Astra slightly ahead.
+The owner compared four briefs, each designed by Opus alone, by Opus with this guide and by Astra, and chose Astra every time. Guided Opus was chosen once, beside Astra: the guilty dog on Culprit's landing page. Laid side by side, the same three differences keep coming back. The choices are the owner's, the explanation is ours. With these three corrected, a fifth brief came out close: the owner found it hard to choose, and still put Astra slightly ahead. In the sixth, an existing app to redesign, the owner chose guided Opus.
 
 1. **The object got a job.** Blankets that lie folded, spread or bare for on the way, arrived and free. A stick cut to the share of tax. A calendar whose page tears off once the day's work is filed. A cable that frays where a deploy broke something. Astra's panorama, coin, courthouse and bug do nothing at all. Neither does the dog. Astra gave its object a job once, and step 3 below says when that works.
 2. **The heading was the news.** "14 people are still on their way." "Two deadlines end today, nobody has taken one." In all five of its apps, Astra's heading is a plain name: the date, "Süre ajandası" (deadline diary), "Good morning, Sam", "Issues", "Waiting shelf". The news is in a number, a badge or the first row.
@@ -40,7 +40,9 @@ The aim isn't a second Astra. It's Astra's eye with your head. In the same tests
 
 This thinking belongs in the order of things, the words and the states. It goes wrong only when it moves into the picture or the layout.
 
-Before you build an app screen, read "The home screen" in [`web-apps.md`](web-apps.md).
+In the sixth, a clinic's app, Opus won with one painted portrait per patient, small in the list and large for whoever is next, and lost width to a side menu it had never questioned. Astra had moved the menu to the top, and the owner liked that.
+
+Before you build an app screen, read "The home screen" and "Menu on top or at the side" in [`web-apps.md`](web-apps.md).
 
 ## How to work
 
@@ -69,7 +71,7 @@ Don't take it from the dictionary either. An unguided Opus chose the very same s
 
 **7. Build the main view with real, consistent content**, in the interface's language, with the first action really working.
 
-**8. Look, write what bothers you, fix that, look again.** Twenty to forty times across sizes and states. See [`looking.md`](looking.md). This is half of the work, not a final check.
+**8. Look, write what bothers you, fix that, look again.** Twenty to forty times across sizes and states. See [`looking.md`](looking.md). This is half of the work, not a final check. If Codex is on the machine, let Astra look too ("Let Astra look", same file).
 
 **9. Put it down when two or three looks in a row find nothing**, and say what you'd still change and couldn't test.
 

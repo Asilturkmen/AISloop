@@ -29,9 +29,21 @@ The right column is from Opus's own work with this guide. The left one is what t
 |---|---|
 | ![A street at dusk behind the greeting, a list of flats with tinted badges, a cash card with a cat and a basket](astra/examples/same-brief/flats-1-opus-guided.webp) | ![A building at night whose lit windows are the flats that have paid, beside two quiet cards](astra/examples/same-brief/flats-2-astra.webp) |
 
-The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's.
+The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's. On the next brief, redesigning a clinic's app, they chose Opus.
 
-It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All five, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
+## Together
+
+*Opus designs. Astra looks. Opus fixes.*
+
+| The clinic's app before | Opus's design, after Astra had looked at it |
+|---|---|
+| ![A dark side menu, four number cards and a ruled table](astra/examples/same-brief/clinic-0-before.webp) | ![A wide list of patients with small painted portraits, and a large portrait of a golden retriever with its appointment](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
+
+Astra found eight things in a design we already liked. The worst: the calendar drew appointments as about 45 minutes long, when only the start was known. If Codex is on your machine, the guide makes this look part of the work.
+
+## How it got here
+
+It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All six, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
 
 ## Use it
 
