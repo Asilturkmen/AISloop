@@ -12,6 +12,10 @@ Read [`astra/README.md`](astra/README.md), and the files it sends you to. Astra'
 
 A brief, a brand, an existing design system or a clear wish from the user comes before anything here. In a project that already has a design, find its idea first and extend it. Redesign only what you were asked to redesign.
 
+## Pictures
+
+Where a picture is needed (a photo, an illustration, a character, a scene, an object with volume), Codex makes it. You write the brief, judge the result and place it. Don't draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours, and so is everything else on the screen. Without Codex, leave a marked place with the finished brief and tell the user. How: [`astra/making-things.md`](astra/making-things.md).
+
 ## Using AISloop in a project
 
 1. Put this repository in the project as a folder or a submodule, or use the path or link the user gave you.

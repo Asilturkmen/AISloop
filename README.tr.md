@@ -62,7 +62,7 @@ Bir projede kalıcı olması için:
 
 Düz Markdown ve örneklerden oluşur: kurulum yok, bağımlılık yok. Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir.
 
-Opus görsel üretemez. Makinede Codex varsa Opus siparişi yazar, görseli Codex yapar. Yoksa Opus kodla çizer ya da gerçek fotoğraf için işaretli bir yer bırakır.
+Resimleri Codex yapar. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Makinede Codex yoksa Opus, içinde hazır sipariş olan işaretli bir yer bırakır. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
 
 ## İçinde ne var?
 
@@ -70,12 +70,12 @@ Opus görsel üretemez. Makinede Codex varsa Opus siparişi yazar, görseli Code
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer |
 | [`astra/README.md`](astra/README.md) | Yöntem |
-| [`making-things`](astra/making-things.md) | Sevilecek o tek şey: görsel siparişi yazmak, kodla hacimli çizmek |
+| [`making-things`](astra/making-things.md) | Sevilecek o tek şey: bir resim nasıl sipariş edilir, değerlendirilir ve yerleştirilir |
 | [`craft`](astra/craft.md) | Yazı, renk, yüzeyler, hareket ve metin; Astra'nın gerçekten kullandığı değerlerle |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
 | [`looking`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden notlarla |
 | [`thinking`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
-| [`lessons`](astra/lessons/) | Astra'nın Opus'a görmeyi öğrettiği dersler: ağırlık, yazı, renk, boşluk. Her birinde öncesi ve sonrasıyla bir alıştırma |
+| [`lessons`](astra/lessons/) | Astra'nın Opus'a görmeyi öğrettiği dersler: ağırlık, yazı, renk, boşluk, kompozisyon, resim. Her birinde öncesi ve sonrasıyla bir alıştırma |
 | [`examples`](astra/examples/) | Astra'nın altı işi: kod ve ekran görüntüleri |
 | [`tools/squint.mjs`](tools/squint.mjs) | Ekranı gözünü kısan birinin göreceği gibi gösterir, parçalarının ağırlığını ölçer |
 | [`decisions.md`](decisions.md) | Rehberle ilgili her karar ve nedeni |

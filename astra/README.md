@@ -67,7 +67,7 @@ Don't take it from the dictionary either. An unguided Opus chose the very same s
 
 **5. Invent the brand.** A believable name if there is none, a small mark drawn from the product's object, a wordmark. See [`making-things.md`](making-things.md).
 
-**6. Make the object first, and properly.** Generate it or draw it, look at it large, keep or reject. Then take the page's colours from it.
+**6. Have the object made first, and properly.** You write the brief, Codex makes the picture ([`making-things.md`](making-things.md)). Look at it large, keep it or send it back. Then take the page's colours from it.
 
 **7. Build the main view with real, consistent content**, in the interface's language, with the first action really working.
 
@@ -93,8 +93,8 @@ It isn't one look either. In six jobs it used Fraunces, Newsreader, Inter and Br
 
 | File | When |
 |---|---|
-| [`lessons/`](lessons/) | **Before your first design with this guide.** Astra teaching Opus to see: weight, type, colour, space. Exercises with before and after. |
-| [`making-things.md`](making-things.md) | Always. The object, the mark, the icons: briefs for generated images and a recipe for drawing with volume. The biggest gap between you and Astra. |
+| [`lessons/`](lessons/) | **Before your first design with this guide.** Astra teaching Opus to see: weight, type, colour, space, composition, pictures. Exercises with before and after. |
+| [`making-things.md`](making-things.md) | Always. The object, the mark, the icons. Codex makes every picture; how to brief it, judge it and set it into the page. The biggest gap between you and Astra. |
 | [`craft.md`](craft.md) | Always. Type, colour, surfaces, components, motion and words, with the values Astra really used. |
 | [`looking.md`](looking.md) | Always, once something is rendered. |
 | [`web-apps.md`](web-apps.md) | Any screen people work in: tools, lists, booking, dashboards, and their phone versions. |

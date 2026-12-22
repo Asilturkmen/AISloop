@@ -60,7 +60,7 @@ To keep it in a project:
 
 It's plain Markdown and examples: nothing to install, no framework. It applies only where you connect it, and your brief, brand and existing design always come first.
 
-Opus can't make pictures. If Codex is on the machine, Opus writes the brief and Codex makes the picture. Otherwise Opus draws in code, or leaves a marked place for a real photo.
+Codex makes the pictures. Where one is needed, Opus writes the brief, Codex makes it, and Opus judges it and sets it into the page. Without Codex on the machine, Opus leaves a marked place with the brief in it. Layout, type, colour and everything else are Opus's work.
 
 ## What's inside
 
@@ -68,12 +68,12 @@ Opus can't make pictures. If Codex is on the machine, Opus writes the brief and 
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Where an agent starts |
 | [`astra/README.md`](astra/README.md) | The method |
-| [`making-things`](astra/making-things.md) | The one thing worth loving: picture briefs, and how to draw with volume in code |
+| [`making-things`](astra/making-things.md) | The one thing worth loving: how to brief a picture, judge it and place it |
 | [`craft`](astra/craft.md) | Type, colour, surfaces, motion and words, with the values Astra really used |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
 | [`looking`](astra/looking.md) | How to look at your own screen, with remarks from Astra's logs |
 | [`thinking`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
-| [`lessons`](astra/lessons/) | Astra teaching Opus to see: weight, type, colour, space. Each with an exercise, before and after |
+| [`lessons`](astra/lessons/) | Astra teaching Opus to see: weight, type, colour, space, composition, pictures. Each with an exercise, before and after |
 | [`examples`](astra/examples/) | Six of Astra's jobs, with code and screenshots |
 | [`tools/squint.mjs`](tools/squint.mjs) | Shows a screen as somebody sees it who squints, and weighs its parts |
 | [`decisions.md`](decisions.md) | Every decision about the guide, and why |

@@ -102,7 +102,7 @@ The schedule goes round as a screenshot in a group chat, and on Friday evening t
 
 ## One drawing: a tool library whose drills never come back
 
-Two fresh Opus runs, SVG only, no image generation, about four minutes each. Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).
+Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).
 
 | | |
 |---|---|

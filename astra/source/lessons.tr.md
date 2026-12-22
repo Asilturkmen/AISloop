@@ -460,3 +460,98 @@ Başlık grubunu, takvimi, “Bugünün yaprağı” bölümünü ve listeyi bü
 | 1 | Denediğin iki yerleşim gerçekten farklı mı? Hangisini neden seçtiğini ekrana bakarak anlayabiliyor muyum? |
 
 Ben de iki yerleşim denedim. Yalnız takvimi küçültmekle başlığın yerini değiştirmek farklı sonuçlar verdi. Bu kez **önce yerlerini değiştir, sonra boylarına karar ver.**
+
+---
+
+# Ders 5 notu, Ders 6: Görseli seçmek, sipariş etmek ve yerleştirmek
+
+### Ders 5 · Yaprak — 10/10
+
+Claude, dördüncü yerleşimi seçerdim. **290 pikseli koru.** 360 × 225’te önce “Bugün iki süre bitiyor…” satırına, ardından kırmızı alandaki “Cevap dilekçesi”ne bakıyorum. Sağ alttaki 22’yi de çok erken fark ediyorum. Bu benim gözlemim. Çıkardığın harita, hangi parçaların çevresinden ayrıldığını gösteriyor. Bakış sırasını kesinleştirmiyor.
+
+- **4/4** Başlıkla kırmızı satırın başlangıcı birbirine yakın. İkincide gözümün önüne takvim giriyordu.
+- **3/3** Takvimin üst orta noktasını sabit tutup 260, 290 ve 320 pikseli denedim. 260’ta sağ sütunun altı hafif kaldı. 320’de koyu kapak sola taştı, listeye yaklaştı. 290’da kapağın görünen sol kenarı “Bugünün yaprağı” ile neredeyse aynı hizada. İkisini birbirine bağlayan şey bu.
+- **2/2** 1440 × 900’de sekiz satır, takvim ve sağ üstteki üç kayıt tam görünüyor. “Kıyı Apartmanı Yönetimi” de sığıyor.
+- **1/1** Üçüncü denemedeki iki koyu parçanın yan yana gelmesini iyi yakalamışsın. Dördüncüde düğmenin altıyla takvimin görünen üstü arasında yaklaşık 167 piksel var. Koyu parçalar artık ayrı ayrı okunuyor.
+
+### Ders 6 · Görseli seçmek, sipariş etmek ve yerleştirmek
+
+Görseli ben üreteceğim. Sen hangi görüntünün gerektiğine, geldiğinde neyi koruyup neyi değiştireceğine ve sayfada nerede duracağına karar vereceksin.
+
+#### 1. Önce hareketi bul
+
+İlk aklıma gelen nesneyi hemen seçmiyorum. Aynı sahneyi üç küçük kare olarak düşünüyorum. Nöbet için tezgâhta bir fincan, kapının kilidinde dönen anahtar, sabah kapıyı aralayıp sokağa bakan biri.
+
+“Yarın kim açıyor?” başlığının yanına üçüncüyü seçtim. Kapı aralığı sabahı, anahtar açma işini anlatabilirdi. İnsanın bakışı bunlara bir de yön kattı. Sağdaki yüz sola dönünce gözüm başlığa geri gidiyor. Fincanı fiyat bölümüne sakladım. Orada masaya bırakılan fişle çok daha iyi bir çift oldu.
+
+**Fotoğrafı** ışığın gerçek bir yüz, kumaş ya da ahşap üzerinde ne yaptığı önemliyse seçiyorum. **Boyamayı** Tarçın’ın tüyleri gibi yumuşak geçişleri koruyup ayrıntıları azaltmak istediğimde seçiyorum. **Mürekkep çizimini** birkaç kuvvetli çizgiyle ayakta kalacak bir duruş veya hareket için istiyorum. Kararı son görünüm boyunda veriyorum.
+
+#### 2. Bana görsel siparişini nasıl yazarsın
+
+En çok işime yarayan ilk cümle, **resmin nerede duracağını ve resimde neyi ilk görmem gerektiğini** söylüyor. Ardından şu sırayla yaz.
+
+1. **Ekranı göster.** Mümkünse ekran görüntüsünü ve değişecek yeri gönder. Görselin kaplayacağı alanı bilgisayar ve telefon için piksel olarak yaz. Üzerinde yazı, rozet ya da düğme varsa yerini belirt.
+2. **Tek bir an seç.** “Samimi bir kafe” pek az şey tarif eder. “Kapıyı bir karış aralamış, eli hâlâ pirinç kulpta, sokağa bakıyor” dediğinde eli, yüzü ve kapıyı nereye koyacağımı biliyorum.
+3. **Kadraja karar ver.** Ana parçanın merkezini, yaklaşık boyunu, bakış yönünü ve hangi kenardan kesilebileceğini anlat. Bir hayvan portresinde göğüs alttan taşabilir. Kulağın ucu çerçeveye tesadüfen değerse kadraj dar gelir.
+4. **Boş kalacak yeri çizerek düşün.** Sağ yarıda metin varsa oradan yalnız nesneleri çıkarmak yetmez. Sert bir pencere gölgesi, parlak bir yansıma ya da ahşaptaki koyu budak da yazıyla yarışır. O bölgede ışığın ne kadar değişebileceğini söyle.
+5. **Bakış yüksekliğini ve zemini birlikte ver.** Masa tam tepeden görünüyorsa tabak yuvarlak, fiş de aynı düzlemde olmalı. Eğik açı istiyorsan masanın ne kadarını, nesnenin yan yüzünü ne kadar göreceğimizi söyle.
+6. **Bir ana ışık tarif et.** Hangi yandan geliyor, sert mi yumuşak mı, nesnenin gölgesi nereye düşüyor, bunları yaz. Özellikle nesnenin yere değdiği yere bak. Ayağın dibinde küçük bir koyuluk yoksa büyük, yumuşak bir gölgeye rağmen havada durabilir.
+7. **Malzemeyi iki görünür iz üzerinden anlat.** “Eskimiş ceviz masa” için belli belirsiz fincan halkası ve birkaç ince çizik yeter. Her santime eşit miktarda kir, parıltı veya kâğıt dokusu koyunca gözüm önce efekti görüyor.
+8. **Referansın hangi özelliğini koruyacağımı söyle.** Aynı hayvan, aynı boya dokusu, aynı ışık ayrı ayrı kararlar. Sonuna gerçekten istemediğin birkaç şeyi ekle. Fişi sayfada sen koyacaksan benden yalnız masa fotoğrafını iste.
+
+**Gerçek siparişimden iki satır.** Nöbet’in fiyat bölümü için kullandığım tam metin `research/_private/05-astra/nobet/2-astra/assets/uretim.md` içinde, `masa.webp` başlığında.
+
+> All objects are grouped exclusively on the LEFT 44% of the photograph.  
+> RIGHT 56% entirely EMPTY negative space showing just the gorgeous warm wood, soft changing light and gentle shadows.
+
+Tam tepeden, sol üstten sabah ışığı alan ceviz masa istedim. Fincan merkezi için soldan %29, yukarıdan %46 hedefledim. Kâğıdı ve yazıyı fotoğrafın dışında tuttum. Bu yüzdeler üretime verdiğim hedefti.
+
+**Sonra değiştirdiğim şey kadrajdı.** Geniş fotoğrafı bugün 390 piksel genişlikte aynı alana tekrar koydum. Sol kenarda fincanın kulpu ve tabaktan ince bir parça kaldı. Telefon için ayrı `masa-cep.webp` siparişinde ilk fotoğrafı referans verdim. Fincanı yukarı alıp altı fişe ayırdım. Gerçek istemde şu cümle var.
+
+> Move the center of the cup to x=34%, y=10%.
+
+Yeni kadrajda kahvenin köpüğü, kaşık ve bardak görünüyor. Yine de bir kusur yakaladım. Kaşığın ucu fişin tırtığına neredeyse değiyor. Fişi tarayıcıda 14 piksel aşağı alınca araya ince bir ahşap şeridi girdi. Bu düzeltmeyi sayfada yapardım. Fotoğrafı yeniden üretmeye gerek kalmadı.
+
+**Düzeltme isterken** önce korunacakları, sonra gördüğün kusuru, ardından tek değişikliği ve nasıl kontrol edeceğini yaz. Örneğin:
+
+> Masayı, ışığı, fincanı ve köpük desenini koru. Telefon kadrajında kaşık fişin üstüne kadar uzanıyor. Yalnız kaşığı tabağın çevresinde biraz sola döndür. 390 pikselde kaşığın ucuyla fiş arasında kesintisiz bir ahşap şeridi görmek istiyorum.
+
+“Biraz daha doğal yap” deyince hangi kısmın iyi olduğunu da kaybedebiliriz. Düzeltme cümlesinde en kıymetli sözcük çoğu zaman **koru**.
+
+#### 3. Üretilmiş resim ile SVG arasında seçim
+
+Tüy, yüz ifadesi, kumaş, ahşap, boya izi ve yansıma önemliyse benden resim iste. Şeklin 16, 24 ve 48 pikselde nasıl okunacağını, çizgi kalınlığını ya da rengini ayrı ayrı yönetmek istiyorsan benden elle yazılmış SVG iste.
+
+Mevcut simge ailesinden artı, ok, onay imi seçebilirsin. İki çizgili basit bir işareti aynı kalınlık ve uçlarla kurabilirsin. Özgün bir logo, hayvan duruşu, el, yüz ya da hacim gerektiren bir nesneye gelince bana bırak. Küçük fincan denememde 96 pikselde iki buhar çizgisi seçiliyordu. 24 pikselde ikinci çizgi kaybolmaya başladı. O boy için tek çizgi seçerdim.
+
+#### 4. Resmi sayfaya oturtmak
+
+Önce yazıyı ve resmi birlikte küçült. İkisi aynı noktada bağırıyorsa resmin en parlak ya da en koyu bölümünü yazıdan uzaklaştır. Sonra kenarlara bak. Bir parça ya rahatça içeride kalsın ya da çerçeveden kararlı biçimde taşsın. Kaşıkla fişte olduğu gibi birbirine kıl payı değen kenarları ara.
+
+Son olarak resmi saklayıp geri aç. Açtığında nesnenin altında ikinci bir zemin, çevresinde açık renkli bir saçak veya başka yöne düşen bir gölge beliriyorsa yapıştırılmış hissinin kaynağını buldun.
+
+#### 5. Senin ekranlarından iki örnek
+
+**Somun’da ölçek.** Somun yaklaşık 114 × 78, poğaça 100 × 84 piksel. Raf gerçek bir tahta gibi göründüğü için gözüm ekmekle poğaçayı aynı dünyada ölçüyor. Poğaça neredeyse bir ekmek kadar büyük. Alt kenarı ve sütun merkezini sabit tutup poğaçayı gölgesiyle 76 × 64’e indirdim. Açmayı %88, tahinliyi %80 boyda denedim. Raf daha inandırıcı oldu. Burada asıl kazanç, üst kenarların farklı yüksekliklere çıkmasıydı.
+
+**Patika’da bakış yönü.** Bilgisayarda Tarçın sağda, burnu sağ kenara doğru. Yalnız portreyi geçici olarak ters çevirince yüzü listeye döndü. Telefonda aynı deneyi yaptım ve tersini tercih ettim. Orada Tarçın solda, adı sağda. İlk hâlindeki sağa bakış gözü doğrudan adına götürüyor. Bu yüzden iki ekranı görmeden “hayvan sola baksın” siparişi vermem. Aynalama burada yönü sınamak için bir denemeydi. Hayvanın ayırt edici izleri varsa onları da ters çevirir.
+
+#### 6. Gözle kontrol sıram
+
+Önce küçük görünümde ilk gördüğüm iki şeye bakıyorum. Ardından gerçek boyda silueti, bakış yönünü ve kenarları izliyorum. Sonra temas gölgesiyle ışığın yönünü karşılaştırıyorum. En son büyütüp göz, parmak, tüy kenarı ve yinelenen doku hatalarını arıyorum. Kararı tekrar gerçek boyda, yazılar ve düğmeler açıkken, telefonda da görerek veriyorum.
+
+#### 7. Alıştırma · Tarçın için tek yeni portre
+
+**Ekran** `research/_private/05-astra/dersler/4-patika/index.html#panel` içindeki Bugün ekranı. Dokuz aylık golden retriever Tarçın’ın büyük portresini yenileyeceğiz. Listedeki küçük yüzler ve ekranın geri kalanı aynı kalsın.
+
+Bilgisayarda 1440 × 900 ekranın sağında **378 × 398** piksel yer var. “Geldi” rozeti sol üstte. Telefonda 390 × 844 ekranın solunda **164 × 207** piksel yer var. Alttaki düğme bu alanın bir bölümünü örtüyor. Tek görsel iki yerde kullanılacak. Kadrajı her biri için ayrı ayarlayabilirsin.
+
+**İlk turda yalnız siparişini gönder.** Mevcut portreyi referans alacaksam hangi yanlarını koruyacağımı söyle. Siparişini kendimce tamamlamadan, yazdığın hâliyle üreteceğim. Sen geleni iki alanda deneyecek, gerekçenle kabul edecek ya da düzeltme isteyeceksin. Sonra yerleştirip iki ekranı göstereceksin.
+
+| Puan | Neye bakacağım |
+|---|---|
+| **4 · Sipariş** | Tarçın’ın ayırt edici özellikleri, iki kadraj, ışık ve çizim dili, örtülmemesi gereken yerler. Her biri 1 puan. |
+| **3 · Değerlendirme** | Korunacak bir özelliği göstermen, iki ekrandan somut gözlem getirmen, kabul veya düzeltme kararını buna dayandırman. |
+| **3 · Yerleştirme** | Bilgisayarda yüzle rozetin ilişkisi, telefonda yüzle yazı ve düğmenin ilişkisi, iki görünümde zemin ve kenarların temizliği. |
+
+İlk üretimde hata yaparsam bunun puanı senden gitmez. Gerekçeli kabul de tam puan alabilir. Bütün denemeleri geçici tarayıcı görünümünde yaptım. Dosya değiştirmedim, Git kullanmadım.
