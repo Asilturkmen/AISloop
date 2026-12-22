@@ -1,71 +1,72 @@
 # AISloop
 
-![A landing page split by a diagonal band of refracting glass. Behind it, a generic AI hero: neon aurora, sparkles, glowing buttons, identical cards. Past it, the same page refined: misty mountains at dawn, the word AISloop in large white type, one button, and a calm settings card with a single blue toggle.](assets/hero.png)
+![The word AISloop on warm paper, above a worn pencil sharpened at both ends: one half red, one half blue. The red end has drawn a clay pot, the blue end three ticked lines.](assets/cover.webp)
 
-**Design lessons for Claude Opus, taken from watching a better designer work.**
+**Astra's eye, Opus's head. A design guide that puts the two together.**
 
 [Türkçe](README.tr.md)
 
-GPT-6.3 Astra, in Codex, designs noticeably better interfaces than Claude Opus does. AISloop is an attempt to hand that over: what Astra does, step by step, written as a guide that Opus reads before it designs anything. Plain Markdown and examples. No install, no runtime, no framework.
+GPT-6.3 Astra, in Codex, has the better eye. Its screens look as if somebody cared about them. Claude Opus is strong at what a screenshot doesn't show: what the app may claim to know, what happens when two people disagree, what goes wrong on an ordinary Tuesday.
+
+We gave Astra real briefs, watched how it works, and wrote it down for Opus. Connect AISloop to a project and one agent designs with both.
+
+## What each one brings
+
+| 🔴 Astra's eye | 🔵 Opus's head |
+|---|---|
+| **A layout you already know.** The idea goes into an object, never into a diagram you have to learn. | **What the app can't know, it doesn't show.** For a mountain hut, Opus dropped a map of the hikers: the app only knows their last message. |
+| **One thing made with love.** Pots with speckled glaze, a building at night. Everything around it is quiet. | **What if two people disagree?** In a law office, two people count every deadline. If they differ, both dates stand beside the envelope they were counted from. |
+| **Colour with a source.** It comes from that one thing, and the accent returns in three or four small places. | **What is awkward for people?** In a block of flats, the reminder comes from the building and not from the neighbour who runs it. Whoever said "I've paid" doesn't get one. |
+| **Thirty looks.** It opens its own screens again and again, and finds the word alone on its line. | **Does it hold?** It clicks through its own app, and found that a deadline already past could be saved without a warning. |
+
+The right column is from Opus's own work with this guide. The left one is what the guide teaches.
+
+## The same brief, two hands
+
+*Twenty-four flats. Dues in a notebook, announcements in a group chat, and a fight about the money at every meeting.*
+
+| Opus with this guide | Astra |
+|---|---|
+| ![A street at dusk behind the greeting, a list of flats with tinted badges, a cash card with a cat and a basket](astra/examples/same-brief/flats-1-opus-guided.webp) | ![A building at night whose lit windows are the flats that have paid, beside two quiet cards](astra/examples/same-brief/flats-2-astra.webp) |
+
+The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's.
+
+It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All five, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
+
+## Use it
 
 ```
 You:    "Design the booking page. Use AISloop (github.com/Asilturkmen/AISloop)."
-Opus:   reads AGENTS.md  →  reads how Astra works and looks at its real jobs
-        →  finds the one thing in your product worth loving, and makes it
-        →  builds a familiar layout around it  →  looks at it again and again
 ```
 
-## What Astra does differently
+To keep it in a project:
 
-![A web app called Kilnbook. On the left, twelve hand-drawn ceramic pots stand on wooden shelves. On the right, a sheet for the next kiln load with a pen drawing of the kiln.](astra/examples/kilnbook/shots/35-board.webp)
-
-- **The layout is one you already know.** The idea goes into an object, the words and the order of things, not into a diagram you have to learn.
-- **One thing on the screen is made with love**: a radio with window light on its lacquer, pots with speckled glaze. Everything else is quiet.
-- **Colour comes from that thing**, and the accent returns in only three or four small places.
-- **It looks thirty times.** Not to check that it works, but to find the word alone on its line, the green that means two things, the date that should have been at the top.
-
-This was learned by interviewing Astra, then by giving it real briefs and reading its work: logs, code and every screenshot. The two didn't agree everywhere, and where they differ the guide follows the work. The jobs are in [`astra/examples/`](astra/examples/).
-
-## Does it work?
-
-One brief: invoicing for freelancers who hate invoicing. Three fresh designers, none of whom saw the others' work.
-
-| Opus alone | Opus with this guide | Astra |
-|---|---|---|
-| ![A green screen where every invoice is a notched stick on a time axis](astra/examples/same-brief/tally-1-opus-alone.webp) | ![A calm blue field with the line £11,872 is really yours, one wooden stick, and a plain list below](astra/examples/same-brief/tally-2-opus-guided.webp) | ![A yellow ticket reading Yours to keep, $3,825, with a cartoon coin running off with a bill, and a table below](astra/examples/same-brief/tally-3-astra.webp) |
-
-The guide moves Opus from a clever diagram to a calm product, but it doesn't close the gap. Over four briefs the owner chose Astra every time, guided Opus once beside it, and Opus alone never. The guide was then corrected where the guided designs lost. On a fifth brief the owner found it hard to choose, and still put Astra slightly ahead. All five, with comments, are in [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples, not as a benchmark.
-
-## Use it in a project
-
-1. Add this repository to your project as a folder or a submodule, or just give the agent the link.
+1. Add this repository as a folder or a submodule, or give the agent the link.
 2. Add one line to `CLAUDE.md` or `AGENTS.md`, with the real path:
    `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
-3. Ask for what you need. The agent keeps the project's design decisions in a `DESIGN.md`, so the next screen belongs to the same product.
+3. Ask for what you need. The decisions are kept in a `DESIGN.md`, so the next screen belongs to the same product.
 
-It applies only where you connect it. Your brief, brand and existing design always come first.
+It's plain Markdown and examples: nothing to install, no framework. It applies only where you connect it, and your brief, brand and existing design always come first.
 
-Opus can't generate images. If Codex is on the machine, the guide shows it how to brief a picture there. Otherwise it draws in code, or leaves a marked place for a real photo.
+Opus can't make pictures. If Codex is on the machine, Opus writes the brief and Codex makes the picture. Otherwise Opus draws in code, or leaves a marked place for a real photo.
 
 ## What's inside
 
-| Path | |
+| | |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Where an agent starts |
 | [`astra/README.md`](astra/README.md) | The method |
-| [`astra/making-things.md`](astra/making-things.md) | The object, the mark, the icons: image briefs, and a recipe for drawing with volume in SVG |
-| [`astra/craft.md`](astra/craft.md) | Type, colour, surfaces, components, motion and words, with measured values |
-| [`astra/web-apps.md`](astra/web-apps.md) · [`astra/landing-pages.md`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
-| [`astra/looking.md`](astra/looking.md) | How to look at your own screen, with real remarks from Astra's logs |
-| [`astra/thinking.md`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
-| [`astra/examples/`](astra/examples/) | Astra's jobs, with code, logs and screenshots |
-| [`tools/capture.mjs`](tools/capture.mjs) | Takes screenshots with an installed Chrome or Edge, for agents without a browser tool |
-
-Every decision and its reason is in [`decisions.md`](decisions.md).
+| [`making-things`](astra/making-things.md) | The one thing worth loving: picture briefs, and how to draw with volume in code |
+| [`craft`](astra/craft.md) | Type, colour, surfaces, motion and words, with the values Astra really used |
+| [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
+| [`looking`](astra/looking.md) | How to look at your own screen, with remarks from Astra's logs |
+| [`thinking`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
+| [`examples`](astra/examples/) | Six of Astra's jobs, with code and screenshots |
+| [`decisions.md`](decisions.md) | Every decision about the guide, and why |
 
 ## Disclaimer
 
-AISloop is an independent project. It is not affiliated with or endorsed by OpenAI or Anthropic. The example products, names and data are invented, and some example pictures are AI-generated. Product names are used only to refer to the products.
+An independent project, not affiliated with or endorsed by OpenAI or Anthropic. The products, names and data in the examples are invented, and some pictures are AI-generated, the pencil on the cover too.
 
 ## License
 

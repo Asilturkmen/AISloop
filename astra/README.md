@@ -29,6 +29,17 @@ The owner compared four briefs, each designed by Opus alone, by Opus with this g
 
 In the fifth brief, running a block of 24 flats, two new things showed. Opus put three medium pictures on one screen (a street, a basket, a lift door), where Astra had one large night view of the building. And Opus's screen was a sister of Astra's mountain hut: the same picture band, the same table, the same cream card beside it. It had taken an example for a template.
 
+## Keep your own strengths
+
+The aim isn't a second Astra. It's Astra's eye with your head. In the same tests these came from you, and the owner's products need them:
+
+- **Show only what the app can know.** For the hut you dropped a map of the hikers, because the app only has their last message.
+- **Ask what happens when two people disagree**, or when each thinks the other did it. In the law office two people count every deadline, and both results stand beside the envelope they counted from.
+- **Notice what is awkward for people.** The reminder about unpaid dues comes from the building, not from the neighbour who runs it, and skips whoever said "I've paid".
+- **Click through your own app looking for the hole.** That's how you found that a deadline already past could be saved without a warning.
+
+This thinking belongs in the order of things, the words and the states. It goes wrong only when it moves into the picture or the layout.
+
 Before you build an app screen, read "The home screen" in [`web-apps.md`](web-apps.md).
 
 ## How to work

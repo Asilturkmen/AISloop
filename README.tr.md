@@ -1,73 +1,74 @@
 # AISloop
 
-![Çapraz bir cam ışık bandıyla ikiye ayrılmış bir tanıtım sayfası. Bandın gerisinde tipik yapay zekâ girişi: neon aurora, parıltılar, parlayan butonlar, birbirinin aynı kartlar. Bandın geçtiği yerde aynı sayfa rafine edilmiş: şafakta sisli dağlar, büyük beyaz AISloop yazısı, tek buton ve tek mavi anahtarlı sakin bir ayarlar kartı.](assets/hero.png)
+![Sıcak kâğıt üzerinde AISloop yazısı, altında iki ucu da açılmış, yıpranmış bir kalem: yarısı kırmızı, yarısı mavi. Kırmızı uç bir çömlek, mavi uç işaretlenmiş üç satır çizmiş.](assets/cover.webp)
 
-**Claude Opus için tasarım dersleri; daha iyi bir tasarımcının çalışması izlenerek yazıldı.**
+**Astra'nın gözü, Opus'un aklı. İkisini bir araya getiren bir tasarım rehberi.**
 
 [English](README.md)
 
-Codex'teki GPT-6.3 Astra, Claude Opus'tan gözle görülür biçimde daha iyi arayüzler tasarlıyor. AISloop bunu aktarma denemesi: Astra'nın adım adım ne yaptığını, Opus'un tasarlamadan önce okuyacağı bir rehbere döktük. Düz Markdown ve örnekler. Kurulum yok, çalışan bir program yok, bir çatıya bağımlılık yok.
+Codex'teki GPT-6.3 Astra'nın gözü daha iyi: ekranları, birinin gerçekten özendiği işler gibi duruyor. Claude Opus ise ekran görüntüsünde görünmeyen yerde güçlü: uygulama gerçekte neyi biliyor, iki kişi anlaşamazsa ne olur, sıradan bir salı günü ne ters gider.
+
+Astra'ya gerçek işler verdik, nasıl çalıştığını izledik ve Opus için yazdık. AISloop'u bir projeye bağladığında tek bir ajan ikisinin gücüyle tasarlıyor.
+
+> Rehberin kendisi İngilizcedir, çünkü onu okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
+
+## Kim ne getiriyor?
+
+| 🔴 Astra'nın gözü | 🔵 Opus'un aklı |
+|---|---|
+| **Zaten bildiğin bir yerleşim.** Fikir bir nesneye gider, öğrenmen gereken bir şemaya değil. | **Uygulamanın bilmediğini göstermez.** Dağ evinde yürüyüşçüleri haritaya dizmekten vazgeçti: uygulama yalnız son mesajlarını biliyor. |
+| **Sevgiyle yapılmış tek bir şey.** Sırrı benekli çömlekler, gece vakti bir apartman. Çevresindeki her şey sakin. | **İki kişi anlaşamazsa?** Hukuk bürosunda her süreyi iki kişi sayıyor. Tutmazsa iki tarih, sayıldıkları zarfın iki yanında duruyor. |
+| **Kaynağı olan renk.** O tek şeyden gelir; vurgu rengi yalnız üç dört küçük yerde tekrar eder. | **İnsana ne ayıp gelir?** Apartmanda hatırlatma, yönetici komşudan değil apartmandan gidiyor. "Ödedim" diyene hiç gitmiyor. |
+| **Otuz bakış.** Kendi ekranını tekrar tekrar açar, satırda tek başına kalan kelimeyi bulur. | **Sağlam mı?** Kendi uygulamasını tıklayarak dener. Süresi çoktan dolmuş bir işin fark edilmeden kaydedilebildiğini böyle buldu. |
+
+Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin ona öğrettiği.
+
+## Aynı istek, iki el
+
+*Yirmi dört daire. Aidatlar defterde, duyurular WhatsApp grubunda, her toplantıda "bu para nereye gidiyor" kavgası.*
+
+| Bu rehberle Opus | Astra |
+|---|---|
+| ![Selamlamanın arkasında akşam vakti bir sokak, renkli durum etiketli daire listesi, kedili ve sepetli kasa kartı](astra/examples/same-brief/flats-1-opus-guided.webp) | ![Gece vakti bir apartman; ışığı yanan pencereler aidatını ödeyen daireler, yanında iki sakin kart](astra/examples/same-brief/flats-2-astra.webp) |
+
+Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı.
+
+Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Beş iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
+
+## Kullanmak
 
 ```
-Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak Astra gibi tasarla."
-Opus:   AGENTS.md'yi okur  →  Astra'nın nasıl çalıştığını okur, gerçek işlerine bakar
-        →  ürününde sevilecek tek şeyi bulur ve özenle yapar
-        →  çevresine tanıdık bir yerleşim kurar  →  tekrar tekrar bakıp düzeltir
+Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak tasarla."
 ```
 
-> Kuralların asıl hâli İngilizcedir, çünkü onları okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
+Bir projede kalıcı olması için:
 
-## Astra neyi farklı yapıyor
-
-![Kilnbook adlı bir web uygulaması. Solda ahşap raflarda duran, elle çizilmiş on iki seramik kap. Sağda, bir sonraki fırın yüklemesinin sayfası ve fırının kalem çizimi.](astra/examples/kilnbook/shots/35-board.webp)
-
-- **Yerleşim zaten bildiğin bir yerleşim.** Fikir, öğrenmen gereken bir şemaya değil; bir nesneye, kelimelere ve sıralamaya gidiyor.
-- **Ekranda tek bir şey sevgiyle yapılmış**: cilasında pencere ışığı duran bir radyo, sırrı benekli çömlekler. Geri kalan her şey sakin.
-- **Renk o şeyden geliyor** ve vurgu rengi yalnız üç dört küçük yerde tekrar ediyor.
-- **Otuz kez bakıyor.** Çalışıyor mu diye değil; satırda tek başına kalan kelimeyi, iki anlama gelen yeşili, aslında en üstte olması gereken tarihi bulmak için.
-
-Bunları önce Astra'yla görüşerek, sonra ona gerçek işler verip günlüğünü, kodunu ve her ekran görüntüsünü okuyarak öğrendik. Söylediği ile yaptığı her yerde aynı değildi; ayrıldıkları yerde rehber yaptığını izliyor. İşler [`astra/examples/`](astra/examples/) içinde.
-
-## İşe yarıyor mu?
-
-Tek istek: fatura kesmekten nefret eden serbest çalışanlar için bir uygulama. Birbirinin işini görmeyen üç ayrı tasarımcı.
-
-| Rehbersiz Opus | Bu rehberle Opus | Astra |
-|---|---|---|
-| ![Her faturanın zaman ekseninde çentikli bir çubuk olduğu yeşil ekran](astra/examples/same-brief/tally-1-opus-alone.webp) | ![Sakin mavi bir alan, "£11,872 is really yours" cümlesi, tek bir ahşap çubuk ve altında sade bir liste](astra/examples/same-brief/tally-2-opus-guided.webp) | ![Üzerinde "Yours to keep $3,825" yazan sarı bir bilet, faturayla koşan çizgi film parası ve altında bir tablo](astra/examples/same-brief/tally-3-astra.webp) |
-
-Rehber Opus'u zekice bir şemadan sakin bir ürüne taşıyor ama farkı kapatmıyor. Reponun sahibi dört işin dördünde de Astra'yı seçti; rehberli Opus'u bir kez onun yanında seçti, rehbersiz Opus'u hiç seçmedi. Rehber, bu tasarımların kaybettiği yerlerde düzeltildi. Beşinci işte seçmek zorlaştı, Astra yine de bir tık önde kaldı. Beş iş de yorumlarıyla [`astra/examples/same-brief/`](astra/examples/same-brief/) içinde. Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
-
-## Bir projede kullanmak
-
-1. Bu repoyu projene klasör ya da submodule olarak ekle, ya da ajana yalnız bağlantısını ver.
+1. Bu repoyu projene klasör ya da submodule olarak ekle, ya da ajana bağlantısını ver.
 2. `CLAUDE.md` ya da `AGENTS.md` dosyasına, gerçek yolu yazarak tek satır ekle:
    `Before any design work, read <AISloop yolu>/AGENTS.md and design the way it says.`
-3. Neye ihtiyacın varsa iste. Ajan projenin tasarım kararlarını bir `DESIGN.md` dosyasında tutar, böylece sonraki ekran da aynı ürüne ait olur.
+3. Neye ihtiyacın varsa iste. Kararlar bir `DESIGN.md` dosyasında tutulur, böylece sonraki ekran da aynı ürüne ait olur.
 
-Yalnız bağladığın yerde geçerlidir. Senin isteğin, markan ve var olan tasarımın her zaman önce gelir.
+Düz Markdown ve örneklerden oluşur: kurulum yok, bağımlılık yok. Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir.
 
-Opus görsel üretemez. Makinede Codex varsa rehber, ona nasıl görsel sipariş edeceğini gösterir. Yoksa kodla çizer ya da gerçek fotoğraf için işaretli bir yer bırakır.
+Opus görsel üretemez. Makinede Codex varsa Opus siparişi yazar, görseli Codex yapar. Yoksa Opus kodla çizer ya da gerçek fotoğraf için işaretli bir yer bırakır.
 
-## İçinde ne var
+## İçinde ne var?
 
-| Yol | |
+| | |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer |
 | [`astra/README.md`](astra/README.md) | Yöntem |
-| [`astra/making-things.md`](astra/making-things.md) | Nesne, amblem, ikonlar: görsel siparişi yazmak ve SVG ile hacimli çizim tarifi |
-| [`astra/craft.md`](astra/craft.md) | Yazı, renk, yüzeyler, bileşenler, hareket ve metin; ölçülmüş değerlerle |
-| [`astra/web-apps.md`](astra/web-apps.md) · [`astra/landing-pages.md`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
-| [`astra/looking.md`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden gerçek notlarla |
-| [`astra/thinking.md`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
-| [`astra/examples/`](astra/examples/) | Astra'nın işleri: kod, günlük ve ekran görüntüleri |
-| [`tools/capture.mjs`](tools/capture.mjs) | Tarayıcı aracı olmayan ajanlar için, kurulu Chrome ya da Edge ile ekran görüntüsü alır |
-
-Her karar ve gerekçesi [`decisions.md`](decisions.md) dosyasında.
+| [`making-things`](astra/making-things.md) | Sevilecek o tek şey: görsel siparişi yazmak, kodla hacimli çizmek |
+| [`craft`](astra/craft.md) | Yazı, renk, yüzeyler, hareket ve metin; Astra'nın gerçekten kullandığı değerlerle |
+| [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
+| [`looking`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden notlarla |
+| [`thinking`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
+| [`examples`](astra/examples/) | Astra'nın altı işi: kod ve ekran görüntüleri |
+| [`decisions.md`](decisions.md) | Rehberle ilgili her karar ve nedeni |
 
 ## Uyarı
 
-AISloop bağımsız bir projedir. OpenAI ya da Anthropic ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır; bazı örnek görseller yapay zekâ ile üretilmiştir. Ürün adları yalnız ürünlere atıf için kullanılır.
+Bağımsız bir projedir; OpenAI ya da Anthropic ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır. Bazı görseller yapay zekâ ile üretilmiştir, kapaktaki kalem de.
 
 ## Lisans
 
