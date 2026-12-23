@@ -71,6 +71,8 @@ Two checks before you go on. **Would a stranger like it in the first second, wit
 
 Astra's block of flats passes all four, and it's the best thing on that screen. (An Opus that was told "never" had the same idea and threw it away.) If one is missing, a badge, a figure or a list does the job, and the object is only a picture.
 
+Photographs of the goods themselves aren't meant here: a dish on a menu, a room in a hotel. Those are content, and people come for them.
+
 Don't take it from the dictionary either. An unguided Opus chose the very same stick, because that's what the word "tally" once meant. Look in the person's story (someone finally sending the bill, money getting away), not in the name's.
 
 **4. Describe the finished screen as a picture**, in five to ten sentences, before any code. The largest thing and where it sits, what the background is, what's in the corner, what comes just below. Then the phone. Compare it with one other idea, in a sentence or two, and say why this one won.

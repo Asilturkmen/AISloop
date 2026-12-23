@@ -15,7 +15,7 @@ So don't tear up a good first screen to prove that you're revising. But if the f
 3. Fix that, and say how big the change is. (How Astra looks for weight, type, colour and space, step by step: [`lessons/`](lessons/).) Leave the rest alone.
 4. Next view or state. Reach states by really clicking, and not only through a prepared URL.
 
-Rotate through the sizes: 1920 × 930 (look at it, don't only measure it), 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
+Rotate through the sizes: 1920 × 930 (look at it, don't only measure it), 1440 × 900, 1280 × 720, 390 × 844, then 1024 wide, 320 to 375 wide, and a short phone. Where text stands on a photograph, look at 1024, 1280 and 1440 as carefully as at 1920: that's where it runs into the subject. Rotate through the states: normal, one thing wrong, just added, full, empty, finished, reduced motion, keyboard focus, a very long name.
 
 ## What it notices
 
@@ -68,6 +68,8 @@ Give it the pictures as files (a laptop, a small laptop at 1280 × 720, the phon
 The last sentence matters most when the screen has numbers. In a bakery's panel, the pictures were fine. Using it showed that approving one shop's request also sent the owner's unfinished draft, and working out the figures showed that the suggestions were always rounded up.
 
 Check each point against the code before you act on it. Fix them, write a test for each one that can be tested, run the functions again, and ask once more for at most three remaining faults. Two rounds are enough. (The owner chose the clinic's app after this look over the one before.) The pictures go to OpenAI, so never send real people's data.
+
+**No Codex?** Give the same question to a fresh agent of your own that hasn't seen the work. If you may not start one, open all pictures again at the very end, thumbnails first, and answer the question in writing as if somebody had sent them to you.
 
 ## When something large is wrong
 

@@ -155,6 +155,19 @@ The phone version is often for a different person with a different question. The
 - Sheets from the bottom instead of dialogs, one main button within reach, targets of 44px.
 - Check 390 × 844, then 320 wide, then a short phone.
 
+## Somebody who comes once, on a phone
+
+A guest who orders from the table, books or pays has never seen this screen, has one thumb free, and won't come back to learn it. The rules for tools that are open all day (small text, at least eight rows) don't apply here. This comes from four ordering screens for one brief, all four chosen by the owner ([the menus](examples/same-brief/restaurant-order-menu.webp), [after sending](examples/same-brief/restaurant-order-sent.webp)), and from what Astra found when it used them side by side:
+
+- **Where they are and the first dish show without scrolling.** "Table 7", then food. No welcome.
+- **What they need for choosing stands before the plus:** "1 metre, for two". A dish that's sold out stays in the list, in grey, with the reason.
+- **The plus belongs visibly to its own price.** In a grid of two columns the plus stood 72px from its own price and 15px from the neighbour's.
+- **Adding doesn't interrupt.** The menu stays open, the plus becomes − 1 + in the same place, and one bar at the bottom carries the next step, the number and the sum. The note for the kitchen is asked for once, before sending. What Astra found hardest was "whether I need to see the whole order the moment I add a dish". It left out the window that comes up each time: "checking once, before sending, was enough."
+- **What's used often is near the thumb.** Drinks are ordered after the food, and a tab at the top edge is the furthest place on the phone.
+- **Each order has its own state.** On Opus's screen, rice that was already on the table went back to "in the kitchen" when somebody ordered an ayran.
+- **Say when, if the kitchen knows it:** "The şakşuka at 19.47, everything by 19.56."
+- **The sum stands in the button that asks for the bill.** On another screen the bar at the bottom covered half of the 800 TL it was about. Try it with a long order.
+
 ## Data
 
 - Write the data before the layout, as a small world that agrees with itself. If there are 12 pieces on the shelf, count them. Totals, lists, badges and details must match after every action.

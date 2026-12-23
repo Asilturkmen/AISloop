@@ -25,13 +25,14 @@ Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin 
 
 ## Aynı istek, iki el
 
-*Yirmi dört daire. Aidatlar defterde, duyurular WhatsApp grubunda, her toplantıda "bu para nereye gidiyor" kavgası.*
+*Otuz kişilik bir mahalle restoranı. Bir ana sayfa, bir de masadan telefonla sipariş ekranı.*
 
 | Bu rehberle Opus | Astra |
 |---|---|
-| ![Selamlamanın arkasında akşam vakti bir sokak, renkli durum etiketli daire listesi, kedili ve sepetli kasa kartı](astra/examples/same-brief/flats-1-opus-guided.webp) | ![Gece vakti bir apartman; ışığı yanan pencereler aidatını ödeyen daireler, yanında iki sakin kart](astra/examples/same-brief/flats-2-astra.webp) |
+| ![İnci küpeli yaşlı bir hanım bakır sahanı ekmekle sıyırıyor: "Ekmek banmak ayıp değil."](astra/examples/same-brief/restaurant-4-opus-bread.webp) | ![İki el, bir metrelik pidenin iki ucundan ilk dilimleri alıyor: "Sen bir uçtan, ben bir uçtan."](astra/examples/same-brief/restaurant-1-astra-pide.webp) |
+| ![Garson tertemiz sahana bakıyor: "Bunu yıkamış mıydık?"](astra/examples/same-brief/restaurant-4-opus-bread-end.webp) | ![Son iki dilimde eller buluşuyor: "Ortada buluşuruz."](astra/examples/same-brief/restaurant-1-astra-pide-end.webp) |
 
-Reponun sahibi ikisini de beğendi, seçmekte zorlandı ve Astra'yı bir tık öne koydu. İlk bakışta Astra'nınkini Opus'un sanmıştı. Sonraki üç işte, bir kliniğin uygulamasında, bir fırının sabah panelinde ve bir tanıtım sayfasında, Opus'u seçti.
+Üstte sayfaların açılışı, altta bitişi. İkisi Opus'tan ikisi Astra'dan, adları kapalı dört site vardı. Reponun sahibi beğendiklerini seçecekti, dördünü de seçti.
 
 ## Birlikte
 
@@ -45,7 +46,7 @@ Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takv
 
 ## Buraya nasıl geldi?
 
-Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Sekiz iş de yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi; bunları ölçüm değil, örnek olarak oku.
+Başlangıç böyle değildi. İlk dört işin hepsinde Astra seçildi, rehberli Opus bir kez onun yanında, rehbersiz Opus hiç. Sonra nedenine baktık ve rehberi düzelttik. Bir sonraki işte reponun sahibi ikisi arasında kararsız kaldı, ondan sonraki üç işte Opus'u seçti. O günden beri herkesin bildiği bir iş için birkaç küçük site yapıyoruz, o da adlarını görmeden seçiyor. Hepsi yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/). Her biri bir kez denendi ve tek kişi seçti; bunları ölçüm değil, örnek olarak oku.
 
 ## Kullanmak
 

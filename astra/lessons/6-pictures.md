@@ -83,6 +83,7 @@ Compare what came with the numbers you ordered. Then ask: **can I solve this on 
 
 - Shrink text and picture together. If both shout from the same point, move the brightest or darkest part of the picture away from the text.
 - **A part stays well inside, or is cut decidedly.** Look for edges that almost touch.
+- **Tie the words to the picture when both have a place in it.** In [the pide restaurant](../examples/same-brief/restaurant-1-astra-pide.webp), "you" stands at one hand and "I" at the other, and both lines are tilted by 5.7°, like the board. In one corner, only one of the two hands would have spoken. On the phone the pide stands nearly upright, and the words are straight. Astra's limit: nobody should have to tilt their head or search for the next word, and prices, hours and buttons always stay straight.
 - **Hide the picture and show it again.** If a second ground, a pale fringe or a shadow in another direction appears, you've found why it looks pasted on.
 - **A flat ground in exactly the card's colour sets you free:** the picture can then be any size, anywhere in the card, without a fade at its edges. Ask for it, measure it (here ±1 per channel), and set the card to the measured colour.
 

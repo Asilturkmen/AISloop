@@ -38,6 +38,19 @@ So the first screen may leave the product's screens out when all of this is true
 
 The address, the hours and the button stand in that last picture. So the visitor gets the end of the story and the practical part at once.
 
+**The last line answers the first.** All four sites of the restaurant round end like this, and the owner chose all four:
+
+| The first line | The last line | How it answers |
+|---|---|---|
+| "You from one end, I from the other." | "We'll meet in the middle." | It completes the sentence |
+| "If only this rain would stop." | "Let it rain a little longer." | The wish has turned round |
+| "Whoever comes last gets rice." | "The last ladle went to the kid." | It says how it came out |
+| "Dipping your bread is nothing to be ashamed of." | "Did we wash this one already?" | Somebody else sees the result |
+
+Write the two at the same time and read them aloud, one after the other. Both are things a person could say at that table, and neither describes the restaurant. That's the job of the plain line below. ([The pictures](examples/same-brief/), "A neighbourhood restaurant".)
+
+Either of them can come first. For the ramen shop Astra found the ending first: an empty bowl, rain, a smile drawn on the window. **Then look for an opening after which something can change.** "Shall I eat something until the rain stops?" was dropped, because in the end only the stomach is full. With "If only this rain would stop", the same person changes their mind. "Is one pide enough for the two of us?" was dropped too: the menu already answers it.
+
 If one is missing, show a piece of the product in the first screen. When it works, add nothing to it: no card, no badge, no row of icons.
 
 **What the owner can't stand is type alone.** For a dinner planner a guided Opus filled the whole first screen with the week's seven dishes, each line stretched to the full width in huge cream letters on red. No picture. We liked it. The owner: "I hate this kind of thing, it looks awful." Seven lines shout at once, there's no story, and it has to be read where the shutter could be seen. A rhythm app made of giant numerals went the same way that day. So: a short sentence beside one picture, and never a wall of lettering.

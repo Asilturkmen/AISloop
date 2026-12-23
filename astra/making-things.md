@@ -55,6 +55,7 @@ Open the picture at full size and write what you see, good and bad. "I like the 
 
 - **Measure the real background colour of the finished file** near its edges and use that as the page colour. The result never matches the hex you asked for (asked `#DCEFE8`, got `#d1ece5`).
 - **If the ground came out truly flat** (ask for no grain, gradient or vignette in it, then measure: ±1 per channel is flat), set the card to that colour and use no fade at all. The picture can then be any size, anywhere in the card.
+- **A flat ground is invisible and still covers things.** A guided Opus knew that, and still covered its own text three times in one job: a heading, a label, a card. Give the text beside such a picture a higher `z-index`, or mask the picture on that side, and look at the first letters at four times the size.
 - Otherwise feather the outer few percent so no seam shows, and keep the picture's own cast shadow:
 
 ```css
@@ -71,6 +72,7 @@ Open the picture at full size and write what you see, good and bad. "I like the 
 - **Two photographs that fit on top of each other can show live data.** Hand the finished picture in and ask for an edit: "keep everything outside the nine window openings exactly as it is, pixel for pixel; in all nine rooms a lamp is on". Lay the two over each other with `mix-blend-mode:difference`: only the windows may light up. Then `clip-path:inset(…)` switches on a single one. That's how a photographed hotel can show which room is yours.
 - A picture taken from straight above has no top. Turn it by 90 degrees, and the pier that ran across the laptop stands upright on the phone (Astra's trick).
 - `object-position` is not "where the subject is": position = (left edge of the crop) ÷ (width that is cut off). If the phone crop loses the point, make a separate picture for the phone.
+- **Look at the widths in between.** A sentence that's free at 1920 and at 390 can lie on somebody's arm at 1024, 1280 or 1440. Tie the height of the opening to its width, for example `height:min(100svh,51vw)`: the crop then stays the same, and you only have to get it right once.
 - If text on a picture is hard to read, move the text, crop differently or make another picture. A dark gradient over it destroys what made it worth using.
 - WebP, about 100 to 300 KB each, with width, height and an alt text.
 

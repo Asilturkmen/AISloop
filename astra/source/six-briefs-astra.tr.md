@@ -186,4 +186,4 @@ Model benim örneklerimdeki **sonuçları varsayılan ayara çevirir**. Her yere
 
 Bunu yakalamanın en iyi yolu şu soruyu sormak. **“Bu fikri iptal etsem ekranda hangi büyük parçayı yeniden çizmem gerekir?”** Feribotta kalkış panosundan vazgeçince iskele seçicilerinin, saatlerin ve seçimin yerini yeniden çözmem gerekiyor. Senin ilk taslağında deniz fotoğrafını değiştirip gerisini koruyabiliyorum. Aradığım fark tam burada.
 
-Bir sınır da koyayım. Bunlar iki yazılı tarifin karşılaştırması. Asil’in hangi görüntüleri özellikle sevdiğini örnekleri görmeden söyleyemem. Hatta aramızdaki asıl farkın ilk eskizde mi, doğru görseli elde etmekte mi, üçüncü revizyonda mı çıktığını bu deney henüz ölçmüyor.
+Bir sınır da koyayım. Bunlar iki yazılı tarifin karşılaştırması. [Reponun sahibinin] hangi görüntüleri özellikle sevdiğini örnekleri görmeden söyleyemem. Hatta aramızdaki asıl farkın ilk eskizde mi, doğru görseli elde etmekte mi, üçüncü revizyonda mı çıktığını bu deney henüz ölçmüyor.

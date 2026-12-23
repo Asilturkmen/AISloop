@@ -23,13 +23,14 @@ The right column is from Opus's own work with this guide. The left one is what t
 
 ## The same brief, two hands
 
-*Twenty-four flats. Dues in a notebook, announcements in a group chat, and a fight about the money at every meeting.*
+*A neighbourhood restaurant with thirty seats. A home page, and a screen on the guest's phone to order from the table.*
 
 | Opus with this guide | Astra |
 |---|---|
-| ![A street at dusk behind the greeting, a list of flats with tinted badges, a cash card with a cat and a basket](astra/examples/same-brief/flats-1-opus-guided.webp) | ![A building at night whose lit windows are the flats that have paid, beside two quiet cards](astra/examples/same-brief/flats-2-astra.webp) |
+| ![An elderly lady with pearl earrings wipes a copper pan clean with bread. "Dipping your bread is nothing to be ashamed of."](astra/examples/same-brief/restaurant-4-opus-bread.webp) | ![Two hands take the first pieces from both ends of a pide one metre long. "You from one end, I from the other."](astra/examples/same-brief/restaurant-1-astra-pide.webp) |
+| ![A waiter holds the spotless pan up to the light. "Did we wash this one already?"](astra/examples/same-brief/restaurant-4-opus-bread-end.webp) | ![The hands meet over the last two pieces. "We'll meet in the middle."](astra/examples/same-brief/restaurant-1-astra-pide-end.webp) |
 
-The owner of this repo liked both, took a while to choose, and put Astra slightly ahead. At first glance they had taken Astra's for Opus's. On the next three, a clinic's app, a bakery's morning panel and a landing page, they chose Opus.
+Above, how each page opens. Below, how it ends. There were four such sites, two by each of them, with the names hidden. The owner of this repo was to choose the ones they liked, and chose all four.
 
 ## Together
 
@@ -43,7 +44,7 @@ Astra found eight things in a design we already liked. The worst: the calendar d
 
 ## How it got here
 
-It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. All eight, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once, so read them as examples and not as a benchmark.
+It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. On the next brief the owner hesitated between the two, and on the three after that they chose Opus. Since then we make several small sites for a trade everybody knows, and the owner picks without names. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once and judged by one person, so read them as examples and not as a benchmark.
 
 ## Use it
 

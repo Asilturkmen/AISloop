@@ -155,6 +155,30 @@ Nine rooms by the sea, a home page and a booking screen that works. Two sites by
 
 What these booking screens teach: [`../../web-apps.md`](../../web-apps.md), "The idea rewards a choice".
 
+## A neighbourhood restaurant: four sites, all four chosen
+
+Thirty seats, a home page, and a screen that opens on the guest's phone from the code on table 7: choose, send to the kitchen, order more, ask for the bill. Two sites by Astra, one by the Opus that writes this guide, one by a new Opus that worked from the guide. (It had also been handed a few lines about the owner's taste, so it isn't a clean test of the guide.) Names hidden. The owner chose all four: "all of them are extremely good." So this round doesn't say which is better. It says what they have in common.
+
+| | |
+|---|---|
+| ![Two hands take the first pieces from both ends of a pide one metre long](restaurant-1-astra-pide.webp) | **Astra.** "You from one end, I from the other." The line lies at the angle of the board, half of it at each hand. |
+| ![Two last pieces, the hands meet](restaurant-1-astra-pide-end.webp) | "We'll meet in the middle." |
+| ![Somebody in a wet yellow raincoat eats ramen behind a rainy window](restaurant-2-astra-ramen.webp) | **Astra.** "If only this rain would stop." |
+| ![An empty bowl, a finger draws a smile on the steamed window](restaurant-2-astra-ramen-end.webp) | "Let it rain a little longer." |
+| ![Seen from inside the pot: a cook lifts the last ladle of beans, four people stare at it](restaurant-3-opus-pot.webp) | **Opus.** "Whoever comes last gets rice." (A twist on a Turkish saying.) |
+| ![A schoolboy eats beans, three men beside him eat rice and look at his plate](restaurant-3-opus-pot-end.webp) | "The last ladle went to the kid." |
+| ![An elderly lady with pearl earrings wipes a copper pan clean with bread](restaurant-4-opus-bread.webp) | **The new Opus.** "Dipping your bread is nothing to be ashamed of." |
+| ![A waiter holds the spotless pan up to the light](restaurant-4-opus-bread-end.webp) | "Did we wash this one already?" |
+
+What they share: somebody in the middle of doing something, seen from where a guest rarely looks. A sentence that could be said at that table, with one plain line below it that says what the place is. And a last line that answers the first.
+
+| | |
+|---|---|
+| ![Four menus on the phone](restaurant-order-menu.webp) | **The menu on the phone,** in the same order. A photograph, a name, what's in it, a price, a plus. Sold-out dishes stay, in grey, with the reason. |
+| ![Four screens after sending](restaurant-order-sent.webp) | **After sending.** What the kitchen has, how far it is, and the way to order more. (As the owner saw them. What Astra found in them afterwards is in the guide, below.) |
+
+What they teach: [`../../landing-pages.md`](../../landing-pages.md), "The last line answers the first", and [`../../web-apps.md`](../../web-apps.md), "Somebody who comes once, on a phone".
+
 ## One drawing: a tool library whose drills never come back
 
 Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).
