@@ -29,13 +29,23 @@ That's enough. Claude clones it beside your project (about 6 MB), reads the page
 | | |
 |---|---|
 | **Which model?** | Written for Claude Opus and tested with Opus 5.6 in Claude Code. We haven't tried others. |
-| **What does it cost?** | About 8,700 words to read. On three briefs, each done with it and without it, Opus wrote 23 to 56% more tokens and took between two minutes less and five minutes more. One job took 10 to 22 minutes. Codex's pictures come on top. |
+| **What does it cost?** | About 8,900 words to read. On three briefs, each done with it and without it, Opus wrote 23 to 56% more tokens and took between two minutes less and five minutes more. One job took 10 to 22 minutes. Codex's pictures come on top. |
 | **You have a design system?** | It wins. Two sessions redesigned the settings page of a React app that has its own components and rules, one with this guide and one without. Both kept to the system, and the pages came out nearly the same. The guide is made for what begins new: a product, an opening page, a tool that should have a face. |
 | **No Codex?** | Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's complete without pictures and hands you the finished orders, ready to paste into any generator. |
 | **Not your taste?** | One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it. |
 | **Anything to install?** | No. It's Markdown and examples. The small programs in `tools/` are optional. |
 
 It applies only where you connect it, and your brief, brand and existing design always come first. Where a picture is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Layout, type, colour and everything else are Opus's work.
+
+## The same prompt, without it and with it
+
+*A garage's panel, to be redesigned. "Is my car ready?", asks the customer on the telephone. Claude Opus 5.6, the same prompt and tools, one run each, nothing retouched.*
+
+| Without | With AISloop |
+|---|---|
+| ![A plain list with large answers in red, green and black, no picture, no icons](astra/examples/same-brief/garage-1-opus-alone.webp) | ![A list by urgency, and beside it "Not ready" in large letters on a photograph of a mechanic under the bonnet of an old blue car](astra/examples/same-brief/garage-2-opus-guided.webp) |
+
+[The panel they started from](astra/examples/same-brief/garage-0-before.webp). Both kept its 31 functions and its stored records. Four designs were shown without names, and the owner chose the right one. The left one works just as well: what the guide adds is a face, and calm.
 
 ## What each one brings
 
@@ -73,7 +83,7 @@ Astra found eight things in a design we already liked. The worst: the calendar d
 
 ## How it was tested
 
-Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Opus without the guide never. We looked at why, and corrected the guide. In the last two rounds everything was chosen, Opus's work and Astra's alike. Each design was made once and judged by one person, so read them as examples and not as a benchmark. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/).
+Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Opus without the guide never. We looked at why, and corrected the guide. Since then Opus with the guide has been among the chosen in three of four rounds that it entered with nothing but the guide. It failed in the fourth, on a machine without an image tool. Each design was made once and judged by one person, so read them as examples and not as a benchmark. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/).
 
 ## What's inside
 

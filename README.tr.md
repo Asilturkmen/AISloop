@@ -29,13 +29,23 @@ Bu kadarı yeter. Claude repoyu projenin yanına indirir (yaklaşık 6 MB), gere
 | | |
 |---|---|
 | **Hangi model?** | Claude Opus için yazıldı, Claude Code'da Opus 5.6 ile denendi. Başka modellerle denemedik. |
-| **Bedeli ne?** | Yaklaşık 8.700 kelime okunuyor. Rehberli ve rehbersiz yaptırdığımız üç işte Opus rehberle %23–56 daha fazla token yazdı; süre 2 dakika kısa ile 5 dakika uzun arasında değişti. Bir iş 10–22 dakika sürdü. Codex'in resimleri buna eklenir. |
+| **Bedeli ne?** | Yaklaşık 8.900 kelime okunuyor. Rehberli ve rehbersiz yaptırdığımız üç işte Opus rehberle %23–56 daha fazla token yazdı; süre 2 dakika kısa ile 5 dakika uzun arasında değişti. Bir iş 10–22 dakika sürdü. Codex'in resimleri buna eklenir. |
 | **Kendi tasarım sistemin mi var?** | O geçerli olur. Kendi parçaları ve kuralları olan bir React uygulamasının ayarlar sayfasını iki oturuma yaptırdık, biri bu rehberle, biri rehbersiz. İkisi de sisteme uydu ve sayfalar neredeyse aynı çıktı. Rehber yeni başlayan şeyler için: bir ürün, bir açılış sayfası, kendine ait bir yüzü olması gereken bir araç. |
 | **Codex yoksa?** | Opus senin fotoğraflarını ister ya da başka bir resim aracı kullanır. O da yoksa resimsiz de eksiksiz bir sayfa kurar ve hazır siparişleri sana verir, istediğin araca yapıştırırsın. |
 | **Zevkin farklıysa?** | Bütün turlarda tek kişi seçti, bu yüzden rehberin bir kısmı onun zevki. Senin beğendiğin ve beğenmediğin şeyler projenin `DESIGN.md` dosyasına kendi sözlerinle yazılır ve rehberin önüne geçer. |
 | **Kurulacak bir şey var mı?** | Yok. Markdown ve örneklerden oluşur. `tools/` içindeki küçük programlar isteğe bağlı. |
 
 Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
+
+## Aynı istek, rehbersiz ve rehberli
+
+*Yeniden tasarlanacak bir oto servis paneli. Telefondaki müşteri soruyor: "Arabam hazır mı?" Claude Opus 5.6, aynı istek, aynı araçlar, birer deneme, sonradan dokunulmadı.*
+
+| Rehbersiz | AISloop ile |
+|---|---|
+| ![Kırmızı, yeşil ve siyah büyük cevaplarla düz bir liste, resim ve simge yok](astra/examples/same-brief/garage-1-opus-alone.webp) | ![Aciliyete göre bir liste, yanında eski mavi bir arabanın kaputuna eğilmiş ustanın fotoğrafı üstünde büyük harflerle "Hazır değil"](astra/examples/same-brief/garage-2-opus-guided.webp) |
+
+[Başladıkları panel](astra/examples/same-brief/garage-0-before.webp). İkisi de 31 işlevin hepsini ve eski kayıtları korudu. Dört tasarım adları gizli gösterildi, reponun sahibi sağdakini seçti. Soldaki de o kadar iyi çalışıyor; rehberin kattığı şey bir yüz ve sakinlik.
 
 ## Kim ne getiriyor?
 
@@ -73,7 +83,7 @@ Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takv
 
 ## Nasıl sınandı?
 
-Her turda tek bir istek var, birbirinden habersiz ayrı oturumlar var, adlar kapalı ve tek kişi seçiyor. İlk dört işin hepsinde Astra seçildi, rehbersiz Opus hiç seçilmedi. Nedenine baktık ve rehberi düzelttik. Son iki turda Opus'un da Astra'nın da bütün işleri seçildi. Her tasarım bir kez yapıldı ve tek kişi seçti; bunları ölçüm değil, örnek olarak oku. Hepsi yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/).
+Her turda tek bir istek var, birbirinden habersiz ayrı oturumlar var, adlar kapalı ve tek kişi seçiyor. İlk dört işin hepsinde Astra seçildi, rehbersiz Opus hiç seçilmedi. Nedenine baktık ve rehberi düzelttik. O günden beri Opus, elinde yalnız bu rehber varken girdiği dört turun üçünde seçilenler arasındaydı. Dördüncüsünde, resim aracı olmayan bir makinede, seçilmedi. Her tasarım bir kez yapıldı ve tek kişi seçti; bunları ölçüm değil, örnek olarak oku. Hepsi yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/).
 
 ## İçinde ne var?
 

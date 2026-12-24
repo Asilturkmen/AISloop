@@ -242,3 +242,16 @@ Inside, the choice went the other way:
 | ![Three columns with much room: the forecast with the puppy, eight categories in two bars each, three payments, three expenses](budget-4-astra-dog-app.webp) | **Astra. "The most beautiful interface."** 173 words and 43 figures. How the forecast is calculated is behind a link, the other months behind a menu, and only the supermarket has a remark, because only there something is wrong. |
 | ![The same three columns, twice as full: six months, ten categories with a remark each, a slider, six payments](budget-2-opus-sofa-app.webp) | **Opus.** 366 words and 98 figures in the same window. Everything on it is true and useful, and that's the trouble. |
 
+## A garage's panel, redesigned: with the guide and without
+
+A working but tiring panel for a small garage. The receptionist has a customer on the telephone: "Is my car ready?" Two mechanics look at it on the phone with greasy hands. The name, the blue, the addresses, 31 functions and the stored records had to stay, and all four designs kept them. Three sessions by Opus, one of them without this guide, and one by Astra. Names hidden, and nobody had told the owner that one had worked without the guide.
+
+| | |
+|---|---|
+| ![Dark side menu, four coloured number cards, a bar chart, a striped table](garage-0-before.webp) | **Before.** |
+| ![A list by urgency on the left, and beside it "Not ready" in large letters on a photograph of a mechanic under the bonnet of an old blue car](garage-2-opus-guided.webp) | **Opus with the guide. Chosen.** The answer is the largest thing on the screen, and it stands on the photograph. Bonnet open: not ready. Bonnet closed: ready. |
+| ![Four columns: Ready, Late, Today, Tomorrow, with a small cream toy car on every card](garage-3-opus-guided-cars.webp) | **Opus with the guide.** "The little pictures of the cars are very good too." Six old toy cars from one order, chosen by the model's name, and one under a cloth for models it doesn't know. |
+| ![A plain list with large answers in red, green and black, no picture, no icons](garage-1-opus-alone.webp) | **Opus without the guide.** The most direct answer of all: a column called "Is my car ready?", in the words the receptionist will say. It's also the fullest of the four, with 451 words, and it has no face. |
+| ![A calm table with plates and tinted states, three small cards on the right](garage-4-astra.webp) | **Astra.** The calmest one, without a picture. |
+| ![The chosen panel with a small toy car in every row](garage-5-finished.webp) | **Finished:** the chosen one with the other one's cars. ([The mechanic's phone](garage-5-finished-phone.webp).) |
+

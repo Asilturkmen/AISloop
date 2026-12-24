@@ -107,7 +107,7 @@ Also changed after two sessions on a household budget: the rule for the object's
 **D-036 · 2026-12-24 · Opus without the guide competes again.**
 In the last two rounds the owner chose everything, so the rounds no longer said whether the guide matters. From now on one entry comes from a session without it: the same brief, the same tools, the same limits, only the guide is missing. The owner learns which one it was after choosing.
 
-The first three briefs. *A garage's panel:* being judged, the result follows after the choice. *A service that watches web shops, in English, no image tool:* the owner liked neither design. Without the guide the shop's night was a round dial with three rings, and a session with another model had the very same idea. With it, the service strolled through a shop full of enamel signs. We had expected that one to be chosen. Neither had a photograph, so pages without pictures now stand in the guide as the last way out. *The settings page of a React app with its own design system:* both sessions kept to the system, and the pages came out nearly the same. We say so in the README.
+The first three briefs. *A garage's panel, redesigned:* the owner chose one of the two designs with the guide and praised the little cars of the other. Neither the design without the guide nor Astra's was chosen. The one without the guide kept all 31 functions and had the most direct answer, a column in the words the receptionist will say. We took that into the guide. What it lacked was a picture and calm: 451 words on the first screen, where the others had 281 to 338. *A service that watches web shops, in English, no image tool:* the owner liked neither design. Without the guide the shop's night was a round dial with three rings, and a session with another model had the very same idea. With it, the service strolled through a shop full of enamel signs. We had expected that one to be chosen. Neither had a photograph, so pages without pictures now stand in the guide as the last way out. *The settings page of a React app with its own design system:* both sessions kept to the system, and the pages came out nearly the same. We say so in the README.
 
 What it costs: 23 to 56% more tokens, and between two minutes less and five minutes more.
 
@@ -124,3 +124,6 @@ Counted on the first screen at 1920 × 930:
 | Astra, two apps | 181 and 173 | 47 and 43 | 3% and 3% | 17 and 17px |
 
 Astra shows half as much, larger, and keeps the rest one tap away. That's now a rule in `web-apps.md`. From the next round on we ask for the best opening and the best interface separately.
+
+**D-038 · 2026-12-24 · The answer stands on the photograph.**
+In two rounds in a row the owner named a favourite interface, once by Astra and once by Opus. Both have one card with a photograph, and the answer to the person's question is written on it. The calm panel without a picture lost, and so did the full one. So for a tool that should have a face: one photograph as the ground of the answer, half as much around it, and small pictures of the things in the rows. This replaces "many tools need only small ones, or none".
