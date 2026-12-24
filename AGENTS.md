@@ -36,7 +36,7 @@ node <path to AISloop>/tools/codex.mjs look [question.txt] screen.png [phone.png
 2. Add one line to the project's agent instructions (`CLAUDE.md`, `AGENTS.md` or similar), with the real path: `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
 3. Keep the project's design decisions in a `DESIGN.md`, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file.
 
-If you only have the GitHub link: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 6 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
+If you only have the GitHub link: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 
 ## Language
 
