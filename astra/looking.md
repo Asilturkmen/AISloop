@@ -55,7 +55,7 @@ Click through the main task in a real browser: add, remove, undo, finish, reload
 
 ## Let somebody else look
 
-You see your own intentions. If Codex is on the machine and the user is fine with it, show Astra your finished screens. If not, take a fresh agent of your own that hasn't seen the work. If you can't start one, look at your pictures again as if somebody else had sent them, thumbnails first. Give the pictures as files **and the running app**, say who uses it and what must not change, and ask:
+You see your own intentions. If Codex is on the machine and the user is fine with it, show Astra your finished screens: `node <path to AISloop>/tools/codex.mjs look screen.png phone.png` asks the question below. It sends pictures only. Astra finds most when it can use the app, so for a whole app ask the user to open Codex in the project and to paste the question there ([what that found once](examples/together/README.md#4-astra-uses-the-app)). If there's no Codex, take a fresh agent of your own that hasn't seen the work. If you can't start one, look at your pictures again as if somebody else had sent them, thumbnails first. Give the pictures as files **and the running app**, say who uses it and what must not change, and ask:
 
 > Open the pictures and look. If this were your screen, what would you change? The five to eight most important things, in order. For each one: what you see and where, why it bothers you, exactly what you would do. Don't be polite, and don't speak in general. Also say what you would leave alone. Then use it: do the main job while another change is still waiting, with one piece of data missing, and work out one number by hand.
 

@@ -1,6 +1,6 @@
 # AISloop: instructions for agents
 
-You were pointed at this repository to design something. AISloop teaches you to design the way Astra does (GPT-6.3 in Codex), whose designs the owner of this repository found clearly better than yours.
+You were pointed at this repository to design something. AISloop lets you and Codex do it together. You have the idea, write the words, lay out and build. Codex takes the photographs and looks at what you've finished. The guide teaches you to design the way its model does, GPT-6.3 Astra, whose designs the owner of this repository found clearly better than yours.
 
 **Applies only when AISloop is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
@@ -18,9 +18,17 @@ Then open the pictures named in the README. That's all you need to begin. Everyt
 
 A brief, a brand, an existing design system or a clear wish from the user comes before anything here, and so does their taste. In a project that already has a design, find its idea first and extend it. Redesign only what you were asked to redesign.
 
-## Pictures
+## Working with Codex
 
-Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks, charts and things made of type (a sign, a ticket, a receipt) are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
+```
+node <path to AISloop>/tools/codex.mjs check
+node <path to AISloop>/tools/codex.mjs picture pictures/opening.png order.txt [reference.png …]
+node <path to AISloop>/tools/codex.mjs look [question.txt] screen.png [phone.png …]
+```
+
+`check` says whether Codex is installed and signed in. It runs on the user's own plan, and orders, references and screens go to OpenAI: never send real people's data or somebody's private screens. One job from start to end, with both orders and what Astra found: [`astra/examples/together/`](astra/examples/together/).
+
+**Codex makes every picture:** a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks, charts and things made of type (a sign, a ticket, a receipt) are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
 
 ## In a project
 

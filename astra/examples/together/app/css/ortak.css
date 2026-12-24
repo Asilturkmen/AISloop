@@ -1,0 +1,32 @@
+/* Renkler kapı resminden: kanepe (zeytin), kazak (tuğla), pijama (mavi), fener ışığı ve para (sarı). */
+:root{--sayfa:#EEF0E4;--panel:#FCFCF8;--murekkep:#22280F;--soluk:#5A6046;--cizgi:#DADDC9;--cizgi2:#E9EBDD;
+--ana:#52602A;--ana-koyu:#414D20;--ana-acik:#E1E6CE;--krem:#FBF3DC;
+--asim:#98311F;--asim-acik:#F8DDD3;--yakin:#74500F;--yakin-acik:#FAE9C3;--mavi:#36567F;--mavi-acik:#DDE6F0;--mavi-orta:#8FA8C6;--mor:#6A4469;--mor-acik:#EDE0EB;--odak:#2B62B8;
+--baslik:Corben,Georgia,serif;--yazi:Hanken,system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sayfa);color:var(--murekkep);font:500 15.5px/1.4 var(--yazi);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit}.ik{flex:none;display:block}
+:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
+.s{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.marka{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 var(--baslik);letter-spacing:-.03em;white-space:nowrap}
+.marka b{font-weight:700;padding-top:3px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 17px;border-radius:10px;font-weight:600;white-space:nowrap;border:1px solid var(--cizgi);background:var(--panel);text-decoration:none;transition:background .15s,border-color .15s}
+.dugme:hover{background:#fff;border-color:#C2C7AB}.dugme:active{transform:translateY(1px)}
+.dugme.dolu{background:var(--ana);border-color:var(--ana);color:#fff}.dugme.dolu:hover{background:var(--ana-koyu)}
+.dugme.kirmizi{color:var(--asim)}
+/* Hesap: iki sayfada da aynı parça */
+.hesap li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;border-bottom:1px solid var(--cizgi2)}
+.hesap li>span:first-child small,.hesap button small{color:var(--soluk);font-size:13px;font-weight:450;margin-left:6px}
+.hesap .s{font-weight:600}
+.hesap .son{border:0;border-top:2px solid var(--murekkep);margin-top:-1px;font-weight:650;min-height:46px}
+.hesap .son .s{font-size:18px;font-weight:700}
+.eksi{color:var(--asim)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ana) var(--dol,40%),#D3D8BF var(--dol,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#D3D8BF}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--ana)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:9px;background:#fff;border:2px solid var(--ana);box-shadow:0 2px 5px #22280f30}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:9px;background:#fff;border:2px solid var(--ana)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

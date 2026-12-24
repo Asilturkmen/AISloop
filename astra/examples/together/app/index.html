@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yastıkaltı · Ay sonunu çıkarır mıyız?</title>
+<meta name="description" content="Ev bütçesi için bir defter: ay sonuna ne kaldığını ve paranın nereye gittiğini bir bakışta gösterir.">
+<meta name="theme-color" content="#4B5724"><link rel="icon" href="gorsel/marka.svg">
+<link rel="preload" as="image" href="gorsel/kapi.webp" media="(min-width:720px)"><link rel="preload" as="image" href="gorsel/kapi-tel.webp" media="(max-width:719px)">
+<link rel="stylesheet" href="css/yazi.css"><link rel="stylesheet" href="css/ortak.css"><link rel="stylesheet" href="css/kapi.css"></head>
+<body>
+<header class="kapi">
+ <picture><source media="(max-width:719px)" srcset="gorsel/kapi-tel.webp" width="862" height="1824"><img src="gorsel/kapi.webp" width="1844" height="853" alt="Yeşil fitilli bir kanepe. Baba kolunu minderin altına sokmuş bozuk para arıyor, tek çoraplı küçük oğlu ona fener tutuyor."></picture>
+ <div class="ust"><a class="marka" href="index.html" aria-label="Yastıkaltı"><span data-marka></span><b>Yastıkaltı</b></a>
+ <nav aria-label="Sayfa"><a href="#alirsak">Bunu alırsak?</a><a href="#nereye">Nereye gitti?</a><a href="#sorular">Sorular</a></nav></div>
+ <div class="soz"><h1><span>Ay sonunu </span><span>çıkarır </span><span>mıyız?</span></h1><p>Yastıkaltı, ev bütçesi için bir defter. Ay sonuna ne kaldığını ve paranın nereye gittiğini bir bakışta gösterir.</p>
+ <div class="ac"><a class="iri" href="butce.html">Bütçeyi aç</a><span>Örnek bir evle açılır. <br>Üyelik yok.</span></div></div>
+</header>
+<main>
+<section class="alirsak" id="alirsak">
+ <div class="yazi"><h2>“Bunu alırsak?”</h2><p class="on">24 Aralık, maaşlar yatmış, kira ödenmiş. Taşkın ailesinin aklında dört şey var. Dokunun, ay sonuna ne olduğuna bakın.</p>
+ <ul id="secim"></ul></div>
+ <div class="hesapk" id="hesapk" aria-live="polite"></div>
+</section>
+<section class="nereye" id="nereye">
+ <div class="yazi"><h2>“Bu para nereye gitti?”</h2><p class="on" id="cevap" aria-live="polite"></p>
+ <div class="ayse" role="group" aria-label="Hangi ayla kıyaslansın"></div>
+ <p class="kucuk">Aralık daha bitmedi. O yüzden her ayın yalnız ilk 24 günü karşılaştırılır.</p></div>
+ <div class="tab" id="tab"></div>
+</section>
+<section class="sorular" id="sorular">
+ <div><h3>Bankaya bağlanıyor mu?</h3><p>Hayır. Şifre istemez, hesabınızı görmez. Harcamayı siz yazarsınız: tutar, kalem, kaydet.</p></div>
+ <div><h3>Kayıtlar nerede duruyor?</h3><p>Yalnız kullandığınız tarayıcıda. Bize hiçbir şey gelmez, tarayıcı verisini silerseniz kayıtlar da gider.</p></div>
+ <div><h3>İkimiz de girebilir miyiz?</h3><p>Evet, her harcamada kimin girdiği yazar. Telefonlar kendiliğinden eşitlenmez; bir dosyayla birinden öbürüne taşırsınız.</p></div>
+</section>
+</main>
+<footer class="sahne"><img src="gorsel/son.webp" width="1844" height="853" loading="lazy" alt="Aynı kanepe. Baba uyuyakalmış, oğlu karnına oturmuş, bulunan parayı inceliyor. Artık iki çorabı da ayağında.">
+ <div class="soz"><h2>Çıkardık. Çorabın teki de çıktı.</h2><div class="ac"><a class="iri" href="butce.html">Bütçeyi aç</a></div></div>
+ <p class="dip"><span class="marka"><b>Yastıkaltı</b></span><span>Örnek bir ürün. Taşkın ailesi ve tutarlar uydurma, fotoğraflar yapay zekâyla üretildi.</span></p></footer>
+<script src="js/veri.js"></script><script src="js/hesap.js"></script><script src="js/ikon.js"></script><script src="js/kapi.js"></script>
+</body></html>

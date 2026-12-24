@@ -1,6 +1,6 @@
 # Design like Astra
 
-We gave Opus and Astra the same briefs and put the results side by side without names. One person, the owner of this repository, chose. Opus alone was never chosen. In the latest round two Opus sessions that had nothing but this guide stood beside two designs by Astra, and the owner chose all four. This page is what makes the difference.
+We gave Opus and Astra the same briefs and put the results side by side without names. One person, the owner of this repository, chose. Opus without this guide was never the one that was chosen for its looks. Then Opus sessions that had nothing but the guide entered five rounds, and in four of them their work was among the chosen, beside Astra's or ahead of it. This page is what makes the difference.
 
 ## You and Astra
 
