@@ -2,7 +2,7 @@
 
 Codex makes them. Choosing, ordering, judging and placing are yours, and they decide more than the brush does.
 
-Write the order into a text file and send it: `node <path to AISloop>/tools/codex.mjs picture pictures/opening.png order.txt`, with reference pictures at the end if you have some. It takes one to two minutes, so give the command five, and two at the same time are fine. `codex.mjs check` tells you if Codex is installed and signed in. If the machine has its own image skill or script, you can use that instead. If Codex answers "usage limit", it also names a time: build everything else first and order then. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
+Write the order into a text file and send it: `node <path to AISloop>/tools/codex.mjs picture pictures/opening.png order.txt`, with reference pictures at the end if you have some. It takes one to three minutes, so give the command five, and two at the same time are fine. `codex.mjs check` tells you if Codex is installed and signed in. If the machine has its own image skill or script, you can use that instead. If Codex answers "usage limit", it also names a time: build everything else first and order then. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
 
 **No Codex?** In this order:
 

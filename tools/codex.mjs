@@ -4,7 +4,7 @@
 //   node tools/codex.mjs check
 //   node tools/codex.mjs picture pictures/opening.png order.txt [reference.png …]
 //   node tools/codex.mjs look [question.txt] screen-1.png [screen-2.png …]
-// A picture takes one to two minutes, a look up to five. Two pictures at the same time are fine.
+// A picture takes one to three minutes, a look up to five. Two pictures at the same time are fine.
 // Orders, references and screens go to OpenAI, on your own Codex plan and with the model you have set there.
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
