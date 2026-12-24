@@ -1,8 +1,8 @@
-# The same brief, three times
+# The same brief, by several hands
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. Then one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. After that, rounds of small sites for things everybody knows: a dinner planner, a coffee shop, a hotel, a restaurant, a weekly football match. And one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
-**The owner's choice:** Astra in the first five, guided Opus in the last three: the clinic, the bakery and the shift planner. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones have in common is in [`../../README.md`](../../README.md), under "What guided Opus still gets wrong".
+**The owner's choice:** Astra in the first five, guided Opus in the last three: the clinic, the bakery and the shift planner. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones had in common: the object had been given a job, the heading was a sentence of news, and quiet had turned into bare.
 
 ## Tally: invoicing for freelancers who hate invoicing
 
@@ -66,7 +66,7 @@ This time there was something to start from: a working but ugly panel for a vete
 
 ### Then Astra looked at Opus's version
 
-Astra got the pictures of the chosen design and was asked what it would change ("Let Astra look" in [`../../looking.md`](../../looking.md)). Eight points, then three small ones in a second round. Opus carried them out, and the seven functions were checked again. The owner chose the result over the version before.
+Astra got the pictures of the chosen design and was asked what it would change ("Let somebody else look" in [`../../looking.md`](../../looking.md)). Eight points, then three small ones in a second round. Opus carried them out, and the seven functions were checked again. The owner chose the result over the version before.
 
 | | |
 |---|---|
@@ -83,7 +83,7 @@ Every morning at 07.30 the owner has a minute or two: what sold, what was thrown
 | ![Opus with the guide](bakery-1-opus-guided.webp) | **Opus with the guide. The owner's choice.** The screen is today's baking list. The breads on the shelf are the column headings, each shop is a row, and yesterday stands in small type above every number. |
 | ![Opus with the guide, the shop's phone](bakery-1-opus-guided-phone.webp) | **The shop's phone.** The list as sent, and one button: "I've got the list". |
 | ![Astra](bakery-2-astra.webp) | **Astra.** "Yesterday's counter": three painted shops, one scale for all bars, what's left in hatching. Beautiful and easy to read. The baking list is one click away. |
-| ![After Astra had looked at Opus's version](bakery-3-after-astra-looked.webp) | **Opus's version after Astra had looked at it.** It looks almost the same. What changed is what it says and does: see "Screens full of numbers" in [`../../web-apps.md`](../../web-apps.md). |
+| ![After Astra had looked at Opus's version](bakery-3-after-astra-looked.webp) | **Opus's version after Astra had looked at it.** It looks almost the same. What changed is what it says and does: every suggestion had been rounded up (49 extra pieces a day), approving one shop's request also sent the owner's unfinished draft, and the hours over a chart didn't match its bars. See "Numbers" in [`../../web-apps.md`](../../web-apps.md). |
 
 ## A landing page: shifts for small cafés
 
@@ -91,7 +91,7 @@ The schedule goes round as a screenshot in a group chat, and on Friday evening t
 
 | | |
 |---|---|
-| ![Opus with the guide](shifts-1-opus-guided.webp) | **Opus with the guide. The owner's choice**, "much better". One problem, one picture, one sentence. What the owner said about it is in [`../../landing-pages.md`](../../landing-pages.md), "An opening like an advertisement". |
+| ![Opus with the guide](shifts-1-opus-guided.webp) | **Opus with the guide. The owner's choice**, "much better". One problem, one picture, one sentence. The owner: "This curiosity is great for a hero. The shutter stresses the opening, the details come when I scroll. No need to crowd it. It's like what advertisers do." |
 | ![Astra](shifts-2-astra.webp) | **Astra.** The same headline, a person opening the door, and a card from the product with a button that works. It explains itself faster, and is less of a surprise. |
 
 <details><summary>Opus's whole page: the example that can be played, the group chat, the bill, and the shutter half open at the end</summary>
@@ -102,7 +102,7 @@ The schedule goes round as a screenshot in a group chat, and on Friday evening t
 
 ## A task app: a hero in the wrong place
 
-A magazine's team of six keeps track of its work. The owner didn't like the first try, for two reasons: the page used only its middle on a 1920px window, and "what kind of site is this?" The second try has a door for visitors and a board for the people inside. How to tell which one you need: "Then ask which side of the door they're on" in [`../../README.md`](../../README.md).
+A magazine's team of six keeps track of its work. The owner didn't like the first try, for two reasons: the page used only its middle on a 1920px window, and "what kind of site is this?" The second try has a door for visitors and a board for the people inside. How to tell which one you need: "Decide which side of the door they're on" in [`../../README.md`](../../README.md).
 
 | | |
 |---|---|
@@ -150,10 +150,10 @@ Nine rooms by the sea, a home page and a booking screen that works. Two sites by
 | ![The same pier, breakfast on the terrace](hotel-1-end.webp) | **The end that was missing** (added by Opus). The same pier forty minutes later, with wet footprints to the table: "Now breakfast." |
 | ![Dates, rooms, stay](hotel-1-booking.webp) | **The finished booking screen:** the order of the second hotel, with the clear rows of the first. |
 | ![A hand in the water, an island ahead](hotel-2-astra-moment.webp) | **Astra's second hotel, with its new opening.** Before and after, and why: [lesson 6](../../lessons/6-pictures.md), "When a picture looks generated". |
-| ![A guest asleep in a hammock beside a packed suitcase](hotel-3-opus-checkout.webp) | **Opus.** "Check-out was at 11." The taxi driver has fallen asleep as well. The owner likes the opening. What Astra said about the [booking screen](hotel-3-opus-booking.webp) is in [`web-apps.md`](../../web-apps.md). |
+| ![A guest asleep in a hammock beside a packed suitcase](hotel-3-opus-checkout.webp) | **Opus.** "Check-out was at 11." The taxi driver has fallen asleep as well. The owner likes the opening. About the joke in other guests' bars on its [booking screen](hotel-3-opus-booking.webp) ("extended"), Astra said: "I'd take those out. Those nights are closed to me anyway." |
 | ![Nine windows, eight of them full of life](hotel-4-opus-after.webp) | **Opus's second try at "One light is missing".** Not an example to follow, the idea was dropped. It's kept for the comparison in [lesson 6](../../lessons/6-pictures.md), "When the idea is good and the picture isn't there yet". |
 
-What these booking screens teach: [`../../web-apps.md`](../../web-apps.md), "The idea rewards a choice".
+What these booking screens teach: [`../../web-apps.md`](../../web-apps.md), "The idea goes into the answer, never into the control". The one that didn't work, for comparison: [a calendar made of tiny houses](hotel-4-opus-before-booking.webp), and [the plainest, "the most successful"](hotel-2-astra-booking.webp).
 
 ## A neighbourhood restaurant: four sites, all four chosen
 
@@ -177,11 +177,38 @@ What they share: somebody in the middle of doing something, seen from where a gu
 | ![Four menus on the phone](restaurant-order-menu.webp) | **The menu on the phone,** in the same order. A photograph, a name, what's in it, a price, a plus. Sold-out dishes stay, in grey, with the reason. |
 | ![Four screens after sending](restaurant-order-sent.webp) | **After sending.** What the kitchen has, how far it is, and the way to order more. (As the owner saw them. What Astra found in them afterwards is in the guide, below.) |
 
-What they teach: [`../../landing-pages.md`](../../landing-pages.md), "The last line answers the first", and [`../../web-apps.md`](../../web-apps.md), "Somebody who comes once, on a phone".
+What they teach: [`../../landing-pages.md`](../../landing-pages.md), "The story ends at the bottom", and [`../../web-apps.md`](../../web-apps.md), "Somebody who comes once, on a phone".
+
+## An app for the weekly football match: four entries, all four chosen
+
+Every Tuesday the same group plays seven a side, and the same person arranges it. They count the "I'm in" messages in the group chat, look for somebody when a player drops out at the last minute, pay for the pitch, and ask thirteen people for their share. The brief asked for a home page and an app for the phone that really works.
+
+Two entries by Astra, and two by new Opus sessions that had **nothing but this guide**: no memory, no conversation, an empty folder. One had the guide in its earlier, long form (22,500 words to read), the other in the short form that you're reading now (7,000). Names hidden. The owner: "all of them are very good again." The short guide gave the same result with a third of the reading, so it replaced the long one.
+
+| | |
+|---|---|
+| ![The tea seller of the pitch stands in goal, in an apron and orange goalkeeper's gloves, his tray of tea beside the post](football-1-opus-tea.webp) | **Opus with the short guide.** "The tea man's in goal again." |
+| ![A real goalkeeper in goal, the tea man smiles beside him with a full tray](football-1-opus-tea-end.webp) | "The keeper's here, and so is the tea." |
+| ![A man in a blue football shirt leans over his balcony and holds up one finger](football-2-astra-balcony.webp) | **Astra.** "One short. Coming down?" |
+| ![The same man runs across the pitch with open arms](football-2-astra-balcony-end.webp) | "He came down. And scored two." |
+| ![Three players beg an old man with a glass of tea, beside an empty goal](football-3-opus-chair.webp) | **Opus with the long guide.** "We're one short." |
+| ![The old man stands in goal with the ball, the three can't believe it](football-3-opus-chair-end.webp) | "Turns out he's a keeper." |
+| ![A shaggy dog sits in goal beside a ball, at night](football-4-astra-dog.webp) | **Astra.** "Who's going in goal?" |
+| ![The dog sleeps beside the bench, a goalkeeper stands far behind](football-4-astra-dog-end.webp) | "You sleep. The keeper's here." |
+
+The two Opus sessions knew nothing of each other and found nearly the same joke: the old man who belongs to the place ends up in goal. All four told the visitor's own sentence, "we're one short", with somebody who has to stand in.
+
+| | |
+|---|---|
+| ![Four first screens on the phone](football-app-match.webp) | **The app's first screen,** in the same order. Who's coming, how many are missing, and one's own answer near the thumb. |
+| ![Four screens after somebody has dropped out](football-app-dropout.webp) | **Somebody has dropped out.** The gap is where the player was, and the way to fill it is on the same screen. |
+| ![Four screens with two teams](football-app-teams.webp) | **Two teams.** Tap two players, and they change places. |
+
+What Astra found when it used all four: [`../../web-apps.md`](../../web-apps.md), "An app that's opened every week, on the phone".
 
 ## One drawing: a tool library whose drills never come back
 
-Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`making-things.md`](../../making-things.md).
+Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An early test. The owner has since decided that Codex makes every picture.) Both are usable, and the two techniques differ. The first shows that a clear story is worth more than a technique. The second followed the ink recipe in [`drawing.md`](../../drawing.md).
 
 | | |
 |---|---|

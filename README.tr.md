@@ -34,6 +34,8 @@ Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin 
 
 Üstte sayfaların açılışı, altta bitişi. İkisi Opus'tan ikisi Astra'dan, adları kapalı dört site vardı. Reponun sahibi beğendiklerini seçecekti, dördünü de seçti.
 
+O turda Opus, reponun sahibinin zevkiyle ilgili birkaç notu da görmüştü. Bir telefon uygulaması olan sonraki tur bu yüzden daha sıkı bir sınavdı: bu rehberden başka hiçbir şeyi olmayan iki yeni Opus oturumu, yanlarında Astra'nın iki tasarımı. Yine dördü de seçildi.
+
 ## Birlikte
 
 *Opus tasarlar. Astra bakar. Opus düzeltir.*
@@ -71,11 +73,11 @@ Resimleri Codex yapar. Resim gereken yerde siparişi Opus yazar, resmi Codex yap
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer |
 | [`astra/README.md`](astra/README.md) | Yöntem |
-| [`making-things`](astra/making-things.md) | Sevilecek o tek şey: bir resim nasıl sipariş edilir, değerlendirilir ve yerleştirilir |
+| [`pictures`](astra/pictures.md) | Bir resim nasıl seçilir, sipariş edilir, değerlendirilir ve yerleştirilir |
 | [`craft`](astra/craft.md) | Yazı, renk, yüzeyler, hareket ve metin; Astra'nın gerçekten kullandığı değerlerle |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
 | [`looking`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden notlarla |
-| [`thinking`](astra/thinking.md) | Opus'un sıradanlaştığı altı iş ve sormadığı soru |
+| [`thinking`](astra/thinking.md) · [`drawing`](astra/drawing.md) | Takılınca: Opus'un sıradanlaştığı altı iş ve Astra'nın çizim tarifleri |
 | [`lessons`](astra/lessons/) | Astra'nın Opus'a görmeyi öğrettiği dersler: ağırlık, yazı, renk, boşluk, kompozisyon, resim. Her birinde öncesi ve sonrasıyla bir alıştırma |
 | [`examples`](astra/examples/) | Astra'nın altı işi: kod ve ekran görüntüleri |
 | [`tools/squint.mjs`](tools/squint.mjs) | Ekranı gözünü kısan birinin göreceği gibi gösterir, parçalarının ağırlığını ölçer |

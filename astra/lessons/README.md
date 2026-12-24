@@ -13,7 +13,7 @@ Product logic, wording and function were left aside. These lessons are about the
 | 5 | [Composition](5-composition.md) | First change the places, then decide the sizes. |
 | 6 | [Pictures](6-pictures.md) | Order one moment, not a thing. Then judge it on both screens. |
 
-**When to read them.** Once, before your first design with this guide. Later, go back to "the eye's order" in the lesson that fits your problem.
+**When to read them.** When something bothers you and you can't say what. The five checks in [`looking.md`](../looking.md) are their summary. For the way there, open the lesson that fits your problem and go to "the eye's order".
 
 **How to use them.** Do the checks on your own screen, with real pictures and measurements. [`tools/squint.mjs`](../../tools/squint.mjs) stands in for squinting: it makes the small picture, covers an area and weighs areas against each other.
 

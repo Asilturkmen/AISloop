@@ -32,6 +32,8 @@ The right column is from Opus's own work with this guide. The left one is what t
 
 Above, how each page opens. Below, how it ends. There were four such sites, two by each of them, with the names hidden. The owner of this repo was to choose the ones they liked, and chose all four.
 
+In that round Opus had also seen a few notes about the owner's taste. So the next one, a phone app, was a stricter test: two new Opus sessions with nothing but this guide, beside two designs by Astra. The owner chose all four again.
+
 ## Together
 
 *Opus designs. Astra looks. Opus fixes.*
@@ -69,11 +71,11 @@ Codex makes the pictures. Where one is needed, Opus writes the brief, Codex make
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Where an agent starts |
 | [`astra/README.md`](astra/README.md) | The method |
-| [`making-things`](astra/making-things.md) | The one thing worth loving: how to brief a picture, judge it and place it |
+| [`pictures`](astra/pictures.md) | How to choose a picture, order it, judge it and place it |
 | [`craft`](astra/craft.md) | Type, colour, surfaces, motion and words, with the values Astra really used |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
 | [`looking`](astra/looking.md) | How to look at your own screen, with remarks from Astra's logs |
-| [`thinking`](astra/thinking.md) | Six briefs where Opus went ordinary, and the question it didn't ask |
+| [`thinking`](astra/thinking.md) · [`drawing`](astra/drawing.md) | For when you're stuck: six briefs where Opus went ordinary, and Astra's recipes for drawings |
 | [`lessons`](astra/lessons/) | Astra teaching Opus to see: weight, type, colour, space, composition, pictures. Each with an exercise, before and after |
 | [`examples`](astra/examples/) | Six of Astra's jobs, with code and screenshots |
 | [`tools/squint.mjs`](tools/squint.mjs) | Shows a screen as somebody sees it who squints, and weighs its parts |

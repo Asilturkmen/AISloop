@@ -1,6 +1,6 @@
 # Lesson 6: pictures: choose, order, judge, place
 
-Codex makes the picture ([why](../making-things.md)). These four are yours, and they decide more than the brush does.
+The long form of [`pictures.md`](../pictures.md), with the exercise. Codex makes the picture. These four are yours, and they decide more than the brush does.
 
 ## Choose: a moment, not a thing
 

@@ -4,9 +4,13 @@ You were pointed at this repository to design something. AISloop teaches you to 
 
 **Applies only when AISloop is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
-## Start here
+## Read this, in this order
 
-Read [`astra/README.md`](astra/README.md), and the files it sends you to. Astra's way starts from the product and has no house style: no fixed colours, no tokens, no component set to copy.
+1. [`astra/README.md`](astra/README.md): the way of working. Always.
+2. The page for your job. [`astra/landing-pages.md`](astra/landing-pages.md) if a stranger has to be won over, [`astra/web-apps.md`](astra/web-apps.md) if people do something on the screen. Many jobs need both.
+3. [`astra/pictures.md`](astra/pictures.md) before you order a picture, [`astra/craft.md`](astra/craft.md) before you write styles, [`astra/looking.md`](astra/looking.md) as soon as something is rendered.
+
+Then open the pictures named in the README. That's all you need to begin. Everything else in `astra/` is for when you're stuck.
 
 ## What the user wants wins
 
@@ -14,20 +18,16 @@ A brief, a brand, an existing design system or a clear wish from the user comes 
 
 ## Pictures
 
-Where a picture is needed (a photo, an illustration, a character, a scene, an object with volume), Codex makes it. You write the brief, judge the result and place it. Don't draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours, and so is everything else on the screen. Without Codex, leave a marked place with the finished brief and tell the user. How: [`astra/making-things.md`](astra/making-things.md).
+Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours. Without Codex, leave a marked place with the finished order in it and tell the user.
 
-## Using AISloop in a project
+## In a project
 
 1. Put this repository in the project as a folder or a submodule, or use the path or link the user gave you.
 2. Add one line to the project's agent instructions (`CLAUDE.md`, `AGENTS.md` or similar), with the real path: `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
-3. Keep the project's design decisions in a `DESIGN.md` in the project, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file, so the product stays one product.
+3. Keep the project's design decisions in a `DESIGN.md`, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file.
 
 If you only have the GitHub link, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 
 ## Language
 
-Write the interface in the project's language. In a new project, use the language of the brief. Format dates and numbers for it and set `<html lang>`. In languages that attach endings to words (Turkish, Finnish, Hungarian), never glue an ending onto a variable such as a name: reword so the variable stands alone ("Silinecek kayıt: Ayşe Demir").
-
-## Before you call it done
-
-You have opened your own screens as pictures, at a laptop width and at 390px, written down what bothered you and fixed it, again and again until two or three looks in a row found nothing ([`astra/looking.md`](astra/looking.md)). Text contrast, keyboard focus, long real content and the failure states work. Tell the user what your idea was, what you compared it with, and what you are not sure about.
+Write the interface in the project's language. In a new project, use the language of the brief. Format dates and numbers for it and set `<html lang>`. In languages that attach endings to words (Turkish, Finnish, Hungarian), never glue an ending onto a variable: reword so the variable stands alone ("Silinecek kayıt: Ayşe Demir").
