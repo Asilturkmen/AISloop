@@ -8,7 +8,7 @@ Two families: one with character for names and headings, one quiet for the inter
 
 | Use | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|
-| Headline of an opening | 70–130px, up to 175 in a narrow face | 500–700 | 0.94–1, in Turkish 1–1.05 | −0.03 to −0.045em |
+| Headline of an opening | 70–130px, up to 175 in a narrow face | 500–700 | 0.94–1; up to 1.2 where tails and dots meet (Turkish ğ, ş, İ) | −0.03 to −0.045em |
 | Section heading on a page | 46–70px | 500 | 1.03 | −0.04em |
 | Page title in an app | 34–54px (21px in a dense tool) | 500–600 | 1.05 | −0.03em |
 | Section heading in an app | 17–18px | 650 | 1.3 | −0.012em |

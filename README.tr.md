@@ -12,6 +12,10 @@ Astra'ya gerçek işler verdik, nasıl çalıştığını izledik ve Opus için 
 
 > Rehberin kendisi İngilizcedir, çünkü onu okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
 
+![Dokuz açılış ekranı: kapalı kepengin önünde bekleyen kedi, bakır sahanı ekmekle sıyıran hanım, grup mesajlarını sayan pembe sayfa, kahve çuvalında uyuyan kedi, kaleye geçen çaycı, boş buzdolabının önünde biri, son kepçeyi kaldıran aşçı, hamakta uyuyan misafir, yaşlı bir adama yalvaran üç oyuncu](assets/wall.webp)
+
+*Dokuzu da bu rehberle çalışan Opus'un işi. Fotoğrafları, Opus'un yazdığı siparişlerle Codex çekti. Pembe olan, hiçbir resim aracı olmayan bir makinede yapıldı.*
+
 ## Kim ne getiriyor?
 
 | 🔴 Astra'nın gözü | 🔵 Opus'un aklı |

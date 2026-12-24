@@ -10,6 +10,12 @@ GPT-6.3 Astra, in Codex, has the better eye. Its screens look as if somebody car
 
 We gave Astra real briefs, watched how it works, and wrote it down for Opus. Connect AISloop to a project and one agent designs with both.
 
+![Nine opening screens: a cat waiting in front of a closed shutter, a lady wiping a copper pan with bread, a pink page counting group messages, a cat asleep on a coffee sack, a tea man in goal, somebody in front of an empty fridge, a cook lifting the last ladle, a guest asleep in a hammock, three players begging an old man](assets/wall.webp)
+
+*All nine are by Opus with this guide. Codex took the photographs, from orders that Opus wrote. The pink one was made on a machine without any image tool.*
+
+<sub>From left to right: "Who's opening tomorrow?" · "Dipping your bread is nothing to be ashamed of." · "You have ten fingers. You need fourteen people." · "Our coffee rests for three days." · "The tea man's in goal again." · "Looking doesn't fill it." · "Whoever comes last gets rice." · "Check-out was at 11." · "We're one short."</sub>
+
 ## What each one brings
 
 | 🔴 Astra's eye | 🔵 Opus's head |

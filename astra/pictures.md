@@ -2,7 +2,7 @@
 
 Codex makes them. Choosing, ordering, judging and placing are yours, and they decide more than the brush does.
 
-`codex --version` tells you if it's installed. If the machine has its own image skill or script, use that. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
+`codex --version` tells you if it's installed. If the machine has its own image skill or script, use that. If it answers "usage limit", it also names a time: build everything else first and order then. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
 
 **No Codex?** In this order:
 

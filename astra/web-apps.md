@@ -14,7 +14,7 @@ Tools, lists, booking, ordering, dashboards. You usually make either a tidy admi
 
 - **The heading names the place, the day or the person,** in one to three words. A sentence with the news in it has to be read, and changes every hour.
 - **The answer to the person's sentence** stands below it: a figure, a badge, the first row. Open with the decision, not with the report. On the phone it's in the top third.
-- **One picture at most carries the screen**, inside something with an edge: a band behind the date, a ticket, a card. Three medium pictures compete. Many tools need only small ones in the rows, or none.
+- **One picture at most carries the screen**, inside something with an edge: a band behind the date, a ticket, a card. It's the ground of the answer, not an introduction before it. Three medium pictures compete. Many tools need only small ones in the rows, or none.
 - **Data uses ordinary parts:** numbered squares, dots in a week strip, a word with an icon. Nothing that needs a key.
 - **Small things carry the colour:** initials in pale tints, an icon beside each menu item, a tile per kind of job. Large areas stay calm. Grey text between hairlines isn't quiet, it's bare.
 - **The blocks form a rectangle.** Columns start on one line and end close to each other. A hole in the middle of a column looks unfinished.
@@ -83,11 +83,11 @@ A guest who orders, books or pays has never seen this screen, has one thumb free
 - Each order has its own state. What's already on the table doesn't go back to "in the kitchen" because something was added.
 - Say what happens now and when, in their words: "everything on the table by 19.56".
 - The sum stands in the button that asks for the bill, so that no bar can cover it.
-- What's used often is near the thumb. Targets of 44px, and 320px wide as well.
+- What's used often is near the thumb. Targets of 44px, 60 for dirty or gloved hands, and 320px wide as well.
 
 ## Data and states
 
-Write the data first, as a small world that agrees with itself, with believable names and the difficult cases: the longest name, two bookings, a missing field. State the current time and calculate from it. Totals, lists and details match after every action. Draw only what the data knows. Native date fields follow the browser and not the page: show the date in the page's own format.
+Write the data first, as a small world that agrees with itself, with believable names and the difficult cases: the longest name, two bookings, a missing field. State the current time and calculate from it. Totals, lists and details match after every action. Draw only what the data knows. Native date fields follow the browser and not the page: show the date in the page's own format. If two people or two devices use it, records in one browser are the biggest hole: say so on the screen, and offer a file that carries them over.
 
 Design these as real screens: half way through the day, one thing wrong, just done, full, empty the first time (the object, one sentence, one button), nothing found, finished, didn't work (what was kept, try again).
 
