@@ -55,7 +55,7 @@ Test: show the first screen to somebody for three seconds. Can they say what it'
 
 **6. Invent the brand.** A believable name if there is none, a small mark drawn from the product's own object, a wordmark, somebody who is speaking.
 
-**7. Get the picture first.** Order it ([`pictures.md`](pictures.md)), look at it large, keep it or send it back. Then take the page's colours from it.
+**7. Get the picture first.** Order it ([`pictures.md`](pictures.md)), look at it large, keep it or send it back. Then take the page's colours from it. (No picture? Take them from the material of the thing itself: enamel, paper, wool.)
 
 **8. Build the main view with real, consistent content**, and make the first action really work.
 

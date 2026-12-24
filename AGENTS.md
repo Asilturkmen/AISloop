@@ -18,7 +18,7 @@ A brief, a brand, an existing design system or a clear wish from the user comes 
 
 ## Pictures
 
-Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
+Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks, charts and things made of type (a sign, a ticket, a receipt) are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
 
 ## In a project
 
@@ -26,7 +26,7 @@ Codex makes every picture: a photo, an illustration, a character, a scene. You w
 2. Add one line to the project's agent instructions (`CLAUDE.md`, `AGENTS.md` or similar), with the real path: `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
 3. Keep the project's design decisions in a `DESIGN.md`, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file.
 
-If you only have the GitHub link, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
+If you only have the GitHub link: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 6 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 
 ## Language
 
