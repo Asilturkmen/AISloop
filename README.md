@@ -12,9 +12,30 @@ We gave Astra real briefs, watched how it works, and wrote it down for Opus. Con
 
 ![Nine opening screens: a cat waiting in front of a closed shutter, a lady wiping a copper pan with bread, a pink page counting group messages, a cat asleep on a coffee sack, a tea man in goal, somebody in front of an empty fridge, a cook lifting the last ladle, a guest asleep in a hammock, three players begging an old man](assets/wall.webp)
 
-*All nine are by Opus with this guide. Codex took the photographs, from orders that Opus wrote. The pink one was made on a machine without any image tool.*
+*All nine were designed by Opus with this guide, the three about football in sessions that had nothing else to go by. Codex took the photographs, from orders that Opus wrote. The pink one was made on a machine without any image tool.*
 
 <sub>From left to right: "Who's opening tomorrow?" · "Dipping your bread is nothing to be ashamed of." · "You have ten fingers. You need fourteen people." · "Our coffee rests for three days." · "The tea man's in goal again." · "Looking doesn't fill it." · "Whoever comes last gets rice." · "Check-out was at 11." · "We're one short."</sub>
+
+## Use it
+
+```
+You:    "Design the booking page. Use AISloop (github.com/Asilturkmen/AISloop)."
+```
+
+That's enough. Claude clones it beside your project (about 6 MB), reads the pages it needs and opens nine pictures, which takes half a minute. To keep it in a project, add one line to `CLAUDE.md` or `AGENTS.md`, with the real path or the link:
+
+`Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
+
+| | |
+|---|---|
+| **Which model?** | Written for Claude Opus and tested with Opus 5.6 in Claude Code. We haven't tried others. |
+| **What does it cost?** | About 8,700 words to read. On three briefs, each done with it and without it, Opus wrote 23 to 56% more tokens and took between two minutes less and five minutes more. One job took 10 to 22 minutes. Codex's pictures come on top. |
+| **You have a design system?** | It wins. Two sessions redesigned the settings page of a React app that has its own components and rules, one with this guide and one without. Both kept to the system, and the pages came out nearly the same. The guide is made for what begins new: a product, an opening page, a tool that should have a face. |
+| **No Codex?** | Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's complete without pictures and hands you the finished orders, ready to paste into any generator. |
+| **Not your taste?** | One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it. |
+| **Anything to install?** | No. It's Markdown and examples. The small programs in `tools/` are optional. |
+
+It applies only where you connect it, and your brief, brand and existing design always come first. Where a picture is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Layout, type, colour and everything else are Opus's work.
 
 ## What each one brings
 
@@ -53,27 +74,6 @@ Astra found eight things in a design we already liked. The worst: the calendar d
 ## How it was tested
 
 Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Opus without the guide never. We looked at why, and corrected the guide. In the last two rounds everything was chosen, Opus's work and Astra's alike. Each design was made once and judged by one person, so read them as examples and not as a benchmark. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/).
-
-## Use it
-
-```
-You:    "Design the booking page. Use AISloop (github.com/Asilturkmen/AISloop)."
-```
-
-That's enough. Claude clones it beside your project (about 6 MB), reads the pages it needs and opens nine pictures, which takes half a minute. To keep it in a project, add one line to `CLAUDE.md` or `AGENTS.md`, with the real path or the link:
-
-`Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
-
-| | |
-|---|---|
-| **Which model?** | Written for Claude Opus and tested with Opus 5.6 in Claude Code. We haven't tried others. |
-| **What does it cost?** | About 8,700 words to read. On three briefs, each done with it and without it, Opus wrote 23 to 56% more tokens and took between two minutes less and five minutes more. One job took 10 to 22 minutes. Codex's pictures come on top. |
-| **You have a design system?** | It wins. Two sessions redesigned the settings page of a React app that has its own components and rules, one with this guide and one without. Both kept to the system, and the pages came out nearly the same. The guide is made for what begins new: a product, an opening page, a tool that should have a face. |
-| **No Codex?** | Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's complete without pictures and hands you the finished orders, ready to paste into any generator. |
-| **Not your taste?** | One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it. |
-| **Anything to install?** | No. It's Markdown and examples. The small programs in `tools/` are optional. |
-
-It applies only where you connect it, and your brief, brand and existing design always come first. Where a picture is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Layout, type, colour and everything else are Opus's work.
 
 ## What's inside
 

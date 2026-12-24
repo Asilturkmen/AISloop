@@ -14,7 +14,28 @@ Astra'ya gerçek işler verdik, nasıl çalıştığını izledik ve Opus için 
 
 ![Dokuz açılış ekranı: kapalı kepengin önünde bekleyen kedi, bakır sahanı ekmekle sıyıran hanım, grup mesajlarını sayan pembe sayfa, kahve çuvalında uyuyan kedi, kaleye geçen çaycı, boş buzdolabının önünde biri, son kepçeyi kaldıran aşçı, hamakta uyuyan misafir, yaşlı bir adama yalvaran üç oyuncu](assets/wall.webp)
 
-*Dokuzu da bu rehberle çalışan Opus'un işi. Fotoğrafları, Opus'un yazdığı siparişlerle Codex çekti. Pembe olan, hiçbir resim aracı olmayan bir makinede yapıldı.*
+*Dokuzunu da bu rehberle Opus tasarladı. Halı sahayla ilgili üçü, elinde bu rehberden başka hiçbir şey olmayan oturumların işi. Fotoğrafları, Opus'un yazdığı siparişlerle Codex çekti. Pembe olan, hiçbir resim aracı olmayan bir makinede yapıldı.*
+
+## Kullanmak
+
+```
+Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak tasarla."
+```
+
+Bu kadarı yeter. Claude repoyu projenin yanına indirir (yaklaşık 6 MB), gereken sayfaları okur, dokuz resmi açar; yarım dakika sürer. Bir projede kalıcı olması için `CLAUDE.md` ya da `AGENTS.md` dosyasına, gerçek yolu ya da bağlantıyı yazarak tek satır ekle:
+
+`Before any design work, read <AISloop yolu>/AGENTS.md and design the way it says.`
+
+| | |
+|---|---|
+| **Hangi model?** | Claude Opus için yazıldı, Claude Code'da Opus 5.6 ile denendi. Başka modellerle denemedik. |
+| **Bedeli ne?** | Yaklaşık 8.700 kelime okunuyor. Rehberli ve rehbersiz yaptırdığımız üç işte Opus rehberle %23–56 daha fazla token yazdı; süre 2 dakika kısa ile 5 dakika uzun arasında değişti. Bir iş 10–22 dakika sürdü. Codex'in resimleri buna eklenir. |
+| **Kendi tasarım sistemin mi var?** | O geçerli olur. Kendi parçaları ve kuralları olan bir React uygulamasının ayarlar sayfasını iki oturuma yaptırdık, biri bu rehberle, biri rehbersiz. İkisi de sisteme uydu ve sayfalar neredeyse aynı çıktı. Rehber yeni başlayan şeyler için: bir ürün, bir açılış sayfası, kendine ait bir yüzü olması gereken bir araç. |
+| **Codex yoksa?** | Opus senin fotoğraflarını ister ya da başka bir resim aracı kullanır. O da yoksa resimsiz de eksiksiz bir sayfa kurar ve hazır siparişleri sana verir, istediğin araca yapıştırırsın. |
+| **Zevkin farklıysa?** | Bütün turlarda tek kişi seçti, bu yüzden rehberin bir kısmı onun zevki. Senin beğendiğin ve beğenmediğin şeyler projenin `DESIGN.md` dosyasına kendi sözlerinle yazılır ve rehberin önüne geçer. |
+| **Kurulacak bir şey var mı?** | Yok. Markdown ve örneklerden oluşur. `tools/` içindeki küçük programlar isteğe bağlı. |
+
+Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
 
 ## Kim ne getiriyor?
 
@@ -53,27 +74,6 @@ Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takv
 ## Nasıl sınandı?
 
 Her turda tek bir istek var, birbirinden habersiz ayrı oturumlar var, adlar kapalı ve tek kişi seçiyor. İlk dört işin hepsinde Astra seçildi, rehbersiz Opus hiç seçilmedi. Nedenine baktık ve rehberi düzelttik. Son iki turda Opus'un da Astra'nın da bütün işleri seçildi. Her tasarım bir kez yapıldı ve tek kişi seçti; bunları ölçüm değil, örnek olarak oku. Hepsi yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/).
-
-## Kullanmak
-
-```
-Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak tasarla."
-```
-
-Bu kadarı yeter. Claude repoyu projenin yanına indirir (yaklaşık 6 MB), gereken sayfaları okur, dokuz resmi açar; yarım dakika sürer. Bir projede kalıcı olması için `CLAUDE.md` ya da `AGENTS.md` dosyasına, gerçek yolu ya da bağlantıyı yazarak tek satır ekle:
-
-`Before any design work, read <AISloop yolu>/AGENTS.md and design the way it says.`
-
-| | |
-|---|---|
-| **Hangi model?** | Claude Opus için yazıldı, Claude Code'da Opus 5.6 ile denendi. Başka modellerle denemedik. |
-| **Bedeli ne?** | Yaklaşık 8.700 kelime okunuyor. Rehberli ve rehbersiz yaptırdığımız üç işte Opus rehberle %23–56 daha fazla token yazdı; süre 2 dakika kısa ile 5 dakika uzun arasında değişti. Bir iş 10–22 dakika sürdü. Codex'in resimleri buna eklenir. |
-| **Kendi tasarım sistemin mi var?** | O geçerli olur. Kendi parçaları ve kuralları olan bir React uygulamasının ayarlar sayfasını iki oturuma yaptırdık, biri bu rehberle, biri rehbersiz. İkisi de sisteme uydu ve sayfalar neredeyse aynı çıktı. Rehber yeni başlayan şeyler için: bir ürün, bir açılış sayfası, kendine ait bir yüzü olması gereken bir araç. |
-| **Codex yoksa?** | Opus senin fotoğraflarını ister ya da başka bir resim aracı kullanır. O da yoksa resimsiz de eksiksiz bir sayfa kurar ve hazır siparişleri sana verir, istediğin araca yapıştırırsın. |
-| **Zevkin farklıysa?** | Bütün turlarda tek kişi seçti, bu yüzden rehberin bir kısmı onun zevki. Senin beğendiğin ve beğenmediğin şeyler projenin `DESIGN.md` dosyasına kendi sözlerinle yazılır ve rehberin önüne geçer. |
-| **Kurulacak bir şey var mı?** | Yok. Markdown ve örneklerden oluşur. `tools/` içindeki küçük programlar isteğe bağlı. |
-
-Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
 
 ## İçinde ne var?
 
