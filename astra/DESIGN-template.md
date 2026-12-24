@@ -1,6 +1,6 @@
 # Design
 
-This project is designed the way [AISloop](https://github.com/Asilturkmen/AISloop) teaches in `astra/`. Read this file before adding or changing a screen, and update it when a decision changes.
+This project is designed the way [Claude Codex Design](https://github.com/Asilturkmen/claude-codex-design) teaches in `astra/`. Read this file before adding or changing a screen, and update it when a decision changes.
 
 ## The people and their sentence
 
@@ -8,7 +8,7 @@ This project is designed the way [AISloop](https://github.com/Asilturkmen/AISloo
 
 ## What the user chose, and what not
 
-<!-- In their own words, with the date. This outweighs AISloop. -->
+<!-- In their own words, with the date. This outweighs Claude Codex Design. -->
 
 | Chosen | Not chosen |
 |---|---|

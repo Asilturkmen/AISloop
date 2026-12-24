@@ -1,4 +1,4 @@
-# AISloop
+# Claude Codex Design
 
 ![Two AIs, one pencil. Claude and Codex design web pages and apps together. An old pencil, sharpened at both ends, one half red and marked Codex, one half blue and marked Claude, lies across three finished designs.](assets/cover.webp)
 
@@ -7,8 +7,8 @@
 Open [Claude Code](https://claude.com/claude-code) in your project, copy this and paste it:
 
 ```text
-Set up AISloop in this project:
-https://github.com/Asilturkmen/AISloop
+Set up Claude Codex Design in this project:
+https://github.com/Asilturkmen/claude-codex-design
 Download it and follow its SETUP.md.
 Install Codex from chatgpt.com/codex.
 ```
@@ -19,13 +19,13 @@ Claude does the rest. You only sign in to ChatGPT. Then say what you want: **"De
 
 ## What it does
 
-**AISloop connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Claude has the idea, writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
+**Claude Codex Design connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Claude has the idea, writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
 
 [How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md) · Made by [Asil Türkmen](https://asilturkmen.com)
 
 ## From this to this
 
-| Before | With AISloop |
+| Before | After |
 |---|---|
 | ![A garage's panel: dark side menu, four coloured number cards, a bar chart and a striped table](astra/examples/same-brief/garage-0-before.webp) | ![The same garage: the cars by urgency, a small picture of each, and "Not ready" in large letters on a photograph of a mechanic under the bonnet of a blue car](astra/examples/same-brief/garage-5-finished.webp) |
 | ![A vet's dashboard: dark side menu, four number cards, a ruled table with a drop-down in every row](astra/examples/same-brief/clinic-0-before.webp) | ![The same clinic: today's patients with a small portrait each, and a large golden retriever with its appointment](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
@@ -62,11 +62,11 @@ For pages like the ones above, yes. Nearly all of them live from a photograph, a
 
 ### What does the setup change on my computer?
 
-It puts AISloop into your project, in `.claude/skills/aisloop`, and keeps it out of your git. If you don't have the Codex CLI, it installs that too. It works only in this project. To update, paste the message again. To remove it, delete the folder.
+It puts Claude Codex Design into your project, in `.claude/skills/codex-design`, and keeps it out of your git. If you don't have the Codex CLI, it installs that too. It works only in this project. To update, paste the message again. To remove it, delete the folder.
 
 ### What does it cost?
 
-AISloop is free. It runs on your own Claude and Codex plans. On three jobs, each done with the guide and without it, Claude wrote 23 to 56% more tokens, and one job took 10 to 22 minutes. One photograph took about 2% of the five-hour limit of a ChatGPT Plus plan.
+Claude Codex Design is free. It runs on your own Claude and Codex plans. On three jobs, each done with the guide and without it, Claude wrote 23 to 56% more tokens, and one job took 10 to 22 minutes. One photograph took about 2% of the five-hour limit of a ChatGPT Plus plan.
 
 ### Which models does it work with?
 
@@ -82,7 +82,7 @@ One person judged every round, so some of the guide is that person's taste. Say 
 
 ### How is it different from other design skills for Claude?
 
-Many are a catalogue of styles, palettes and fonts to choose from. AISloop is a way of working, learnt from another model by comparing real designs, and it brings that model along: for the photographs, and for a second pair of eyes.
+Many are a catalogue of styles, palettes and fonts to choose from. Claude Codex Design is a way of working, learnt from another model by comparing real designs, and it brings that model along: for the photographs, and for a second pair of eyes.
 
 ### What is sent to OpenAI?
 
@@ -107,11 +107,11 @@ Each design was made once and judged by one person, so read them as examples and
 | [`examples`](astra/examples/) | One job from start to end, every round side by side, and six of Astra's jobs with code |
 | [`decisions.md`](decisions.md) | Why the guide is the way it is |
 
-AISloop is young and grows with every round. If it made a page of yours better, a star helps others find it. And show us the page in an [issue](https://github.com/Asilturkmen/AISloop/issues): that is how the guide learns.
+Claude Codex Design is young and grows with every round. If it made a page of yours better, a star helps others find it. And show us the page in an [issue](https://github.com/Asilturkmen/claude-codex-design/issues): that is how the guide learns.
 
 ## Who makes it
 
-Made by **[Asil Türkmen](https://asilturkmen.com)**. My other projects are at [asilturkmen.com/projects](https://asilturkmen.com/projects). If AISloop made something of yours better, you can [buy me a coffee](https://buymeacoffee.com/turkmenasil).
+Made by **[Asil Türkmen](https://asilturkmen.com)**. My other projects are at [asilturkmen.com/projects](https://asilturkmen.com/projects). If Claude Codex Design made something of yours better, you can [buy me a coffee](https://buymeacoffee.com/turkmenasil).
 
 <p>
   <a href="https://asilturkmen.com"><img src="assets/asilturkmen.svg" height="44" alt="asilturkmen.com"></a>
@@ -125,12 +125,12 @@ An independent project, not affiliated with or endorsed by Anthropic or OpenAI. 
 
 ## License
 
-© 2026 [Asil Türkmen](https://asilturkmen.com). AISloop is free to use, change and share under [CC BY 4.0](LICENSE), in commercial work too, on one condition: **whoever shares it, or a part of it, names Asil Türkmen as the author and links to [asilturkmen.com](https://asilturkmen.com).** That covers the guide, the examples, the pictures and the programs, changed or not. This line is enough:
+© 2026 [Asil Türkmen](https://asilturkmen.com). Claude Codex Design is free to use, change and share under [CC BY 4.0](LICENSE), in commercial work too, on one condition: **whoever shares it, or a part of it, names Asil Türkmen as the author and links to [asilturkmen.com](https://asilturkmen.com).** That covers the guide, the examples, the pictures and the programs, changed or not. This line is enough:
 
 ```html
-<a href="https://github.com/Asilturkmen/AISloop">AISloop</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
+<a href="https://github.com/Asilturkmen/claude-codex-design">Claude Codex Design</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
 ```
 
-If you changed something, say so. The pages and apps you design with AISloop are yours. A small "Designed with AISloop" with the same links is welcome there.
+If you changed something, say so. The pages and apps you design with Claude Codex Design are yours. A small "Designed with Claude Codex Design" with the same links is welcome there.
 
 The fonts inside `astra/examples/` keep their own licence (SIL Open Font License), included next to them.

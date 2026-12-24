@@ -1,4 +1,4 @@
-# AISloop
+# Claude Codex Design
 
 ![İki yapay zekâ, tek kalem. Claude ve Codex site ve uygulamaları birlikte tasarlıyor. İki ucu açılmış eski bir kalem: yarısı kırmızı, üstünde Codex yazıyor; yarısı mavi, üstünde Claude yazıyor. Altında bitmiş üç tasarım duruyor.](assets/cover.tr.webp)
 
@@ -7,8 +7,8 @@
 Projenizde [Claude Code](https://claude.com/claude-code)'u açın, bunu kopyalayıp yapıştırın:
 
 ```text
-AISloop'u bu projeye kur:
-https://github.com/Asilturkmen/AISloop
+Claude Codex Design'ı bu projeye kur:
+https://github.com/Asilturkmen/claude-codex-design
 Depoyu indir, SETUP.md'yi izle.
 Codex'i chatgpt.com/codex'ten kur.
 ```
@@ -19,13 +19,13 @@ Gerisini Claude yapar, siz yalnız ChatGPT'ye girersiniz. Sonra ne istediğinizi
 
 ## Ne yapar?
 
-**AISloop, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
+**Claude Codex Design, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
 
 [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md) · Yapan: [Asil Türkmen](https://asilturkmen.com)
 
 ## Bu hâlden bu hâle
 
-| Önce | AISloop ile |
+| Önce | Sonra |
 |---|---|
 | ![Bir oto servisin paneli: koyu yan menü, renkli dört sayı kutusu, çubuk grafik, çizgili tablo](astra/examples/same-brief/garage-0-before.webp) | ![Aynı oto servis: araçlar aciliyet sırasında, her birinin küçük resmi var, mavi bir arabanın kaputuna eğilmiş ustanın fotoğrafında iri harflerle "Hazır değil"](astra/examples/same-brief/garage-5-finished.webp) |
 | ![Bir veterinerin paneli: koyu yan menü, dört sayı kutusu, her satırında açılır liste olan tablo](astra/examples/same-brief/clinic-0-before.webp) | ![Aynı klinik: bugünün hastaları küçük portreleriyle, yanda randevusuyla birlikte büyük bir golden retriever](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
@@ -60,11 +60,11 @@ Yukarıdaki gibi sayfalar için evet. Neredeyse hepsi bir fotoğrafla ayakta dur
 
 ### Kurulum bilgisayarımda neyi değiştiriyor?
 
-AISloop'u projenize, `.claude/skills/aisloop` klasörüne koyar ve git'inize karıştırmaz. Codex CLI yoksa onu da kurar. Yalnız bu projede çalışır. Güncellemek için mesajı yeniden yapıştırın, kaldırmak için klasörü silin.
+Claude Codex Design'ı projenize, `.claude/skills/codex-design` klasörüne koyar ve git'inize karıştırmaz. Codex CLI yoksa onu da kurar. Yalnız bu projede çalışır. Güncellemek için mesajı yeniden yapıştırın, kaldırmak için klasörü silin.
 
 ### Maliyeti ne?
 
-AISloop ücretsiz. Kendi Claude ve Codex aboneliğinizle çalışır. Üç işi hem rehberle hem rehbersiz yaptırdık: Claude rehberle %23 ile %56 arasında daha çok token yazdı, bir iş 10 ile 22 dakika sürdü. Bir fotoğraf, ChatGPT Plus'ın 5 saatlik sınırının yaklaşık %2'sini kullandı.
+Claude Codex Design ücretsiz. Kendi Claude ve Codex aboneliğinizle çalışır. Üç işi hem rehberle hem rehbersiz yaptırdık: Claude rehberle %23 ile %56 arasında daha çok token yazdı, bir iş 10 ile 22 dakika sürdü. Bir fotoğraf, ChatGPT Plus'ın 5 saatlik sınırının yaklaşık %2'sini kullandı.
 
 ### Hangi modellerle çalışıyor?
 
@@ -80,7 +80,7 @@ Bütün turlarda seçimi tek kişi yaptı, yani rehberin bir kısmı o kişinin 
 
 ### Claude için yazılmış öbür tasarım becerilerinden farkı ne?
 
-Çoğu, içinden seçilen bir stil, renk ve yazı tipi kataloğu. AISloop bir çalışma biçimi. Başka bir modelden, gerçek tasarımlar yan yana konarak öğrenildi. O modeli de işe katıyor: fotoğraf için ve ikinci bir göz olarak.
+Çoğu, içinden seçilen bir stil, renk ve yazı tipi kataloğu. Claude Codex Design bir çalışma biçimi. Başka bir modelden, gerçek tasarımlar yan yana konarak öğrenildi. O modeli de işe katıyor: fotoğraf için ve ikinci bir göz olarak.
 
 ### OpenAI'ye ne gidiyor?
 
@@ -107,11 +107,11 @@ Her tasarım bir kez yapıldı ve tek kişi seçti. Bunları ölçüm değil, ö
 
 Rehber İngilizce, ama Claude arayüzü projenizin dilinde yazar.
 
-AISloop daha yeni, her turda büyüyor. Bir sayfanızı güzelleştirdiyse bir yıldız, başkalarının da bulmasına yardım eder. Sayfayı da bir [issue](https://github.com/Asilturkmen/AISloop/issues) açıp gösterin; rehber böyle öğreniyor.
+Claude Codex Design daha yeni, her turda büyüyor. Bir sayfanızı güzelleştirdiyse bir yıldız, başkalarının da bulmasına yardım eder. Sayfayı da bir [issue](https://github.com/Asilturkmen/claude-codex-design/issues) açıp gösterin; rehber böyle öğreniyor.
 
 ## Kim yapıyor
 
-**[Asil Türkmen](https://asilturkmen.com)**. Öbür projelerim [asilturkmen.com/projects](https://asilturkmen.com/projects) adresinde. AISloop bir işinizi güzelleştirdiyse bana [bir kahve ısmarlayabilirsiniz](https://buymeacoffee.com/turkmenasil).
+**[Asil Türkmen](https://asilturkmen.com)**. Öbür projelerim [asilturkmen.com/projects](https://asilturkmen.com/projects) adresinde. Claude Codex Design bir işinizi güzelleştirdiyse bana [bir kahve ısmarlayabilirsiniz](https://buymeacoffee.com/turkmenasil).
 
 <p>
   <a href="https://asilturkmen.com"><img src="assets/asilturkmen.svg" height="44" alt="asilturkmen.com"></a>
@@ -125,12 +125,12 @@ Bağımsız bir projedir; Anthropic ve OpenAI ile bir bağı yoktur, onlar taraf
 
 ## Lisans
 
-© 2026 [Asil Türkmen](https://asilturkmen.com). AISloop'u [CC BY 4.0](LICENSE) ile özgürce kullanabilir, değiştirebilir ve paylaşabilirsiniz, ticari işlerde de. Tek bir şartı var: **AISloop'u ya da bir parçasını paylaşan, sahibi olarak Asil Türkmen'in adını yazar ve [asilturkmen.com](https://asilturkmen.com) adresine link verir.** Rehber, örnekler, resimler ve programlar buna dahildir, değiştirilmiş hâlleri de. Şu satır yeter:
+© 2026 [Asil Türkmen](https://asilturkmen.com). Claude Codex Design'ı [CC BY 4.0](LICENSE) ile özgürce kullanabilir, değiştirebilir ve paylaşabilirsiniz, ticari işlerde de. Tek bir şartı var: **Claude Codex Design'ı ya da bir parçasını paylaşan, sahibi olarak Asil Türkmen'in adını yazar ve [asilturkmen.com](https://asilturkmen.com) adresine link verir.** Rehber, örnekler, resimler ve programlar buna dahildir, değiştirilmiş hâlleri de. Şu satır yeter:
 
 ```html
-<a href="https://github.com/Asilturkmen/AISloop">AISloop</a>, <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
+<a href="https://github.com/Asilturkmen/claude-codex-design">Claude Codex Design</a>, <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
 ```
 
-Bir şeyi değiştirdiyseniz onu da belirtin. AISloop'la tasarladığınız sayfalar ve uygulamalar sizindir. Oraya da aynı linklerle küçük bir "AISloop ile tasarlandı" koyarsanız seviniriz.
+Bir şeyi değiştirdiyseniz onu da belirtin. Claude Codex Design ile tasarladığınız sayfalar ve uygulamalar sizindir. Oraya da aynı linklerle küçük bir "Claude Codex Design ile tasarlandı" koyarsanız seviniriz.
 
 `astra/examples/` içindeki yazı tipleri kendi lisansıyla gelir (SIL Open Font License), lisansları yanlarında.

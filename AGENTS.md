@@ -1,8 +1,8 @@
-# AISloop: instructions for agents
+# Claude Codex Design: instructions for agents
 
-You were pointed at this repository to design something. AISloop lets you and Codex do it together. You have the idea, write the words, lay out and build. Codex takes the photographs and looks at what you've finished. The guide teaches you to design the way its model does, GPT-6.3 Astra, whose designs the owner of this repository found clearly better than yours.
+You were pointed at this repository to design something. Claude Codex Design lets you and Codex do it together. You have the idea, write the words, lay out and build. Codex takes the photographs and looks at what you've finished. The guide teaches you to design the way its model does, GPT-6.3 Astra, whose designs the owner of this repository found clearly better than yours.
 
-**Applies only when AISloop is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
+**Applies only when Claude Codex Design is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
 ## Read this, in this order
 
@@ -38,11 +38,11 @@ It runs on the user's own plan, and orders, references and screens go to OpenAI:
 
 ## In a project
 
-1. The user wants AISloop in the project: [`SETUP.md`](SETUP.md). It then lives in `.claude/skills/aisloop`, and Claude Code finds it by itself for every design job.
-2. You only got the GitHub link and a job: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
+1. The user wants Claude Codex Design in the project: [`SETUP.md`](SETUP.md). It then lives in `.claude/skills/codex-design`, and Claude Code finds it by itself for every design job.
+2. You only got the GitHub link and a job: `git clone --depth 1 https://github.com/Asilturkmen/claude-codex-design` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/claude-codex-design/main/<path>`.
 3. Keep the project's design decisions in a `DESIGN.md`, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file.
 
-**Credit.** AISloop is under [CC BY 4.0](LICENSE). If you copy it or a part of it into something that will be shared, keep `LICENSE` with it and add this line where people see it: `<a href="https://github.com/Asilturkmen/AISloop">AISloop</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0`. The link to asilturkmen.com is the one that must not be missing. What you design with it belongs to the user.
+**Credit.** Claude Codex Design is under [CC BY 4.0](LICENSE). If you copy it or a part of it into something that will be shared, keep `LICENSE` with it and add this line where people see it: `<a href="https://github.com/Asilturkmen/claude-codex-design">Claude Codex Design</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0`. The link to asilturkmen.com is the one that must not be missing. What you design with it belongs to the user.
 
 ## Language
 

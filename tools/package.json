@@ -1,8 +1,8 @@
 ﻿{
-  "name": "aisloop-tools",
+  "name": "claude-codex-design-tools",
   "private": true,
   "type": "module",
-  "description": "Research and verification tools for AISloop. Uses the browser that is on the machine.",
+  "description": "Research and verification tools for Claude Codex Design. Uses the browser that is on the machine.",
   "scripts": {
     "capture": "node capture.mjs"
   },

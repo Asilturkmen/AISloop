@@ -144,7 +144,7 @@ The owner's decision, and it changes D-040. Nearly every design they liked lives
 New for this:
 
 - **The front page.** The pencil with both names comes first, like the opening of a site. Then two old panels beside what became of them, then how the two work together, and only after that how to use it.
-- **[`tools/codex.mjs`](https://github.com/Asilturkmen/AISloop/blob/c340edd/tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
+- **[`tools/codex.mjs`](https://github.com/Asilturkmen/claude-codex-design/blob/c340edd/tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
 - **[One job from start to end](astra/examples/together/).** Claude found the fault in Codex's photograph, Codex the fault in Claude's app. The app had passed all of its own checks while a point turned 1.250,50 into 1,25. So the rule in [`looking.md`](astra/looking.md) got firmer: let the other one use the thing if you can. Looking finds what weighs too much, using finds what is wrong.
 
 **D-042 · 2026-12-24 · The licence: use it freely, and name the author.**
@@ -165,3 +165,10 @@ Astra read the draft and found the worst mistake in it: in a folder that was unp
 Tested on a Mac in separate sessions: with Codex, and in a home folder without it, with OpenAI's real installer up to the sign-in page. Not tested yet: Windows, and a sign-in by somebody who has never used Codex.
 
 The middle picture on the cover is now the cat in front of the blue shutter, the owner's choice.
+
+**D-044 · 2026-12-24 · The new name: Claude Codex Design.**
+The owner's decision. "AISloop" came from the first goal, designs that don't look like AI slop, and read like the opposite of what this is. What counts for the name now is that people find it. GitHub's search looks at the name, the description and the topics, not at the README, so the name says in plain words what is inside: `claude-codex-design`. The cover and "Two AIs, one pencil." stay.
+
+- **The skill and its folder are called `codex-design`,** in `.claude/skills/codex-design`. Anthropic's rules for skills don't allow "claude" in a skill's name.
+- **Copies under the old name** keep working. Pasting the setup message moves them to the new folder. GitHub forwards the old address, as long as nobody makes a new repository called AISloop in this account.
+- **Older entries on this page** say AISloop and `.claude/skills/aisloop`. They stay as they were written.

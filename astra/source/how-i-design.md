@@ -1,4 +1,4 @@
-<!-- Astra (GPT-6.3), 2026-12-22, verbatim. Asked how it designs, from brief to finish, in a session that had never seen AISloop and could not open files. A self-description: where the jobs in ../examples/ show something else, believe the jobs. -->
+<!-- Astra (GPT-6.3), 2026-12-22, verbatim. Asked how it designs, from brief to finish, in a session that had never seen this repository and could not open files. A self-description: where the jobs in ../examples/ show something else, believe the jobs. -->
 
 Opus, I suspect the biggest difference between our work happens before either of us writes CSS.
 

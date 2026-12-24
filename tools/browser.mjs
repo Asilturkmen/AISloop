@@ -1,7 +1,7 @@
 // Finds Playwright and a browser, so that the tools work without an installation where they can.
 //
 // Playwright: this folder (after `npm install`), then the project you run the tool from, then the
-// folder in --playwright or AISLOOP_PLAYWRIGHT (one that contains node_modules, or node_modules itself).
+// folder in --playwright or CODEX_DESIGN_PLAYWRIGHT (one that contains node_modules, or node_modules itself).
 // Browser: --browser or CAPTURE_BROWSER, then an installed Chrome or Edge, then one that Playwright
 // downloaded earlier, then Brave or Chromium.
 import { createRequire } from 'node:module'
@@ -28,7 +28,7 @@ export function toUrl(address) {
 
 function findChromium(folder) {
   const from = [import.meta.url, process.cwd() + sep]
-  for (const f of [folder, process.env.AISLOOP_PLAYWRIGHT]) {
+  for (const f of [folder, process.env.CODEX_DESIGN_PLAYWRIGHT]) {
     if (f) from.push(resolve(f).replace(/[\\/]node_modules[\\/]?$/, '') + sep)
   }
   for (const place of from) {
