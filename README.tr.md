@@ -4,7 +4,7 @@
 
 **AISloop, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
 
-[Kullanımı](#kullanımı) · [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md)
+[Kullanımı](#kullanımı) · [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md) · Yapan: [Asil Türkmen](https://asilturkmen.com)
 
 ## Bu hâlden bu hâle
 
@@ -111,6 +111,16 @@ Her tasarım bir kez yapıldı ve tek kişi seçti. Bunları ölçüm değil, ö
 Rehber İngilizce, ama Claude arayüzü projenizin dilinde yazar.
 
 AISloop daha yeni, her turda büyüyor. Bir sayfanızı güzelleştirdiyse bir yıldız, başkalarının da bulmasına yardım eder. Sayfayı da bir [issue](https://github.com/Asilturkmen/AISloop/issues) açıp gösterin; rehber böyle öğreniyor.
+
+## Kim yapıyor
+
+**[Asil Türkmen](https://asilturkmen.com)**. Öbür projelerim [asilturkmen.com/projects](https://asilturkmen.com/projects) adresinde. AISloop bir işinizi güzelleştirdiyse bana [bir kahve ısmarlayabilirsiniz](https://buymeacoffee.com/turkmenasil).
+
+<p>
+  <a href="https://asilturkmen.com"><img src="assets/asilturkmen.svg" height="44" alt="asilturkmen.com"></a>
+  &nbsp;
+  <a href="https://buymeacoffee.com/turkmenasil"><img src="assets/buy-me-a-coffee.png" height="44" alt="Bana bir kahve ısmarla"></a>
+</p>
 
 ## Açıklama
 

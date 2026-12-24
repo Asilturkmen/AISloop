@@ -4,7 +4,7 @@
 
 **AISloop connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Claude has the idea, writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
 
-[Use it](#use-it) · [How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md)
+[Use it](#use-it) · [How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md) · Made by [Asil Türkmen](https://asilturkmen.com)
 
 ## From this to this
 
@@ -111,6 +111,16 @@ Each design was made once and judged by one person, so read them as examples and
 | [`decisions.md`](decisions.md) | Why the guide is the way it is |
 
 AISloop is young and grows with every round. If it made a page of yours better, a star helps others find it. And show us the page in an [issue](https://github.com/Asilturkmen/AISloop/issues): that is how the guide learns.
+
+## Who makes it
+
+Made by **[Asil Türkmen](https://asilturkmen.com)**. My other projects are at [asilturkmen.com/projects](https://asilturkmen.com/projects). If AISloop made something of yours better, you can [buy me a coffee](https://buymeacoffee.com/turkmenasil).
+
+<p>
+  <a href="https://asilturkmen.com"><img src="assets/asilturkmen.svg" height="44" alt="asilturkmen.com"></a>
+  &nbsp;
+  <a href="https://buymeacoffee.com/turkmenasil"><img src="assets/buy-me-a-coffee.png" height="44" alt="Buy me a coffee"></a>
+</p>
 
 ## Disclaimer
 
