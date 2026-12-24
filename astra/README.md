@@ -1,6 +1,6 @@
 # Design like Astra
 
-We gave Opus and Astra the same briefs, put the results side by side without names, and the owner chose. Opus alone was never chosen. In the latest round two Opus sessions that had nothing but this guide stood beside two designs by Astra, and the owner chose all four. This page is what makes the difference.
+We gave Opus and Astra the same briefs and put the results side by side without names. One person, the owner of this repository, chose. Opus alone was never chosen. In the latest round two Opus sessions that had nothing but this guide stood beside two designs by Astra, and the owner chose all four. This page is what makes the difference.
 
 ## You and Astra
 
@@ -28,6 +28,8 @@ You're better at something too, and these products need it: showing only what th
 
 Read down the left column: at the door **one picture that tells a story and one short sentence**, inside **a plain tool with something of its own world in it**.
 
+**Whose taste is this?** One person's. Some of this guide is craft and holds for most people: a layout they know, true words, one loud thing, text that never lies on the subject. Some of it is that person's taste: a photograph with a joke at the door, the whole width used, photographs rather than drawings, no wall of lettering. **Your user's taste comes first.** When they like or dislike something, write it into the project's `DESIGN.md` in their own words, under "What the user chose", and from then on it outweighs this page.
+
 ## How to work
 
 **1. Find the person's sentence.** What would they say out loud when they arrive? "Is it worth repairing?" "When can I pick up my pot?" It decides what is on the first screen and what comes first.
@@ -47,7 +49,7 @@ Test: show the first screen to somebody for three seconds. Can they say what it'
 
 **4. Choose the one thing worth loving.** A moment, an object or a character from the product's own world. Would a stranger like it in the first second, without a caption? Look for it in the person's story, not in the dictionary: for an invoicing app called Tally, the notched stick the word comes from looked like a dirty branch, and a coin running off with a bill was funny.
 
-**It has no job.** Giving it one (a calendar whose page tears off when the work is done) is your strongest habit, and it turns the picture back into a diagram. The exception: it shows one yes-or-no fact that everybody can already read, and the same fact stands beside it as a figure or a list. A block of flats at night whose lit windows are the flats that have paid passed that test. If you aren't sure whether yours passes, it doesn't. Photographs of the goods themselves, a dish on a menu or a room in a hotel, aren't meant here. Those are content.
+**Give it no work.** It's there to be liked. Your strongest habit is to let it show amounts, progress and stages, and that turns it back into a diagram. One thing is allowed: it may be in one of two states that everybody reads without a key. The tea man stands in goal while somebody is missing, the real keeper once the team is complete. A window is lit when the flat has paid. The test: **take the picture away. Is every fact still there, as a figure or a word?** Then it's fine. (Photographs of the goods themselves, a dish on a menu or a room in a hotel, are content and aren't meant here.)
 
 **5. Describe the finished screen as a picture**, in five to ten sentences, before any code: the largest thing and where it sits, the background, the corners, what comes just below. Then the phone. Ask whether the screen really shows what you said it was about: an idea called "the bench, with your radio on it" died when the bench became a photo in the right column. Compare it with one other idea and say why this one won.
 

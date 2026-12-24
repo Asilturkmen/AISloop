@@ -2,7 +2,7 @@
   "name": "aisloop-tools",
   "private": true,
   "type": "module",
-  "description": "Research and verification tools for AISloop. Uses an installed Chrome or Edge.",
+  "description": "Research and verification tools for AISloop. Uses the browser that is on the machine.",
   "scripts": {
     "capture": "node capture.mjs"
   },

@@ -63,7 +63,9 @@ To keep it in a project:
 
 It's plain Markdown and examples: nothing to install, no framework. It applies only where you connect it, and your brief, brand and existing design always come first.
 
-Codex makes the pictures. Where one is needed, Opus writes the brief, Codex makes it, and Opus judges it and sets it into the page. Without Codex on the machine, Opus leaves a marked place with the brief in it. Layout, type, colour and everything else are Opus's work.
+**It learns your taste too.** One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it.
+
+**Codex makes the pictures.** Where one is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Without Codex, Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's good without them and hands you the finished orders, ready to paste into any generator. Layout, type, colour and everything else are Opus's work.
 
 ## What's inside
 

@@ -6,7 +6,7 @@ The first render should already be close, because the picture was decided in wor
 
 ## The loop
 
-1. Render one view at one real size, in one real state. (No browser tool? [`tools/capture.mjs`](../tools/capture.mjs) uses an installed Chrome or Edge. Both tools need `npm install` in `tools/` once. It fetches one small package and no browser.)
+1. Render one view at one real size, in one real state. (No browser tool of your own? `node tools/capture.mjs --url page.html --out look/1 --widths 1920x930,390x844`. [`tools/`](../tools/) uses the Playwright of your project and the browser on the machine. If there's no Playwright, run `npm install` in `tools/` once: one small package, no browser.)
 2. **Open the picture and write what you noticed**, in the first person: where your eye went first, what you like, what bothers you. If nothing does, write that and move on.
 3. Fix that one thing. Leave the rest alone.
 4. Next size or state. Reach states by really clicking.
@@ -24,7 +24,7 @@ The first render should already be close, because the picture was decided in wor
 
 ## Five checks for the eye
 
-[`tools/squint.mjs`](../tools/squint.mjs) makes the small picture, covers an area and weighs areas against each other.
+[`tools/squint.mjs`](../tools/squint.mjs) makes the small picture, covers an area and weighs areas against each other: `node tools/squint.mjs --url page.html --out look/1 --weigh "dates=455,436,42,430; names=599,436,240,430"`.
 
 1. **Shrink to 360px wide.** Without reading, name the first three things you see, in order. Is that the order you want? An even mosaic means that everything is equally loud.
 2. **Count downwards.** Is there a column of badges, dates or buttons heavier than the names beside it? Take away its fill first, then its lines.

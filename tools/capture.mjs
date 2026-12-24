@@ -4,39 +4,18 @@
 //        [--widths 1440x900,390x844] [--full] [--scale 2] [--wait 2000]
 //        [--el "<css selector>"] [--dark] [--hide "<css selector>,<css selector>"]
 //        [--locale tr-TR]
-//        [--browser "<path to chrome/edge>"]
+//        [--browser <path>] [--playwright <project folder>]
 //
 // Writes <out>-<width>.png for each size (or <out>-<width>-el.png with --el) and prints
 // one JSON line per shot: file, url, title, font actually used, console errors.
 // Third-party screenshots belong in research/_private/ (ignored by git).
-import { chromium } from 'playwright-core'
-import { existsSync, mkdirSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { launch, readArgs, toUrl } from './browser.mjs'
 
-const argv = process.argv.slice(2)
-const args = {}
-for (let i = 0; i < argv.length; i++) {
-  if (!argv[i].startsWith('--')) continue
-  const next = argv[i + 1]
-  args[argv[i].slice(2)] = next === undefined || next.startsWith('--') ? 'true' : next
-}
+const args = readArgs(process.argv.slice(2))
 if (!args.url || !args.out) {
   console.error('usage: node tools/capture.mjs --url <url> --out <path> [options]')
-  process.exit(2)
-}
-
-const candidates = [
-  args.browser,
-  process.env.CAPTURE_BROWSER,
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-  '/usr/bin/google-chrome',
-].filter(Boolean)
-const executablePath = candidates.find((p) => existsSync(p))
-if (!executablePath) {
-  console.error('no Chrome/Edge found; pass --browser <path>')
   process.exit(2)
 }
 
@@ -45,7 +24,7 @@ const scale = Number(args.scale ?? 1)
 const wait = Number(args.wait ?? 2000)
 mkdirSync(dirname(args.out), { recursive: true })
 
-const browser = await chromium.launch({ executablePath })
+const browser = await launch(args)
 try {
   for (const [width, height] of widths) {
     const ctx = await browser.newContext({
@@ -60,7 +39,7 @@ try {
     const errors = []
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)))
     try {
-      await page.goto(args.url, { waitUntil: 'domcontentloaded', timeout: 60000 })
+      await page.goto(toUrl(args.url), { waitUntil: 'domcontentloaded', timeout: 60000 })
       await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {})
       await page.waitForTimeout(wait)
       if (args.hide) {

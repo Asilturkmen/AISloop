@@ -204,7 +204,14 @@ The two Opus sessions knew nothing of each other and found nearly the same joke:
 | ![Four screens after somebody has dropped out](football-app-dropout.webp) | **Somebody has dropped out.** The gap is where the player was, and the way to fill it is on the same screen. |
 | ![Four screens with two teams](football-app-teams.webp) | **Two teams.** Tap two players, and they change places. |
 
-What Astra found when it used all four: [`../../web-apps.md`](../../web-apps.md), "An app that's opened every week, on the phone".
+**And without any pictures?** The same brief once more, for a new Opus session on a machine without Codex or any other image tool. Nothing but this guide, and the owner hasn't judged it.
+
+| | |
+|---|---|
+| ![A pink page. "You have ten fingers. You need fourteen people." Beside it the messages of the group, counted from 10 to 13, the fourteenth place empty](football-5-no-picture.webp) | "You have ten fingers. You need fourteen people." The group chat takes the place of the photograph, and it works: choose somebody for the last place. |
+| ![The whole page, from pink to green](football-5-no-picture-whole-page.webp) | The page is pink while somebody is missing and green once the team is complete: "Fourteen, done. Give your fingers a rest." |
+
+What Astra found when it used the first four: [`../../web-apps.md`](../../web-apps.md), "An app that's opened every week, on the phone".
 
 ## One drawing: a tool library whose drills never come back
 

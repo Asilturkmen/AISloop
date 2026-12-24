@@ -2,39 +2,19 @@
 //
 //   node tools/squint.mjs --url <url> --out <path-without-extension>
 //        [--size 1440x900] [--cover x,y,w,h] [--weigh "dates=455,436,42,430; names=599,436,240,430"]
-//        [--wait 1000] [--browser "<path to chrome/edge>"]
+//        [--wait 1000] [--browser <path>] [--playwright <project folder>]
 //
 // Writes <out>-small.png: the screen at a quarter of its size, shown enlarged, and beside it
 // the same picture with one area covered (--cover), as if you laid a strip of paper on it.
 // --weigh prints how heavy each area is in the small picture: the average difference from its
 // own background, 0 to 100. Compare areas of the same screen, and the same area before and after.
-import { chromium } from 'playwright-core'
-import { existsSync, mkdirSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { launch, readArgs, toUrl } from './browser.mjs'
 
-const argv = process.argv.slice(2)
-const args = {}
-for (let i = 0; i < argv.length; i++) {
-  if (!argv[i].startsWith('--')) continue
-  const next = argv[i + 1]
-  args[argv[i].slice(2)] = next === undefined || next.startsWith('--') ? 'true' : next
-}
+const args = readArgs(process.argv.slice(2))
 if (!args.url || !args.out) {
   console.error('usage: node tools/squint.mjs --url <url> --out <path> [--cover x,y,w,h] [--weigh "name=x,y,w,h; ..."]')
-  process.exit(2)
-}
-
-const executablePath = [
-  args.browser,
-  process.env.CAPTURE_BROWSER,
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-  '/usr/bin/google-chrome',
-].filter(Boolean).find((p) => existsSync(p))
-if (!executablePath) {
-  console.error('no Chrome/Edge found; pass --browser <path>')
   process.exit(2)
 }
 
@@ -44,10 +24,10 @@ const areas = (args.weigh ?? '').split(';').map((s) => s.trim()).filter(Boolean)
   .map((s) => { const [name, r] = s.split('='); return [name.trim(), rect(r)] })
 mkdirSync(dirname(args.out), { recursive: true })
 
-const browser = await chromium.launch({ executablePath })
+const browser = await launch(args)
 try {
   const page = await browser.newPage({ viewport: { width, height } })
-  await page.goto(args.url, { waitUntil: 'load', timeout: 60000 })
+  await page.goto(toUrl(args.url), { waitUntil: 'load', timeout: 60000 })
   await page.waitForTimeout(Number(args.wait ?? 1000))
   const shot = (await page.screenshot()).toString('base64')
 

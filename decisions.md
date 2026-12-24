@@ -92,3 +92,14 @@ The guide had grown to about 22,500 words that an agent was told to read before 
 Both sessions named the same gap, the parts of an app that's opened every week on the phone, and the same contradiction, an opening that fills the window and yet shows the next heading. Both are closed. For the first, Astra used all four apps side by side and found real faults: in both apps by Opus the "Undo" message lay on the next button.
 
 Changed: `AGENTS.md`, and in `astra/` the files `README.md`, `landing-pages.md`, `web-apps.md`, `craft.md` and `looking.md` in their short form. `making-things.md` became `pictures.md` (always read) and `drawing.md` (when you're stuck). The lessons, `thinking.md` and the examples stay as they were, for when they're needed. The long versions are in the history, last in `478c398`. Football shirts with three stripes, which the generator likes to draw, were taken out of the pictures before they came here.
+
+**D-035 · 2026-12-24 · For people who aren't us.**
+The repository is meant for strangers, so we looked at it as one. Three things were missing.
+
+*Whose taste is this?* One person judged every round. The guide now says which part is craft and which part is that person's taste, and that the user's own taste comes first. What the user likes and dislikes is written into the project's `DESIGN.md`, in their words, and outweighs the guide.
+
+*No Codex?* The old rule was a marked place with the order in it. A new Opus session on a machine without any image tool showed something better: a working piece of the product in the picture's place, one strong colour, and the same kind of joke. It deliberately left no empty frames, and we changed the rule accordingly. The owner hasn't judged that design yet.
+
+*Tools that need an installation don't get used.* Four sessions in a row skipped `tools/squint.mjs`, because it wanted `npm install` and an installed Chrome or Edge. `tools/browser.mjs` now finds the project's own Playwright and any browser on the machine, and both tools accept a file instead of an address. Tried on macOS only.
+
+Also changed after two sessions on a household budget: the rule for the object's job became a test ("take the picture away, is every fact still there?"), widths between phone and laptop, and "never put an unfinished month beside a finished one".

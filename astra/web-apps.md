@@ -51,12 +51,14 @@ A centred column with empty sides looks like a mistake. At 1920 × 930 the extra
 | When | Do |
 |---|---|
 | Somebody will say this number or act on it | Large, with its unit, next to what it's about |
-| The difference between a few values matters | Bars on one scale |
+| The difference between a few values matters | Bars on one scale. If one dwarfs the others (rent beside medicine), compare each with its own plan or its own last month |
 | It matters when something changed | A time chart with that moment marked, and only time on its axis |
 | It's an estimate | Say so beside it, and what it rests on |
 | It changes no decision | Take it off the first screen |
 
-Four number cards and a chart are what you draw when you haven't decided what the person needs. Then check the figures themselves: add up the rounding, start axis and bars at the same point under every filter, let missing data stay missing, and don't turn a count into money without saying at what price.
+Four number cards and a chart are what you draw when you haven't decided what the person needs. **Never put an unfinished month beside a finished one.** Compare the same days, "first 24 days" in both. It's the easiest mistake with money, and it always looks like good news.
+
+Then check the figures themselves: add up the rounding, start axis and bars at the same point under every filter, let missing data stay missing, and don't turn a count into money without saying at what price.
 
 ## An app that's opened every week, on the phone
 

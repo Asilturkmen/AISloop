@@ -6,6 +6,14 @@ This project is designed the way [AISloop](https://github.com/Asilturkmen/AISloo
 
 <!-- For each kind of user: where they are when they open it, on what device, and the one sentence they would say out loud. -->
 
+## What the user chose, and what not
+
+<!-- In their own words, with the date. This outweighs AISloop. -->
+
+| Chosen | Not chosen |
+|---|---|
+|  |  |
+
 ## The layout everyone knows
 
 <!-- List and detail, shop and cart, mail reader, poster and form… and why it fits this work. -->

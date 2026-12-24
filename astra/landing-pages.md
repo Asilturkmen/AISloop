@@ -11,11 +11,11 @@ Four things, and nothing competes with them:
 3. **One plain line** that says what this is, for whom and where: "a shift schedule for small cafés", "a hotel with nine rooms by the sea". The visitor may wonder how it works, never what it is.
 4. **One button** that starts the real thing.
 
-The header is quiet: mark, name, two or three links. Add no card, no badge and no row of icons. The owner about the blue shutter: "This curiosity is great for a hero. […] The details come when I scroll. No need to crowd it. It's like what advertisers do."
+The header is quiet: mark, name, two or three links. Add no card, no badge and no row of icons to the picture. (Without a picture, a working piece of the product takes its place: "No Codex?" in [`pictures.md`](pictures.md).) The owner about the blue shutter: "This curiosity is great for a hero. […] The details come when I scroll. No need to crowd it. It's like what advertisers do."
 
 **Never a wall of lettering.** A first screen made of giant type or numerals was turned down each time.
 
-**The text never lies on the subject, at any width.** On wide windows tie the height to the width (`height:min(100svh,51vw)`), and the crop stays the same. At 1920 × 930 the picture then fills the window, at 1440 the next heading may show below it. Somewhere around 1000px it stops working: the words run over the person. From there down use the upright picture, with the words above or below the subject. Look at 1920 × 930, 1440, 1280 × 720, 1024, 768, 390 and a short phone (375 × 667). The sentence, the line and the button are visible at each of them.
+**The text never lies on the subject, at any width.** On wide windows tie the height to the width (`height:min(100svh,51vw)`), and the crop stays the same. At 1920 × 930 the picture then fills the window, at 1440 the next heading may show below it. Somewhere around 1000px it stops working: the words run over the person. From there down to about 600px keep the wide picture and put the words above it, on the picture's own ground colour. The upright picture is for phones. On a tablet it would be 1600px high. Look at 1920 × 930, 1440, 1280 × 720, 1024, 768, 390 and a short phone (375 × 667). The sentence, the line and the button are visible at each of them.
 
 ## The story ends at the bottom
 

@@ -1,6 +1,6 @@
 # AISloop: instructions for agents
 
-You were pointed at this repository to design something. AISloop teaches you to design the way Astra does (GPT-6.3 in Codex), whose designs the owner finds clearly better than yours.
+You were pointed at this repository to design something. AISloop teaches you to design the way Astra does (GPT-6.3 in Codex), whose designs the owner of this repository found clearly better than yours.
 
 **Applies only when AISloop is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
@@ -14,11 +14,11 @@ Then open the pictures named in the README. That's all you need to begin. Everyt
 
 ## What the user wants wins
 
-A brief, a brand, an existing design system or a clear wish from the user comes before anything here. In a project that already has a design, find its idea first and extend it. Redesign only what you were asked to redesign.
+A brief, a brand, an existing design system or a clear wish from the user comes before anything here, and so does their taste. In a project that already has a design, find its idea first and extend it. Redesign only what you were asked to redesign.
 
 ## Pictures
 
-Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours. Without Codex, leave a marked place with the finished order in it and tell the user.
+Codex makes every picture: a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks and charts are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
 
 ## In a project
 

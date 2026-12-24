@@ -65,7 +65,9 @@ Bir projede kalıcı olması için:
 
 Düz Markdown ve örneklerden oluşur: kurulum yok, bağımlılık yok. Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir.
 
-Resimleri Codex yapar. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Makinede Codex yoksa Opus, içinde hazır sipariş olan işaretli bir yer bırakır. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
+**Senin zevkini de öğrenir.** Bütün turlarda tek kişi seçti, bu yüzden rehberin bir kısmı onun zevki. Senin beğendiğin ve beğenmediğin şeyler projenin `DESIGN.md` dosyasına kendi sözlerinle yazılır ve rehberin önüne geçer.
+
+**Resimleri Codex yapar.** Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Codex yoksa Opus senin fotoğraflarını ister ya da başka bir resim aracı kullanır. O da yoksa resimsiz de iyi duran bir sayfa kurar ve hazır siparişleri sana verir, istediğin araca yapıştırırsın. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
 
 ## İçinde ne var?
 

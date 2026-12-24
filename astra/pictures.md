@@ -4,6 +4,16 @@ Codex makes them. Choosing, ordering, judging and placing are yours, and they de
 
 `codex --version` tells you if it's installed. If the machine has its own image skill or script, use that. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
 
+**No Codex?** In this order:
+
+1. The user's own photographs. Look in the project, and ask.
+2. Another image tool on this machine. The orders below work anywhere.
+3. Neither: then the page has to be complete without pictures, and not look as if something were missing. **Let a working piece of the product take the picture's place**, large, and let it tell the same joke. For the football app that was the group chat itself: messages counted 10, 11, 12, 13, and the fourteenth place empty. "You have ten fingers. You need fourteen people." ([The opening](examples/same-brief/football-5-no-picture.webp), [the whole page](examples/same-brief/football-5-no-picture-whole-page.webp).) For a place it can be today's menu with its prices, or the next free dates. One strong colour does what the photograph would have done, and it can change with the story: pink while somebody is missing, green once the team is complete.
+
+   Write the orders anyway, one text file per picture with its size (`pictures/opening.txt`), and note in `DESIGN.md` where each would go. The user can paste them into any generator later.
+
+Never a gradient, a glow, a stock picture or a drawing of your own instead, and no empty frame with a note in it on a page that strangers see.
+
 ## Photograph or drawing?
 
 - **Photograph** for everything people eat, touch, buy or visit. With a dinner planner and with a coffee shop, the owner preferred the photographs to good drawings.
@@ -53,7 +63,7 @@ Repeat the camera, the light and the ground word for word, and change only the o
 
 **A dozen small portraits are one order:** a contact sheet of 5 × 4 squares that touch each other, "twenty unrelated snapshots people really use as their profile picture", each with its own place and light, and nobody who looks like a model. Then cut it apart. In one app two of the friends were a cat and an old car, and that made it believable.
 
-**The first picture and the last are one order.** Same place, same camera, one thing has changed: see [`landing-pages.md`](landing-pages.md).
+**The first picture and the last are one order.** Same place, same camera, one thing has changed: see [`landing-pages.md`](landing-pages.md). With the phone that makes four: the wide opening first, the other three with it as the reference.
 
 ## Judge
 
