@@ -83,6 +83,7 @@ Keep it if the flaw misleads nobody and the page can solve it. To change it, wri
 - **Measure the ground near the edges** and use that colour, not the one you asked for. If it isn't flat, fade the outer few percent with a `mask-image`.
 - **A flat ground is invisible and still covers things.** Give the text beside it a higher `z-index`, or mask the picture's edge. Look at the first letters of headings and names at four times the size.
 - **Text on a photo: check the widths in between.** A sentence that is free at 1920 and at 390 ran over somebody's arm at 1024, 1280 and 1440. Tie the height of the opening to its width, or move the crop, and look at each of them.
+- **The corners count too.** A cart button at the top right lay on the guest's fingers.
 - If text is hard to read, move it, crop differently or order another picture. Don't darken the photo with a gradient until it's gone.
 - `object-position` isn't "where the subject is". It is the left edge of the crop divided by the width that is cut off.
 - Tie the words to the picture when both have a place in it: "you" at one hand, "I" at the other, both tilted like the board between them. Nobody should have to tilt their head or search for the next word, and prices, hours and buttons stay straight.

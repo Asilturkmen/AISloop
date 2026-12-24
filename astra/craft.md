@@ -9,7 +9,7 @@ Two families: one with character for names and headings, one quiet for the inter
 | Use | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|
 | Headline of an opening | 70–130px, up to 175 in a narrow face | 500–700 | 0.94–1; up to 1.2 where tails and dots meet (Turkish ğ, ş, İ) | −0.03 to −0.045em |
-| Section heading on a page | 46–70px | 500 | 1.03 | −0.04em |
+| Section heading on a page | 46–70px | 500 | 1.03; in Turkish about 1.14 | −0.04em |
 | Page title in an app | 34–54px (21px in a dense tool) | 500–600 | 1.05 | −0.03em |
 | Section heading in an app | 17–18px | 650 | 1.3 | −0.012em |
 | Name or date in a card | 25–29px | 500 | 1.05 | −0.025em |
@@ -20,7 +20,7 @@ Two families: one with character for names and headings, one quiet for the inter
 - Use the weights in between: 440, 525, 590, 650. Most of an interface needs small steps.
 - A section heading is never smaller or paler than the rows below it.
 - `text-wrap:balance` for headings, `pretty` for paragraphs, then look. A last line with one word on it gets rewritten.
-- Figures that are compared: `tabular-nums`, right-aligned.
+- Figures that are compared: `tabular-nums`, right-aligned. Look at the 1: in some faces it then stands alone ("1 89").
 
 ## Colour
 

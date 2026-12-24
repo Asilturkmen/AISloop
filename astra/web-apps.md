@@ -13,7 +13,7 @@ Tools, lists, booking, ordering, dashboards. You usually make either a tidy admi
 ## The first screen
 
 - **The heading names the place, the day or the person,** in one to three words. A sentence with the news in it has to be read, and changes every hour.
-- **The answer to the person's sentence** stands below it: a figure, a badge, the first row. Open with the decision, not with the report. On the phone it's in the top third.
+- **The answer to the person's sentence** stands below it: a figure, a badge, the first row. Open with the decision, not with the report. On the phone it's in the top third. In a list the answer gets a column of its own, in the words they'll pass on: "Ready, can be collected", "Late, was promised for yesterday at 5".
 - **Two people with opposite questions get two first screens** from the same data. In a garage, whoever answers the telephone needs what's ready, and whoever repairs needs what isn't.
 - **One picture at most carries the screen**, inside something with an edge: a band behind the date, a ticket, a card. It's the ground of the answer, not an introduction before it. Three medium pictures compete. Many tools need only small ones in the rows, or none.
 - **Data uses ordinary parts:** numbered squares, dots in a week strip, a word with an icon. Nothing that needs a key.
