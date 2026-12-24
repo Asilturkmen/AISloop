@@ -50,7 +50,7 @@ And what it wouldn't touch: "the father searching under the cushion while his so
 
 ## 5. A second look, at pictures only
 
-With the five corrections in, Claude sent two screenshots through [`tools/codex.mjs`](../../../tools/codex.mjs). Eight remarks came back, and this was the first:
+With the five corrections in, Claude sent two screenshots to Codex. Eight remarks came back, and this was the first:
 
 > The screen is more worried about groceries than an overdue bill.
 

@@ -2,9 +2,26 @@
 
 ![İki yapay zekâ, tek kalem. Claude ve Codex site ve uygulamaları birlikte tasarlıyor. İki ucu açılmış eski bir kalem: yarısı kırmızı, üstünde Codex yazıyor; yarısı mavi, üstünde Claude yazıyor. Altında bitmiş üç tasarım duruyor.](assets/cover.tr.webp)
 
+## Kurulum
+
+Projenizde [Claude Code](https://claude.com/claude-code)'u açın, bunu kopyalayıp yapıştırın:
+
+```text
+AISloop'u bu projeye kur:
+https://github.com/Asilturkmen/AISloop
+Depoyu indir, SETUP.md'yi izle.
+Codex'i chatgpt.com/codex'ten kur.
+```
+
+Gerisini Claude yapar, siz yalnız ChatGPT'ye girersiniz. Sonra ne istediğinizi söyleyin: **"Randevu sayfasını tasarla."**
+
+<sub>İkisi için de ücretli plan gerekir: Claude (Pro ya da üstü) ve ChatGPT (Plus ya da üstü).</sub>
+
+## Ne yapar?
+
 **AISloop, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
 
-[Kullanımı](#kullanımı) · [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md) · Yapan: [Asil Türkmen](https://asilturkmen.com)
+[Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md) · Yapan: [Asil Türkmen](https://asilturkmen.com)
 
 ## Bu hâlden bu hâle
 
@@ -35,35 +52,15 @@ Claude işe başlamadan önce Astra'nın ona öğrettiklerini okur. Astra'yı tu
 
 Dokuzunu da bu rehberle Claude tasarladı, fotoğrafları Codex çekti.
 
-## Kullanımı
-
-[Claude Code](https://claude.com/claude-code), [Codex CLI](https://github.com/openai/codex) (ikisinde de oturum açık) ve Node.js gerekiyor. Sonra projenizde şunu söyleyin:
-
-```
-Rezervasyon sayfasını tasarla. AISloop'u kullan: https://github.com/Asilturkmen/AISloop
-```
-
-Bu kadar. Claude repoyu projenizin yanına indirir, gereken sayfaları okur, fotoğraf ya da ikinci bir göz gerektiğinde Codex'i kendisi çağırır.
-
-**Projedeki her tasarım işinde kullanılsın isterseniz** `CLAUDE.md` dosyasına gerçek yoluyla tek satır ekleyin:
-
-```
-Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.
-```
-
-**Bağlantının kendisi** küçük, tek bir dosya; başka bir şey kurmak gerekmiyor. Claude onu kendisi çalıştırır, isterseniz siz de kullanabilirsiniz:
-
-```
-node tools/codex.mjs check
-node tools/codex.mjs picture acilis.png siparis.txt
-node tools/codex.mjs look ekran.png telefon.png
-```
-
 ## Sorular
 
 ### Hem Claude hem Codex şart mı?
 
 Yukarıdaki gibi sayfalar için evet. Neredeyse hepsi bir fotoğrafla ayakta duruyor ve Claude fotoğraf üretemiyor. Yalnız Claude'unuz varsa rehber yine işler: Claude sizin fotoğraflarınızı ister ya da başka bir görsel aracını kullanır. İkisi de yoksa resimsiz de tamam duran bir sayfa kurar, hazır siparişleri size bırakır. En zayıf yol bu. İki kez denedik, ikisi de beğenilmedi.
+
+### Kurulum bilgisayarımda neyi değiştiriyor?
+
+AISloop'u projenize, `.claude/skills/aisloop` klasörüne koyar ve git'inize karıştırmaz. Codex CLI yoksa onu da kurar. Yalnız bu projede çalışır. Güncellemek için mesajı yeniden yapıştırın, kaldırmak için klasörü silin.
 
 ### Maliyeti ne?
 
@@ -100,7 +97,7 @@ Her tasarım bir kez yapıldı ve tek kişi seçti. Bunları ölçüm değil, ö
 | | |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Claude'un başladığı yer |
-| [`tools/codex.mjs`](tools/codex.mjs) | Codex bağlantısı |
+| [`SETUP.md`](SETUP.md) | Mesajı yapıştırınca Claude'un yaptıkları |
 | [`astra/README.md`](astra/README.md) | Yöntem |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İnsanların içinde çalıştığı ekranlar ve birini kazanan sayfalar |
 | [`pictures`](astra/pictures.md) · [`craft`](astra/craft.md) · [`looking`](astra/looking.md) | Resim nasıl sipariş edilir ve seçilir; yazı, renk, yüzey ve sözler; insan kendi ekranına nasıl bakar |

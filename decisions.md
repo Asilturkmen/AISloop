@@ -144,10 +144,24 @@ The owner's decision, and it changes D-040. Nearly every design they liked lives
 New for this:
 
 - **The front page.** The pencil with both names comes first, like the opening of a site. Then two old panels beside what became of them, then how the two work together, and only after that how to use it.
-- **[`tools/codex.mjs`](tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
+- **[`tools/codex.mjs`](https://github.com/Asilturkmen/AISloop/blob/c340edd/tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
 - **[One job from start to end](astra/examples/together/).** Claude found the fault in Codex's photograph, Codex the fault in Claude's app. The app had passed all of its own checks while a point turned 1.250,50 into 1,25. So the rule in [`looking.md`](astra/looking.md) got firmer: let the other one use the thing if you can. Looking finds what weighs too much, using finds what is wrong.
 
 **D-042 · 2026-12-24 · The licence: use it freely, and name the author.**
 The owner's decision, it replaces the licence in D-002. Everybody may use, change and share AISloop, but has to name Asil Türkmen as the author and link to asilturkmen.com. MIT asks only that its notice stays in the copies. CC BY 4.0 asks for the name and the link whenever the material or a changed version is shared, and people know it. One licence for everything, the small programs too, so that nobody has to look up which part follows which rule. Copies taken while it was under MIT stay under MIT.
 
 The licence covers AISloop itself, not what somebody designs with it. On those pages a credit is welcome and not required.
+
+**D-043 · 2026-12-24 · One message sets it up.**
+Most people don't have Codex on their computer, and the README asked them for three installations and a line with a path. The owner's decision: one message to copy, right under the cover, and Claude does the rest. The person only signs in to ChatGPT. It has to stay extremely simple, so the README holds the message and nothing else, and the details are in [`SETUP.md`](SETUP.md), which Claude reads.
+
+- **It goes into the person's project,** into `.claude/skills/aisloop`, and stays out of their git. Claude Code finds it there by itself. In three new sessions "Design the booking page", without the name AISloop, was enough each time. Other projects aren't affected, as before.
+- **The message names where Codex comes from.** Claude Code now starts in auto mode, and auto mode doesn't run an installer from the internet unless the user's own words name its source. "Read this page and install it" can fail there.
+- **`tools/codex.mjs` is gone, and Node.js with it.** Claude calls `codex exec` directly. Codex answers with the path of the picture and doesn't have to write a file itself, which has been reported to fail on Windows ([openai/codex#34958](https://github.com/openai/codex/issues/34958)). A look asks for high effort, because a new Codex starts at low and all our rounds ran at the highest.
+- **The setup ends with a picture,** a pencil with a red and a blue end. Only that proves the sign-in, the plan and the pictures together.
+
+Astra read the draft and found the worst mistake in it: in a folder that was unpacked from the archive, `git pull` would have worked on the person's own project. It also got the message down to four short lines that fit on a phone.
+
+Tested on a Mac in separate sessions: with Codex, and in a home folder without it, with OpenAI's real installer up to the sign-in page. Not tested yet: Windows, and a sign-in by somebody who has never used Codex.
+
+The middle picture on the cover is now the cat in front of the blue shutter, the owner's choice.

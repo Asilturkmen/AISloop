@@ -1,0 +1,8 @@
+---
+name: aisloop
+description: Designs and redesigns pages, screens, apps and landing pages in this project together with Codex, which takes the photographs and looks at the finished screens. Use it for every design job in this project, also when the user doesn't mention it.
+---
+
+AISloop is set up in this project. Read [`AGENTS.md`](AGENTS.md) in this folder (`${CLAUDE_SKILL_DIR}`) and design the way it says. The paths in the guide start from here.
+
+To update, repair or remove AISloop, follow [`SETUP.md`](SETUP.md).

@@ -1,0 +1,5 @@
+Use your built-in image generation tool, not a script and not an API.
+
+Photorealistic photograph, landscape, 3:2. An old wooden pencil, sharpened at both ends, has just been put down on a sheet of cream paper on a worn oak kitchen table. The left half is painted red and has a red lead, the right half is painted blue and has a blue lead. Above it, a red line drawn from the left and a blue line drawn from the right almost meet in the middle of the sheet. Two curls of shavings and a faint ring from a tea glass on the oak. The camera is held by somebody leaning over the table. Light from a kitchen window on the left, twenty past nine on a cloudy morning, one soft shadow. Paint chipped in two places. No hands, no other objects.
+
+One picture. No lettering, logo or watermark unless the order asks for it. Don't copy or move it. Answer with nothing but the full path of the finished PNG.

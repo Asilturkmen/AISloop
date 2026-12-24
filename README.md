@@ -2,9 +2,26 @@
 
 ![Two AIs, one pencil. Claude and Codex design web pages and apps together. An old pencil, sharpened at both ends, one half red and marked Codex, one half blue and marked Claude, lies across three finished designs.](assets/cover.webp)
 
+## Set it up
+
+Open [Claude Code](https://claude.com/claude-code) in your project, copy this and paste it:
+
+```text
+Set up AISloop in this project:
+https://github.com/Asilturkmen/AISloop
+Download it and follow its SETUP.md.
+Install Codex from chatgpt.com/codex.
+```
+
+Claude does the rest. You only sign in to ChatGPT. Then say what you want: **"Design the booking page."**
+
+<sub>You need a paid plan for each: Claude (Pro or higher) and ChatGPT (Plus or higher).</sub>
+
+## What it does
+
 **AISloop connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Claude has the idea, writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
 
-[Use it](#use-it) · [How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md) · Made by [Asil Türkmen](https://asilturkmen.com)
+[How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md) · Made by [Asil Türkmen](https://asilturkmen.com)
 
 ## From this to this
 
@@ -37,35 +54,15 @@ Claude designed all nine with this guide, and Codex took the photographs. The pa
 
 <sub>"Who's opening tomorrow?" · "Any slippers?" · "The tea man's in goal again." · "Dipping your bread is nothing to be ashamed of." · "Our coffee rests for three days." · "Will we make it to the end of the month?" · "I'd only gone out for bread." · "Whoever comes last gets rice." · "We're one short."</sub>
 
-## Use it
-
-You need [Claude Code](https://claude.com/claude-code), the [Codex CLI](https://github.com/openai/codex) (both signed in) and Node.js. Then say in your project:
-
-```
-Design the booking page. Use AISloop: https://github.com/Asilturkmen/AISloop
-```
-
-That's enough. Claude clones it beside your project, reads the pages it needs, and calls Codex when it wants a photograph or a second pair of eyes.
-
-**For every design job in a project,** add one line to its `CLAUDE.md`, with the real path:
-
-```
-Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.
-```
-
-**The connection itself** is one small file without dependencies. Claude runs it for you, and you can use it too:
-
-```
-node tools/codex.mjs check
-node tools/codex.mjs picture opening.png order.txt
-node tools/codex.mjs look screen.png phone.png
-```
-
 ## Questions
 
 ### Do I need both Claude and Codex?
 
 For pages like the ones above, yes. Nearly all of them live from a photograph, and Claude can't take one. With Claude alone the guide still works: Claude asks for your own photographs, or uses another image tool. If there is neither, it builds a page that is complete without pictures and leaves you the finished orders. That is the weakest way. We tried it twice, and neither page was liked.
+
+### What does the setup change on my computer?
+
+It puts AISloop into your project, in `.claude/skills/aisloop`, and keeps it out of your git. If you don't have the Codex CLI, it installs that too. It works only in this project. To update, paste the message again. To remove it, delete the folder.
 
 ### What does it cost?
 
@@ -102,7 +99,7 @@ Each design was made once and judged by one person, so read them as examples and
 | | |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Where Claude starts |
-| [`tools/codex.mjs`](tools/codex.mjs) | The connection to Codex |
+| [`SETUP.md`](SETUP.md) | What Claude does when you paste the message |
 | [`astra/README.md`](astra/README.md) | The method |
 | [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | Screens people work in, and pages that win someone over |
 | [`pictures`](astra/pictures.md) · [`craft`](astra/craft.md) · [`looking`](astra/looking.md) | How to order and judge a picture; type, colour, surfaces and words; how to look at your own screen |

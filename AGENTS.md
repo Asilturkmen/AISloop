@@ -20,23 +20,27 @@ A brief, a brand, an existing design system or a clear wish from the user comes 
 
 ## Working with Codex
 
+You call Codex yourself, whenever you want a photograph or a second pair of eyes. Both calls only read, and the answer comes back in the terminal. Give each of them five minutes.
+
 ```
-node <path to AISloop>/tools/codex.mjs check
-node <path to AISloop>/tools/codex.mjs picture pictures/opening.png order.txt [reference.png …]
-node <path to AISloop>/tools/codex.mjs look [question.txt] screen.png [phone.png …]
+# A picture. The answer is the path of the PNG: copy it to where the page needs it.
+codex exec --sandbox read-only --skip-git-repo-check < order.txt
+
+# A look at your finished screens.
+codex exec --sandbox read-only --skip-git-repo-check --effort high -i screen.png phone.png < question.txt
 ```
 
-`check` says whether Codex is installed and signed in. It runs on the user's own plan, and orders, references and screens go to OpenAI: never send real people's data or somebody's private screens. One job from start to end, with both orders and what Astra found: [`astra/examples/together/`](astra/examples/together/).
+How to write the order is in [`astra/pictures.md`](astra/pictures.md), the question in [`astra/looking.md`](astra/looking.md). PowerShell has no `<`: there, put the whole line into `cmd /c "…"`. If `codex` isn't found, it may only be new here: try `~/.local/bin/codex`, on Windows `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe`. If it's missing or nobody is signed in, offer to set it up ([`SETUP.md`](SETUP.md), step 3), and work without it if the user would rather not.
+
+It runs on the user's own plan, and orders, references and screens go to OpenAI: never send real people's data or somebody's private screens. One job from start to end, with both orders and what Astra found: [`astra/examples/together/`](astra/examples/together/).
 
 **Codex makes every picture:** a photo, an illustration, a character, a scene. You write the order, judge the result and place it. Never draw one yourself, in SVG or otherwise. Icons, simple marks, charts and things made of type (a sign, a ticket, a receipt) are yours. Without Codex, see "No Codex?" in [`astra/pictures.md`](astra/pictures.md).
 
 ## In a project
 
-1. Put this repository in the project as a folder or a submodule, or use the path or link the user gave you.
-2. Add one line to the project's agent instructions (`CLAUDE.md`, `AGENTS.md` or similar), with the real path: `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
+1. The user wants AISloop in the project: [`SETUP.md`](SETUP.md). It then lives in `.claude/skills/aisloop`, and Claude Code finds it by itself for every design job.
+2. You only got the GitHub link and a job: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 3. Keep the project's design decisions in a `DESIGN.md`, from [`astra/DESIGN-template.md`](astra/DESIGN-template.md). The next screen starts from that file.
-
-If you only have the GitHub link: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 
 **Credit.** AISloop is under [CC BY 4.0](LICENSE). If you copy it or a part of it into something that will be shared, keep `LICENSE` with it and add this line where people see it: `<a href="https://github.com/Asilturkmen/AISloop">AISloop</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0`. The link to asilturkmen.com is the one that must not be missing. What you design with it belongs to the user.
 
