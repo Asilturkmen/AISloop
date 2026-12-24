@@ -8,13 +8,13 @@ Write the order into a text file, `pictures/opening.txt`, and send it:
 codex exec --sandbox read-only --skip-git-repo-check < pictures/opening.txt
 ```
 
-It takes one to three minutes, so give the command five, and two at the same time are fine. The answer is the path of the finished PNG. Copy it to `pictures/opening.png` and open it. Reference pictures go along with `-i first.png second.png`. The first and the last line of the file are always the same, [`first-picture.txt`](../first-picture.txt) is a whole one:
+It takes one to three minutes, so give the command five, and two at the same time are fine. Without the last line Codex may take the same photograph four times over, on the user's plan. The answer is the path of the finished PNG. Copy it to `pictures/opening.png` and open it. Reference pictures go along with `-i first.png second.png`. The first and the last line of the file are always the same, [`first-picture.txt`](../first-picture.txt) is a whole one:
 
 > Use your built-in image generation tool, not a script and not an API.
 >
 > […]
 >
-> One picture. No lettering, logo or watermark unless the order asks for it. Don't copy or move it. Answer with nothing but the full path of the finished PNG.
+> Make exactly one picture and leave the judging to me. No lettering, logo or watermark unless the order asks for it. Don't copy or move it. Answer with nothing but the full path of the finished PNG.
 
 If the machine has its own image skill or script, you can use that instead. If Codex answers "usage limit", it also names a time: build everything else first and order then. Pictures and references go to OpenAI, so never send real people's data or somebody's private screens. In a real product, generated people, dishes and rooms stand in for real photographs until launch. Say so.
 
