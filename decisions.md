@@ -146,3 +146,8 @@ New for this:
 - **The front page.** The pencil with both names comes first, like the opening of a site. Then two old panels beside what became of them, then how the two work together, and only after that how to use it.
 - **[`tools/codex.mjs`](tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
 - **[One job from start to end](astra/examples/together/).** Claude found the fault in Codex's photograph, Codex the fault in Claude's app. The app had passed all of its own checks while a point turned 1.250,50 into 1,25. So the rule in [`looking.md`](astra/looking.md) got firmer: let the other one use the thing if you can. Looking finds what weighs too much, using finds what is wrong.
+
+**D-042 · 2026-12-24 · The licence: use it freely, and name the author.**
+The owner's decision, it replaces the licence in D-002. Everybody may use, change and share AISloop, but has to name Asil Türkmen as the author and link to asilturkmen.com. MIT asks only that its notice stays in the copies. CC BY 4.0 asks for the name and the link whenever the material or a changed version is shared, and people know it. One licence for everything, the small programs too, so that nobody has to look up which part follows which rule. Copies taken while it was under MIT stay under MIT.
+
+The licence covers AISloop itself, not what somebody designs with it. On those pages a credit is welcome and not required.

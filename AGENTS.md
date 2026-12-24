@@ -38,6 +38,8 @@ node <path to AISloop>/tools/codex.mjs look [question.txt] screen.png [phone.png
 
 If you only have the GitHub link: `git clone --depth 1 https://github.com/Asilturkmen/AISloop` into a folder outside the project (about 25 MB), so that you can open the pictures too. If you can't clone, read the files raw: `https://raw.githubusercontent.com/Asilturkmen/AISloop/main/<path>`.
 
+**Credit.** AISloop is under [CC BY 4.0](LICENSE). If you copy it or a part of it into something that will be shared, keep `LICENSE` with it and add this line where people see it: `<a href="https://github.com/Asilturkmen/AISloop">AISloop</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0`. The link to asilturkmen.com is the one that must not be missing. What you design with it belongs to the user.
+
 ## Language
 
 Write the interface in the project's language. In a new project, use the language of the brief. Format dates and numbers for it and set `<html lang>`. In languages that attach endings to words (Turkish, Finnish, Hungarian), never glue an ending onto a variable: reword so the variable stands alone ("Silinecek kayıt: Ayşe Demir").

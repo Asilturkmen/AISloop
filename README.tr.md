@@ -118,4 +118,12 @@ Bağımsız bir projedir; Anthropic ve OpenAI ile bir bağı yoktur, onlar taraf
 
 ## Lisans
 
-[MIT](LICENSE). `astra/examples/` içindeki yazı tipleri kendi lisansıyla gelir (SIL Open Font License), lisansları yanlarında.
+© 2026 [Asil Türkmen](https://asilturkmen.com). AISloop'u [CC BY 4.0](LICENSE) ile özgürce kullanabilir, değiştirebilir ve paylaşabilirsiniz, ticari işlerde de. Tek bir şartı var: **AISloop'u ya da bir parçasını paylaşan, sahibi olarak Asil Türkmen'in adını yazar ve [asilturkmen.com](https://asilturkmen.com) adresine link verir.** Rehber, örnekler, resimler ve programlar buna dahildir, değiştirilmiş hâlleri de. Şu satır yeter:
+
+```html
+<a href="https://github.com/Asilturkmen/AISloop">AISloop</a>, <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
+```
+
+Bir şeyi değiştirdiyseniz onu da belirtin. AISloop'la tasarladığınız sayfalar ve uygulamalar sizindir. Oraya da aynı linklerle küçük bir "AISloop ile tasarlandı" koyarsanız seviniriz.
+
+`astra/examples/` içindeki yazı tipleri kendi lisansıyla gelir (SIL Open Font License), lisansları yanlarında.

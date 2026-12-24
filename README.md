@@ -118,4 +118,12 @@ An independent project, not affiliated with or endorsed by Anthropic or OpenAI. 
 
 ## License
 
-[MIT](LICENSE). The fonts inside `astra/examples/` keep their own licence (SIL Open Font License), included next to them.
+© 2026 [Asil Türkmen](https://asilturkmen.com). AISloop is free to use, change and share under [CC BY 4.0](LICENSE), in commercial work too, on one condition: **whoever shares it, or a part of it, names Asil Türkmen as the author and links to [asilturkmen.com](https://asilturkmen.com).** That covers the guide, the examples, the pictures and the programs, changed or not. This line is enough:
+
+```html
+<a href="https://github.com/Asilturkmen/AISloop">AISloop</a> by <a href="https://asilturkmen.com">Asil Türkmen</a>, CC BY 4.0
+```
+
+If you changed something, say so. The pages and apps you design with AISloop are yours. A small "Designed with AISloop" with the same links is welcome there.
+
+The fonts inside `astra/examples/` keep their own licence (SIL Open Font License), included next to them.
