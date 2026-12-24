@@ -61,6 +61,8 @@ An island hotel at sunset, symmetrical, every window lit, every plant in bloom, 
 
 Repeat the camera, the light and the ground word for word, and change only the object. For dishes or goods, order "one completely plain colour, #DDE4C6, no grain, no gradient, no vignette, no horizon", measure what came (±1 per channel is flat), and give the page the measured colour. The picture then needs no box and no fade.
 
+**The same object on a white ground and on a blue one:** order it on flat mid grey, #8C93A0, and cut it out. On a Mac `swift tools/cutout.swift sheet.png out 3x2 van,suv,pickup,…` does that in seconds, elsewhere `rembg`. Its shadow comes from CSS. Order one for "unknown" as well: a garage's six toy cars had one under a cloth.
+
 **A dozen small portraits are one order:** a contact sheet of 5 × 4 squares that touch each other, "twenty unrelated snapshots people really use as their profile picture", each with its own place and light, and nobody who looks like a model. Then cut it apart. In one app two of the friends were a cat and an old car, and that made it believable.
 
 **The first picture and the last are one order.** Same place, same camera, one thing has changed: see [`landing-pages.md`](landing-pages.md). With the phone that makes four: the wide opening first, the other three with it as the reference.

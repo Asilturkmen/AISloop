@@ -14,6 +14,7 @@ Tools, lists, booking, ordering, dashboards. You usually make either a tidy admi
 
 - **The heading names the place, the day or the person,** in one to three words. A sentence with the news in it has to be read, and changes every hour.
 - **The answer to the person's sentence** stands below it: a figure, a badge, the first row. Open with the decision, not with the report. On the phone it's in the top third.
+- **Two people with opposite questions get two first screens** from the same data. In a garage, whoever answers the telephone needs what's ready, and whoever repairs needs what isn't.
 - **One picture at most carries the screen**, inside something with an edge: a band behind the date, a ticket, a card. It's the ground of the answer, not an introduction before it. Three medium pictures compete. Many tools need only small ones in the rows, or none.
 - **Data uses ordinary parts:** numbered squares, dots in a week strip, a word with an icon. Nothing that needs a key.
 - **Small things carry the colour:** initials in pale tints, an icon beside each menu item, a tile per kind of job. Large areas stay calm. Grey text between hairlines isn't quiet, it's bare.
@@ -23,7 +24,7 @@ Tools, lists, booking, ordering, dashboards. You usually make either a tidy admi
 
 Four booking screens for one small hotel. The plainest was "the most successful": dates, rooms, stay, each with its name as a heading, "6 free" under every day, a photo and a price in every row. A calendar made of tiny houses with lit windows had to be learnt, and contradicted itself. ([The finished one](examples/same-brief/hotel-1-booking.webp).)
 
-- One light tint means "you can choose this" everywhere. The strongest colour means "yours". A word repeats what the colour says.
+- One light tint means "you can choose this" everywhere. The strongest colour means "yours". A word repeats what the colour says. If the brand has only one colour, decide what it says when it's filled ("ready", and the button that leads there), and let the selection be ink or a tint.
 - What can't be chosen says why: "12 to 13 July taken", "Sold out today".
 - Leave out what doesn't help this person choose. Asked what it had left out on purpose, Astra said: which rooms are free on which day.
 - Once they've chosen, the product's own world may answer: in a small picture of the hotel at night, one window lights up.
@@ -32,7 +33,7 @@ Four booking screens for one small hotel. The plainest was "the most successful"
 
 **Compare or find?** Decide which one these rows are for. To compare: an icon and a word in its colour, always at the same place. To find: the one that has to be found keeps a ground, and the others lose theirs. **First take away what competes, then see how little the important one needs.**
 
-- Most urgent first, with the reason in the row: "55 min late".
+- Most urgent first, with the reason in the row: "55 min late". A list of the latest hides the oldest, and the oldest is what's late.
 - The one-tap action is in the row, and it can be undone.
 - A button names the act ("Record arrival"), so that it doesn't sound like a status ("Expected").
 - One state, one word, one colour, on every screen.
@@ -51,7 +52,7 @@ A centred column with empty sides looks like a mistake. At 1920 × 930 the extra
 | When | Do |
 |---|---|
 | Somebody will say this number or act on it | Large, with its unit, next to what it's about |
-| The difference between a few values matters | Bars on one scale. If one dwarfs the others (rent beside medicine), compare each with its own plan or its own last month |
+| The difference between a few values matters | Bars on one scale, no pie. For two months: two bars side by side, or one that grows left or right from a middle line (less, more). If one dwarfs the others (rent beside medicine), compare each with its own plan or its own last month |
 | It matters when something changed | A time chart with that moment marked, and only time on its axis |
 | It's an estimate | Say so beside it, and what it rests on |
 | It changes no decision | Take it off the first screen |
@@ -68,7 +69,7 @@ The same person, one hand, the same few jobs. From four apps for one brief, whic
 - **A bar at the bottom** for three or four sections that people go back and forth between: icon and name together, about 72px high plus the phone's safe area, the selected one marked by a line or a ground. A number on a tab only if this screen doesn't already say it, and never a zero.
 - **One fact changes in place** (paid, not paid). **Choosing among several** opens a sheet from the bottom. **Comparing two things** gets a screen of its own. If the next step is obvious, offer it at once: "Burak can't come. Onur is next. [Add]"
 - **The gap stays where it arose**, and what fits is offered beside it. The missing goalkeeper leaves an empty goal, and the first suggestion is a goalkeeper.
-- **"Undo" gets a place where nothing is tapped on this screen**, for about 7 seconds. In both apps by Opus it lay on the next button: somebody tapped "Add" for the next player, hit "Undo", and the one who had just dropped out was back. The top edge is good above a list, and wrong where the buttons are at the top. So do two actions in a row, quickly, on every screen.
+- **"Undo" gets a place where nothing is tapped on this screen**, for about 7 seconds. In both apps by Opus it lay on the next button: somebody tapped "Add" for the next player, hit "Undo", and the one who had just dropped out was back. The best place is the row itself: "I've paid" turns into "Paid · Undo" where it stood. Otherwise the top edge, above a list, and not where the buttons are at the top. So do two actions in a row, quickly, on every screen.
 - **What looks as if it could be tapped can be tapped.** In one app fourteen faces did nothing, and the button was further down in a list.
 - **Money belongs to a person.** Whoever drops out after paying stands in the list of refunds.
 - **Measure the brand in rows.** A header picture of 117px costs two players. It may stay where it's also the content, like the pitch the team stands on. While somebody collects money, one line with the day and the hour is enough.
@@ -87,7 +88,7 @@ A guest who orders, books or pays has never seen this screen, has one thumb free
 
 ## Data and states
 
-Write the data first, as a small world that agrees with itself, with believable names and the difficult cases: the longest name, two bookings, a missing field. State the current time and calculate from it. Totals, lists and details match after every action. Draw only what the data knows. Native date fields follow the browser and not the page: show the date in the page's own format. If two people or two devices use it, records in one browser are the biggest hole: say so on the screen, and offer a file that carries them over.
+Write the data first, as a small world that agrees with itself, with believable names and the difficult cases: the longest name, two bookings, a missing field. State the current time and calculate from it. Totals, lists and details match after every action. Then try it with three times as many records. Draw only what the data knows. Native date fields follow the browser and not the page: show the date in the page's own format. If two people or two devices use it, records in one browser are the biggest hole: say so on the screen, and offer a file that carries them over.
 
 Design these as real screens: half way through the day, one thing wrong, just done, full, empty the first time (the object, one sentence, one button), nothing found, finished, didn't work (what was kept, try again).
 
@@ -97,4 +98,4 @@ Someone who uses it all day gets 14px text, rows of about 50px and at least eigh
 
 ## Redesigning what exists
 
-Write down what must survive before you touch anything: the name, the colour, addresses, stored data, every function. Test each function in the old version and then in yours, with the same script. Look at what the old screen knew. Keep what people's hands know, and change what makes them search.
+Write down what must survive before you touch anything: the name, the colour, addresses, stored data, every function. Test each function in the old version and then in yours, with the same script, and open the old version's records in yours and yours in the old one. Look at what the old screen knew. Keep what people's hands know, and change what makes them search. Three designers redesigned one garage's panel separately, and all three began by taking the colour off the four number cards.
