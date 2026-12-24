@@ -223,3 +223,22 @@ Two fresh Opus runs, SVG only, no image generation, about four minutes each. (An
 | ![A green drill with a face hitchhikes with a packed case](drill-2-opus-guided.svg) | **Opus with the recipe.** The drill hitchhikes home, with a packed case and a spider on its bit. |
 
 Look for: how many things compete at full strength, whether you need a legend, and what you'd remember tomorrow.
+
+## A family's budget
+
+"Will we make it to the end of the month?" and "Where did the money go?" A home page, and a screen full of figures for four people: looked at together on a laptop, filled in at the supermarket. Two new Opus sessions with nothing but the guide, two designs by Astra, names hidden. The owner chose all four, and named the best opening and the best interface.
+
+| | |
+|---|---|
+| ![A father on his knees with his arm inside a green corduroy sofa, his son in pyjamas holding the torch](budget-2-opus-sofa.webp) | **Opus. The best opening.** "Will we make it to the end of the month?" The brief's own question, and a moment for two. ([Whole page](budget-2-opus-sofa-whole-page.webp): at the end the father sleeps on the sofa, "We did. The other sock turned up too.") |
+| ![A beagle puppy with a long till receipt in its mouth](budget-4-astra-dog.webp) | **Astra.** "Who's got the receipt?" |
+| ![A man in a lift with toilet paper, shopping bags and a beach umbrella](budget-1-opus-bread.webp) | **Opus.** "I only went out for bread." |
+| ![A boy with paper 3D glasses and popcorn in a cinema seat](budget-3-astra-cinema.webp) | **Astra.** "Shall we get four tickets?" |
+
+Inside, the choice went the other way:
+
+| | |
+|---|---|
+| ![Three columns with much room: the forecast with the puppy, eight categories in two bars each, three payments, three expenses](budget-4-astra-dog-app.webp) | **Astra. "The most beautiful interface."** 173 words and 43 figures. How the forecast is calculated is behind a link, the other months behind a menu, and only the supermarket has a remark, because only there something is wrong. |
+| ![The same three columns, twice as full: six months, ten categories with a remark each, a slider, six payments](budget-2-opus-sofa-app.webp) | **Opus.** 366 words and 98 figures in the same window. Everything on it is true and useful, and that's the trouble. |
+

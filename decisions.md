@@ -107,8 +107,20 @@ Also changed after two sessions on a household budget: the rule for the object's
 **D-036 · 2026-12-24 · Opus without the guide competes again.**
 In the last two rounds the owner chose everything, so the rounds no longer said whether the guide matters. From now on one entry comes from a session without it: the same brief, the same tools, the same limits, only the guide is missing. The owner learns which one it was after choosing.
 
-The first three briefs: a garage's panel, a service that watches web shops, and the settings page of a React app with its own design system. The first two are being judged, and what they showed is written down after the choice. In the third both sessions kept to the system, and the pages came out nearly the same. We say so in the README.
+The first three briefs. *A garage's panel:* being judged, the result follows after the choice. *A service that watches web shops, in English, no image tool:* the owner liked neither design. Without the guide the shop's night was a round dial with three rings, and a session with another model had the very same idea. With it, the service strolled through a shop full of enamel signs. We had expected that one to be chosen. Neither had a photograph, so pages without pictures now stand in the guide as the last way out. *The settings page of a React app with its own design system:* both sessions kept to the system, and the pages came out nearly the same. We say so in the README.
 
 What it costs: 23 to 56% more tokens, and between two minutes less and five minutes more.
 
 Also new: a short way through the guide for one more screen in an existing system, a section on settings, and `tools/cutout.swift`. A session that got nothing but the link cloned the repository, read the right pages and opened the nine pictures in half a minute, so the README now says that a link is enough.
+
+**D-037 · 2026-12-24 · Half as much.**
+A family's budget, four designs, names hidden: two by new Opus sessions with nothing but this guide, two by Astra. The owner chose all four and for the first time said what was best where: the opening of one by Opus, and the interface of one by Astra, "the most beautiful". We had guessed neither.
+
+Counted on the first screen at 1920 × 930:
+
+| | Words | Pieces of text with a figure | Text under 14px | Median size |
+|---|---|---|---|---|
+| Opus, two apps | 350 and 366 | 98 and 98 | 32% and 26% | 14 and 15.5px |
+| Astra, two apps | 181 and 173 | 47 and 43 | 3% and 3% | 17 and 17px |
+
+Astra shows half as much, larger, and keeps the rest one tap away. That's now a rule in `web-apps.md`. From the next round on we ask for the best opening and the best interface separately.
