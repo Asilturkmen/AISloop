@@ -2,6 +2,8 @@
 
 Real jobs by Astra (GPT-6.3 in Codex), made for this repo from a short client-style brief and nothing else. Nobody gave it a style. All products, names and data are invented.
 
+**How the two work together:** [`together/`](together/) is one job from the first idea to the last correction, with the orders, the remarks and the finished app.
+
 **Start with [`same-brief/`](same-brief/)**: one brief done by Opus alone, by Opus with this guide, and by Astra.
 
 **Look at the pictures first.** Open the shots named below as images, large. Then read the log beside them. Code last.

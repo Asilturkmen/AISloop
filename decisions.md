@@ -137,3 +137,12 @@ That makes four of five rounds in which Opus with only this guide was among the 
 The owner's decision: most people don't have both Claude and Codex. This repository teaches Astra's way to Opus, so that somebody who has only Opus gets excellent designs in any project they put it into. Astra is the teacher and isn't needed when the guide is used.
 
 What can be taught is taught: the idea, the layout, the calm, the words. What can't be taught is taking photographs. Where those come from without an image tool is open, and it's the next question to solve. From now on the guide is tested without one.
+
+**D-041 · 2026-12-24 · Two AIs, one pencil: the repository connects Claude and Codex.**
+The owner's decision, and it changes D-040. Nearly every design they liked lives from a photograph by Codex, so a promise made to people who have only Claude couldn't be kept. The repository now says what it is: it connects the two, takes what each one does best, and lets them design web apps and websites together. With Claude alone the guide still works, and the README says plainly what is missing then.
+
+New for this:
+
+- **The front page.** The pencil with both names comes first, like the opening of a site. Then two old panels beside what became of them, then how the two work together, and only after that how to use it.
+- **[`tools/codex.mjs`](tools/codex.mjs), the connection itself.** One file without dependencies: a photograph from an order, a look at finished screens. Tested on a Mac with real jobs. The Windows part is written and untested.
+- **[One job from start to end](astra/examples/together/).** Claude found the fault in Codex's photograph, Codex the fault in Claude's app. The app had passed all of its own checks while a point turned 1.250,50 into 1,25. So the rule in [`looking.md`](astra/looking.md) got firmer: let the other one use the thing if you can. Looking finds what weighs too much, using finds what is wrong.

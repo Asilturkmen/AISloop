@@ -23,7 +23,9 @@ function degis(is,mesaj){const once=kopya(V);is(V);const ok=yaz();ciz();if(mesaj
 let hz;function haber(m,geri){const h=$('#haber');clearTimeout(hz);h.innerHTML=`<div><span>${kac(m)}</span>${geri?'<button type="button" class="geri">Geri al</button>':''}</div>`;h.className='acik';
  if(geri)$('.geri',h).onclick=()=>{geri();haber('Geri alındı.')};hz=setTimeout(()=>h.className='',geri?7000:4500)}
 
-const kareIk=k=>`<span class="kare ${k=='gelir'?'yesil':KALEM[k].renk}">${ikon(k)}</span>`;
+// Faturanın simgesi adından bulunur: su damla, gaz alev; tanınmayan şimşek kalır.
+const faturaIk=ad=>{ad=kucuk(ad);return/^su( |$)/.test(ad)?'su':/gaz/.test(ad)?'gaz':/internet/.test(ad)?'net':/telefon/.test(ad)?'tel':'fatura'};
+const kareIk=(k,ad='')=>`<span class="kare ${k=='gelir'?'yesil':KALEM[k].renk}">${ikon(k=='fatura'?faturaIk(ad):k)}</span>`;
 const basHarf=k=>`<span class="harf ${k}" title="${kac(V.kisiler[k])}"><span aria-hidden="true">${kac((V.kisiler[k]||'?')[0].toLocaleUpperCase('tr'))}</span><span class="gizli">${kac(V.kisiler[k])}</span></span>`;
 const veriliAylar=()=>{const s=new Set(H.gider(V).map(h=>ay(h.t)));s.add(BU);return[...s].filter(m=>m<=BU).sort().slice(-6)};
 const eks=x=>(x?'−':'')+tl(x);
@@ -92,7 +94,7 @@ function kiyas(){const L=kiyasAylari(),m=E.ay,c=L.includes(E.kiyas)&&E.kiyas!=m?
 
 const odSira=o=>{const f=fark(o.vade,BUGUN);return f<0?{y:`${-f} gün gecikti`,c:'gec'}:f==0?{y:'Bugün',c:'bugun'}:f==1?{y:'Yarın, '+gunAd(o.vade),c:''}:{y:tarih(o.vade)+' '+gunAd(o.vade),c:''}};
 function odSatir(o){const od=o.harcama,h=od&&V.kayitlar.find(x=>x.id==o.harcama),s=odSira(o);
- return`<li class="${od?'odendi':s.c}"><button class="gv" data-odeme="${o.id}">${kareIk(o.k)}<span class="ad"><b>${kac(o.ad)}</b><small>${od?'Ödendi, '+kucuk(yakin(h?.t||o.vade)):s.y}</small></span><span class="s tu">${tl(h?h.tutar:o.tutar)}</span></button><button class="isle" data-${od?'odemedi':'ode'}="${o.id}" aria-label="${kac(o.ad)}: ${od?'ödenmedi yap':'ödedim, kaydet'}">${ikon('tik',18)}<span>${od?'Geri al':'Ödedim'}</span></button></li>`}
+ return`<li class="${od?'odendi':s.c}"><button class="gv" data-odeme="${o.id}">${kareIk(o.k,o.ad)}<span class="ad"><b>${kac(o.ad)}</b><small>${od?'Ödendi, '+kucuk(yakin(h?.t||o.vade)):s.y}</small></span><span class="s tu">${tl(h?h.tutar:o.tutar)}</span></button><button class="isle" data-${od?'odemedi':'ode'}="${o.id}" aria-label="${kac(o.ad)}: ${od?'ödenmedi yap':'ödedim, kaydet'}"><span>${od?'Geri al':'Ödedim'}</span></button></li>`}
 function odemeler(){const L=V.odemeler.filter(o=>!o.silindi).sort((a,b)=>a.vade<b.vade?-1:1),sn=ay(BUGUN);
  const bu=L.filter(o=>ay(o.vade)<=sn&&(!o.harcama||E.odendi.has(o.id))),ode=L.filter(o=>o.harcama&&!E.odendi.has(o.id)&&ay(o.vade)==sn),son=L.filter(o=>ay(o.vade)>sn);
  const bek=bu.filter(o=>!o.harcama),n=bek.length;
@@ -105,9 +107,9 @@ function odemeler(){const L=V.odemeler.filter(o=>!o.silindi).sort((a,b)=>a.vade<
 function siradaki(){const L=V.odemeler.filter(o=>!o.silindi&&ay(o.vade)<=BU).sort((a,b)=>a.vade<b.vade?-1:1),bek=L.filter(o=>!o.harcama),ac=bek.filter(o=>o.vade<=BUGUN);
  const g=new Set([...L.filter(o=>o.harcama&&E.odendi.has(o.id)),...ac.slice(0,3)]);if(!g.size&&bek[0])g.add(bek[0]);
  const S=L.filter(o=>g.has(o));if(!S.length&&!V.odemeler.some(o=>!o.silindi))return`<section class="siradaki" aria-labelledby="ob"><header><h2 id="ob">Sıradaki ödemeler</h2></header><div class="panel bosluk"><p>Kira ve faturaları ekleyin, ay sonundan şimdiden düşülsün.</p><button class="dugme" data-is="odeme-ekle">${ikon('arti')}Ödeme ekle</button></div></section>`;if(!S.length)return'';
- return`<section class="siradaki" aria-labelledby="ob"><header><h2 id="ob">Sıradaki ödemeler</h2>${bek.length?`<button class="bag" data-git="#odemeler">${bek.length} ödeme kaldı</button>`:''}</header><div class="panel"><ul class="satirlar">${S.map(odSatir).join('')}</ul></div></section>`}
+ return`<section class="siradaki" aria-labelledby="ob"><header><h2 id="ob">${ac.length?'Bekleyen ödemeler':'Sıradaki ödeme'}</h2>${bek.length?`<button class="bag" data-git="#odemeler">${bek.length} ödeme kaldı</button>`:''}</header><div class="panel"><ul class="satirlar">${S.map(odSatir).join('')}</ul></div></section>`}
 
-const hSatir=(h,g)=>`<li class="${E.yeni==h.id?'yeni':''}"><button class="gv" data-kayit="${h.id}">${kareIk(h.k)}<span class="ad"><b>${kac(h.ad||(h.k=='gelir'?'Gelir':KALEM[h.k].ad))}</b><small>${g?yakin(h.t)+', ':''}${h.k=='gelir'?'Gelir':KALEM[h.k].ad}</small></span>${basHarf(h.kim)}<span class="s tu ${h.k=='gelir'?'arti':''}">${h.k=='gelir'?'+':''}${tl(h.tutar)}</span></button></li>`;
+const hSatir=(h,g)=>`<li class="${E.yeni==h.id?'yeni':''}"><button class="gv" data-kayit="${h.id}">${kareIk(h.k,h.ad)}<span class="ad"><b>${kac(h.ad||(h.k=='gelir'?'Gelir':KALEM[h.k].ad))}</b><small>${g?yakin(h.t)+', ':''}${h.k=='gelir'?'Gelir':KALEM[h.k].ad}</small></span>${basHarf(h.kim)}<span class="s tu ${h.k=='gelir'?'arti':''}">${h.k=='gelir'?'+':''}${tl(h.tutar)}</span></button></li>`;
 const sirala=L=>L.slice().sort((a,b)=>a.t!=b.t?(a.t<b.t?1:-1):(b.d||0)-(a.d||0));
 
 function suz(){const f=E.f,a=kucuk(f.ara.trim());return sirala(V.kayitlar.filter(h=>!h.silindi&&(!f.ay||ay(h.t)==f.ay)&&(!f.k||h.k==f.k)&&(!f.kim||h.kim==f.kim)&&(!a||kucuk(h.ad+' '+(KALEM[h.k]?.ad||'gelir')+' '+say(h.tutar)+' '+h.tutar).includes(a))))}
@@ -120,12 +122,15 @@ function liste(){const f=E.f,L=veriliAylar().reverse();
 
 const imzaOf=e=>e&&$('#kok').contains(e)?(e.id?'#'+e.id:[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${a.value}"]`).join('')):'';
 const odakla=i=>{if(i)try{$$('#kok '+i).find(e=>e.offsetParent)?.focus({preventScroll:true})}catch(e){}};
+// Günü gelen ödeme varsa önce o görünür; o oturumda ödenen satır yerinden oynamaz.
+const vadeli=()=>!E.kiy&&V.odemeler.some(o=>!o.silindi&&o.vade<=BUGUN&&(!o.harcama||E.odendi.has(o.id)));
+const para=()=>`${nereye()}<div class="uyarilar">${uyari()}</div>`;
 function ciz(){const g=gor(),imza=imzaOf(document.activeElement),y=scrollY;
  const alt=(h,ad,ik,k)=>`<a href="${h}" ${g==k?'aria-current="page"':''}>${ikon(ik,24)}<span>${ad}</span></a>`,ust=(h,ad,s)=>`<a href="${h}" ${s?'aria-current="page"':''}>${ad}</a>`;
  document.body.dataset.gor=g;
  $('#kok').innerHTML=`<div class="bolu">${cevap()}<div class="sagk"><header class="tepe"><nav class="ustnav" aria-label="Bölümler">${ust('#ay','Bu ay',g=='ay'||g=='nereye')}${ust('#odemeler','Ödemeler',g=='odeme')}${ust('#harcamalar','Harcamalar',g=='liste')}</nav>
  <p class="tgun">${tarih(BUGUN)} ${gunAd(BUGUN)}</p>${evDugme()}<button class="dugme dolu ekle" data-is="ekle">${ikon('arti')}Harcama ekle</button></header>
- <main>${g=='liste'?liste():g=='odeme'?odemeler():`${nereye()}<div class="uyarilar">${uyari()}</div>${siradaki()}`}</main></div></div>
+ <main>${g=='liste'?liste():g=='odeme'?odemeler():vadeli()?siradaki()+para():para()+siradaki()}</main></div></div>
  <nav class="altnav" aria-label="Bölümler">${alt('#ay','Bu ay','ev','ay')}${alt('#nereye','Nereye gitti','cubuk','nereye')}<button data-is="ekle"><span>${ikon('arti',28)}</span>Ekle</button>${alt('#odemeler','Ödemeler','takvim','odeme')}${alt('#harcamalar','Harcamalar','liste','liste')}</nav>`;
  document.title=({ay:ayAd(BU),nereye:'Nereye gitti',odeme:'Ödemeler',liste:'Harcamalar'})[g]+' · Yastıkaltı';
  odakla(imza);scrollTo(0,y)}

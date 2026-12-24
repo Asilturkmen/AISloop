@@ -1,110 +1,121 @@
 # AISloop
 
-![Sıcak kâğıt üzerinde AISloop yazısı, altında iki ucu da açılmış, yıpranmış bir kalem: yarısı kırmızı, yarısı mavi. Kırmızı uç bir çömlek, mavi uç işaretlenmiş üç satır çizmiş.](assets/cover.webp)
+![İki yapay zekâ, tek kalem. Claude ve Codex site ve uygulamaları birlikte tasarlıyor. İki ucu açılmış eski bir kalem: yarısı kırmızı, üstünde Codex yazıyor; yarısı mavi, üstünde Claude yazıyor. Altında bitmiş üç tasarım duruyor.](assets/cover.tr.webp)
 
-**Astra'nın gözü, Opus'un aklı. İkisini bir araya getiren bir tasarım rehberi.**
+**AISloop, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
 
-[English](README.md)
+[Kullanımı](#kullanımı) · [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md)
 
-Codex'teki GPT-6.3 Astra'nın gözü daha iyi: ekranları, birinin gerçekten özendiği işler gibi duruyor. Claude Opus ise ekran görüntüsünde görünmeyen yerde güçlü: uygulama gerçekte neyi biliyor, iki kişi anlaşamazsa ne olur, sıradan bir salı günü ne ters gider.
+## Bu hâlden bu hâle
 
-Astra'ya gerçek işler verdik, nasıl çalıştığını izledik ve Opus için yazdık. AISloop'u bir projeye bağladığında tek bir ajan ikisinin gücüyle tasarlıyor.
+| Önce | AISloop ile |
+|---|---|
+| ![Bir oto servisin paneli: koyu yan menü, renkli dört sayı kutusu, çubuk grafik, çizgili tablo](astra/examples/same-brief/garage-0-before.webp) | ![Aynı oto servis: araçlar aciliyet sırasında, her birinin küçük resmi var, mavi bir arabanın kaputuna eğilmiş ustanın fotoğrafında iri harflerle "Hazır değil"](astra/examples/same-brief/garage-5-finished.webp) |
+| ![Bir veterinerin paneli: koyu yan menü, dört sayı kutusu, her satırında açılır liste olan tablo](astra/examples/same-brief/clinic-0-before.webp) | ![Aynı klinik: bugünün hastaları küçük portreleriyle, yanda randevusuyla birlikte büyük bir golden retriever](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
 
-> Rehberin kendisi İngilizcedir, çünkü onu okuyacak olan ajanlardır. Bu sayfa Türkçe tanıtımdır.
+Servisi arayan müşteri "Arabam hazır mı?" diye soruyor. Artık ekrandaki en büyük şey bunun cevabı. Eski panelin 31 işlevi yerinde duruyor, eski kayıtlar da açılıyor.
 
-![Dokuz açılış ekranı: kapalı kepengin önünde bekleyen kedi, bakır sahanı ekmekle sıyıran hanım, grup mesajlarını sayan pembe sayfa, kahve çuvalında uyuyan kedi, kaleye geçen çaycı, boş buzdolabının önünde biri, son kepçeyi kaldıran aşçı, hamakta uyuyan misafir, yaşlı bir adama yalvaran üç oyuncu](assets/wall.webp)
+## Birlikte nasıl çalışıyorlar
 
-*Dokuzunu da bu rehberle Opus tasarladı. Halı sahayla ilgili üçü, elinde bu rehberden başka hiçbir şey olmayan oturumların işi. Fotoğrafları, Opus'un yazdığı siparişlerle Codex çekti. Pembe olan, hiçbir resim aracı olmayan bir makinede yapıldı.*
+![Altı adım. Claude fotoğrafın siparişini yazıyor: bütün kolu kanepenin içinde kaybolmuş bir adam. Codex çekiyor, Claude soruyor: kolu nerede? Codex yeniden çekiyor. Claude sayfayı kuruyor. Codex kullanıp deniyor: 1.250,50 yazdım, uygulama 1,25 gösteriyor. Claude düzeltiyor.](assets/how.tr.webp)
 
-## Kullanmak
+Gerçek bir iş: bir ailenin ev bütçesi. Fotoğraftaki kusuru Claude gördü: babanın elini kanepenin içine soktuğu anlaşılmıyordu. Uygulamadaki kusuru Codex gördü: 1.250,50 yazınca 1,25 oluyordu. İkisi de kendi işindeki kusuru kaçırmıştı. [İşin tamamı](astra/examples/together/) (İngilizce): siparişler, bütün notlar ve uygulamanın kendisi.
+
+| 🔵 Claude (Opus) | 🔴 Codex (GPT-6.3 Astra) |
+|---|---|
+| Fikri ve o tek cümleyi bulur | Claude'un siparişiyle fotoğrafı çeker |
+| Hikâyesi eksikse fotoğrafı geri gönderir | Biten ekrana bakar, neyin fazla bağırdığını söyler |
+| Sayfayı ve uygulamayı düzenler, yazar, kurar | Uygulamayı insan gibi kullanır, testlerin bulmadığını bulur |
+
+Claude işe başlamadan önce Astra'nın ona öğrettiklerini okur. Astra'yı tur tur tasarım yaparken izledik; nasıl seçtiğini, neyi öne çıkardığını, nasıl baktığını yazdık. [Rehber](astra/README.md) bu.
+
+## Dokuz açılış
+
+![Dokuz açılış: kapalı mavi kepenğin önünde bekleyen kedi, parmağı çorabından bakan misafir, kaleye geçmiş çaycı, bakır tavaya ekmek banan hanım, kahve çuvalında uyuyan kedi, kolu kanepede baba, elleri poşet dolu biri, son kepçeyi kaldıran aşçı, yaşlı bir adama yalvaran üç oyuncu](assets/wall.webp)
+
+Dokuzunu da bu rehberle Claude tasarladı, fotoğrafları Codex çekti.
+
+## Kullanımı
+
+[Claude Code](https://claude.com/claude-code), [Codex CLI](https://github.com/openai/codex) (ikisinde de oturum açık) ve Node.js gerekiyor. Sonra projenizde şunu söyleyin:
 
 ```
-Sen:    "Rezervasyon sayfasını AISloop'a (github.com/Asilturkmen/AISloop) bakarak tasarla."
+Rezervasyon sayfasını tasarla. AISloop'u kullan: https://github.com/Asilturkmen/AISloop
 ```
 
-Bu kadarı yeter. Claude repoyu projenin yanına indirir (yaklaşık 6 MB), gereken sayfaları okur, dokuz resmi açar; yarım dakika sürer. Bir projede kalıcı olması için `CLAUDE.md` ya da `AGENTS.md` dosyasına, gerçek yolu ya da bağlantıyı yazarak tek satır ekle:
+Bu kadar. Claude repoyu projenizin yanına indirir, gereken sayfaları okur, fotoğraf ya da ikinci bir göz gerektiğinde Codex'i kendisi çağırır.
 
-`Before any design work, read <AISloop yolu>/AGENTS.md and design the way it says.`
+**Projedeki her tasarım işinde kullanılsın isterseniz** `CLAUDE.md` dosyasına gerçek yoluyla tek satır ekleyin:
+
+```
+Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.
+```
+
+**Bağlantının kendisi** küçük, tek bir dosya; başka bir şey kurmak gerekmiyor. Claude onu kendisi çalıştırır, isterseniz siz de kullanabilirsiniz:
+
+```
+node tools/codex.mjs check
+node tools/codex.mjs picture acilis.png siparis.txt
+node tools/codex.mjs look ekran.png telefon.png
+```
+
+## Sorular
+
+### Hem Claude hem Codex şart mı?
+
+Yukarıdaki gibi sayfalar için evet. Neredeyse hepsi bir fotoğrafla ayakta duruyor ve Claude fotoğraf üretemiyor. Yalnız Claude'unuz varsa rehber yine işler: Claude sizin fotoğraflarınızı ister ya da başka bir görsel aracını kullanır. İkisi de yoksa resimsiz de tamam duran bir sayfa kurar, hazır siparişleri size bırakır. En zayıf yol bu. İki kez denedik, ikisi de beğenilmedi.
+
+### Maliyeti ne?
+
+AISloop ücretsiz. Kendi Claude ve Codex aboneliğinizle çalışır. Üç işi hem rehberle hem rehbersiz yaptırdık: Claude rehberle %23 ile %56 arasında daha çok token yazdı, bir iş 10 ile 22 dakika sürdü. Bir fotoğraf, ChatGPT Plus'ın 5 saatlik sınırının yaklaşık %2'sini kullandı.
+
+### Hangi modellerle çalışıyor?
+
+Claude Opus için yazıldı. Claude Code'da Opus 5.6, Codex'te GPT-6.3 Astra ile denendi. Başka modelleri doğru dürüst denemedik.
+
+### Kendi tasarım sistemim varsa?
+
+O kazanır. Uygulamanıza bir ekran daha eklerken Claude sizin bileşenlerinize, renklerinize ve kurallarınıza uyar. Rehber, bir yüze ihtiyacı olan işler için: yeni bir ürün, bir tanıtım sayfası, bütün öbürlerine benzeyen bir araç.
+
+### Zevkimiz uyuşmazsa?
+
+Bütün turlarda seçimi tek kişi yaptı, yani rehberin bir kısmı o kişinin zevki. Neyi sevip neyi sevmediğinizi söyleyin. Claude bunu projenizin `DESIGN.md` dosyasına sizin sözlerinizle yazar, ondan sonra sizin sözünüz rehberden önce gelir.
+
+### Claude için yazılmış öbür tasarım becerilerinden farkı ne?
+
+Çoğu, içinden seçilen bir stil, renk ve yazı tipi kataloğu. AISloop bir çalışma biçimi. Başka bir modelden, gerçek tasarımlar yan yana konarak öğrenildi. O modeli de işe katıyor: fotoğraf için ve ikinci bir göz olarak.
+
+### OpenAI'ye ne gidiyor?
+
+Fotoğraf siparişleri, örnek resimler ve Claude'un Codex'e gösterdiği ekranlar. Rehber, gerçek kişilerin bilgilerini ve özel ekranları göndermeyi yasaklıyor.
+
+## Nasıl denendi
+
+Her turda tek bir iş tarifi, birbirinden habersiz oturumlar, gizli isimler ve seçimi yapan tek kişi var. İlk dört işte her seferinde Astra seçildi, rehbersiz Claude hiç seçilmedi. Nedenine baktık ve yazdık. O günden beri elinde yalnız bu rehber olan Claude beş tura girdi, dördünde seçilenler arasındaydı: halı saha uygulaması, ev bütçesi, oto servis, çorap dükkânı. Dördünde de fotoğrafları Codex çekti. Beşincisinde görsel aracı yoktu, olmadı.
+
+Her tasarım bir kez yapıldı ve tek kişi seçti. Bunları ölçüm değil, örnek olarak okuyun. [Hepsi yan yana](astra/examples/same-brief/) (İngilizce), seçilenler ve seçilmeyenlerle.
+
+## İçinde ne var
 
 | | |
 |---|---|
-| **Hangi model?** | Claude Opus için yazıldı, Claude Code'da Opus 5.6 ile denendi. Başka modellerle denemedik. |
-| **Bedeli ne?** | Yaklaşık 8.900 kelime okunuyor. Rehberli ve rehbersiz yaptırdığımız üç işte Opus rehberle %23–56 daha fazla token yazdı; süre 2 dakika kısa ile 5 dakika uzun arasında değişti. Bir iş 10–22 dakika sürdü. Codex'in resimleri buna eklenir. |
-| **Kendi tasarım sistemin mi var?** | O geçerli olur. Kendi parçaları ve kuralları olan bir React uygulamasının ayarlar sayfasını iki oturuma yaptırdık, biri bu rehberle, biri rehbersiz. İkisi de sisteme uydu ve sayfalar neredeyse aynı çıktı. Rehber yeni başlayan şeyler için: bir ürün, bir açılış sayfası, kendine ait bir yüzü olması gereken bir araç. |
-| **Codex yoksa?** | Opus senin fotoğraflarını ister ya da başka bir resim aracı kullanır. O da yoksa resimsiz de eksiksiz bir sayfa kurar ve hazır siparişleri sana verir, istediğin araca yapıştırırsın. |
-| **Zevkin farklıysa?** | Bütün turlarda tek kişi seçti, bu yüzden rehberin bir kısmı onun zevki. Senin beğendiğin ve beğenmediğin şeyler projenin `DESIGN.md` dosyasına kendi sözlerinle yazılır ve rehberin önüne geçer. |
-| **Kurulacak bir şey var mı?** | Yok. Markdown ve örneklerden oluşur. `tools/` içindeki küçük programlar isteğe bağlı. |
-
-Yalnız bağladığın yerde geçerlidir; senin isteğin, markan ve var olan tasarımın her zaman önce gelir. Resim gereken yerde siparişi Opus yazar, resmi Codex yapar, Opus değerlendirip sayfaya yerleştirir. Yerleşim, yazı, renk ve geri kalan her şey Opus'un işidir.
-
-## Aynı istek, rehbersiz ve rehberli
-
-*Yeniden tasarlanacak bir oto servis paneli. Telefondaki müşteri soruyor: "Arabam hazır mı?" Claude Opus 5.6, aynı istek, aynı araçlar, birer deneme, sonradan dokunulmadı.*
-
-| Rehbersiz | AISloop ile |
-|---|---|
-| ![Kırmızı, yeşil ve siyah büyük cevaplarla düz bir liste, resim ve simge yok](astra/examples/same-brief/garage-1-opus-alone.webp) | ![Aciliyete göre bir liste, yanında eski mavi bir arabanın kaputuna eğilmiş ustanın fotoğrafı üstünde büyük harflerle "Hazır değil"](astra/examples/same-brief/garage-2-opus-guided.webp) |
-
-[Başladıkları panel](astra/examples/same-brief/garage-0-before.webp). İkisi de 31 işlevin hepsini ve eski kayıtları korudu. Dört tasarım adları gizli gösterildi, reponun sahibi sağdakini seçti. Soldaki de o kadar iyi çalışıyor; rehberin kattığı şey bir yüz ve sakinlik.
-
-## Kim ne getiriyor?
-
-| 🔴 Astra'nın gözü | 🔵 Opus'un aklı |
-|---|---|
-| **Zaten bildiğin bir yerleşim.** Fikir bir nesneye gider, öğrenmen gereken bir şemaya değil. | **Uygulamanın bilmediğini göstermez.** Dağ evinde yürüyüşçüleri haritaya dizmekten vazgeçti: uygulama yalnız son mesajlarını biliyor. |
-| **Sevgiyle yapılmış tek bir şey.** Sırrı benekli çömlekler, gece vakti bir apartman. Çevresindeki her şey sakin. | **İki kişi anlaşamazsa?** Hukuk bürosunda her süreyi iki kişi sayıyor. Tutmazsa iki tarih, sayıldıkları zarfın iki yanında duruyor. |
-| **Kaynağı olan renk.** O tek şeyden gelir; vurgu rengi yalnız üç dört küçük yerde tekrar eder. | **İnsana ne ayıp gelir?** Apartmanda hatırlatma, yönetici komşudan değil apartmandan gidiyor. "Ödedim" diyene hiç gitmiyor. |
-| **Otuz bakış.** Kendi ekranını tekrar tekrar açar, satırda tek başına kalan kelimeyi bulur. | **Sağlam mı?** Kendi uygulamasını tıklayarak dener. Süresi çoktan dolmuş bir işin fark edilmeden kaydedilebildiğini böyle buldu. |
-
-Sağdaki sütun, Opus'un bu rehberle yaptığı işlerden. Soldaki ise rehberin ona öğrettiği.
-
-## Aynı istek, iki el
-
-*Otuz kişilik bir mahalle restoranı. Bir ana sayfa, bir de masadan telefonla sipariş ekranı.*
-
-| Bu rehberle Opus | Astra |
-|---|---|
-| ![İnci küpeli yaşlı bir hanım bakır sahanı ekmekle sıyırıyor: "Ekmek banmak ayıp değil."](astra/examples/same-brief/restaurant-4-opus-bread.webp) | ![İki el, bir metrelik pidenin iki ucundan ilk dilimleri alıyor: "Sen bir uçtan, ben bir uçtan."](astra/examples/same-brief/restaurant-1-astra-pide.webp) |
-| ![Garson tertemiz sahana bakıyor: "Bunu yıkamış mıydık?"](astra/examples/same-brief/restaurant-4-opus-bread-end.webp) | ![Son iki dilimde eller buluşuyor: "Ortada buluşuruz."](astra/examples/same-brief/restaurant-1-astra-pide-end.webp) |
-
-Üstte sayfaların açılışı, altta bitişi. İkisi Opus'tan ikisi Astra'dan, adları kapalı dört site vardı. Reponun sahibi beğendiklerini seçecekti, dördünü de seçti.
-
-O turda Opus, reponun sahibinin zevkiyle ilgili birkaç notu da görmüştü. Bir telefon uygulaması olan sonraki tur bu yüzden daha sıkı bir sınavdı: bu rehberden başka hiçbir şeyi olmayan iki yeni Opus oturumu, yanlarında Astra'nın iki tasarımı. Yine dördü de seçildi.
-
-## Birlikte
-
-*Opus tasarlar. Astra bakar. Opus düzeltir.*
-
-| Kliniğin uygulaması önce | Astra baktıktan sonra Opus'un tasarımı |
-|---|---|
-| ![Koyu bir kenar menüsü, dört sayı kartı ve çizgili bir tablo](astra/examples/same-brief/clinic-0-before.webp) | ![Küçük portreli geniş bir hasta listesi, yanında bir golden retriever'ın büyük portresi ve randevusu](astra/examples/same-brief/clinic-3-after-astra-looked.webp) |
-
-Astra, zaten beğendiğimiz bir tasarımda sekiz kusur buldu. En önemlisi: takvim randevuları yaklaşık 45 dakika uzunluğunda çiziyordu, oysa yalnız başlangıcı biliniyordu. Bilgisayarında Codex varsa rehber bu bakışı işin parçası yapıyor.
-
-## Nasıl sınandı?
-
-Her turda tek bir istek var, birbirinden habersiz ayrı oturumlar var, adlar kapalı ve tek kişi seçiyor. İlk dört işin hepsinde Astra seçildi, rehbersiz Opus hiç seçilmedi. Nedenine baktık ve rehberi düzelttik. O günden beri Opus, elinde yalnız bu rehber varken girdiği dört turun üçünde seçilenler arasındaydı. Dördüncüsünde, resim aracı olmayan bir makinede, seçilmedi. Her tasarım bir kez yapıldı ve tek kişi seçti; bunları ölçüm değil, örnek olarak oku. Hepsi yan yana ve yorumlarıyla burada: [`astra/examples/same-brief/`](astra/examples/same-brief/).
-
-## İçinde ne var?
-
-| | |
-|---|---|
-| [`AGENTS.md`](AGENTS.md) | Ajanın başladığı yer |
+| [`AGENTS.md`](AGENTS.md) | Claude'un başladığı yer |
+| [`tools/codex.mjs`](tools/codex.mjs) | Codex bağlantısı |
 | [`astra/README.md`](astra/README.md) | Yöntem |
-| [`pictures`](astra/pictures.md) | Bir resim nasıl seçilir, sipariş edilir, değerlendirilir ve yerleştirilir |
-| [`craft`](astra/craft.md) | Yazı, renk, yüzeyler, hareket ve metin; Astra'nın gerçekten kullandığı değerlerle |
-| [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İçinde çalışılan ekranlar ve birini ikna eden sayfalar |
-| [`looking`](astra/looking.md) | Kendi ekranına nasıl bakılır; Astra'nın günlüklerinden notlarla |
-| [`thinking`](astra/thinking.md) · [`drawing`](astra/drawing.md) | Takılınca: Opus'un sıradanlaştığı altı iş ve Astra'nın çizim tarifleri |
-| [`lessons`](astra/lessons/) | Astra'nın Opus'a görmeyi öğrettiği dersler: ağırlık, yazı, renk, boşluk, kompozisyon, resim. Her birinde öncesi ve sonrasıyla bir alıştırma |
-| [`examples`](astra/examples/) | Astra'nın altı işi: kod ve ekran görüntüleri |
-| [`tools/`](tools/) | İsteğe bağlı: ekran görüntüsü alır, ekranı gözünü kısan birinin göreceği gibi gösterir, parçalarının ağırlığını ölçer, nesneleri zemininden keser (Mac) |
-| [`decisions.md`](decisions.md) | Rehberle ilgili her karar ve nedeni |
+| [`web-apps`](astra/web-apps.md) · [`landing-pages`](astra/landing-pages.md) | İnsanların içinde çalıştığı ekranlar ve birini kazanan sayfalar |
+| [`pictures`](astra/pictures.md) · [`craft`](astra/craft.md) · [`looking`](astra/looking.md) | Resim nasıl sipariş edilir ve seçilir; yazı, renk, yüzey ve sözler; insan kendi ekranına nasıl bakar |
+| [`lessons`](astra/lessons/) | Astra'nın Claude'a görmeyi öğrettiği altı ders, öncesi ve sonrasıyla |
+| [`examples`](astra/examples/) | Baştan sona tek bir iş, bütün turlar yan yana, Astra'nın altı işi koduyla |
+| [`decisions.md`](decisions.md) | Rehber neden böyle |
 
-## Uyarı
+Rehber İngilizce, ama Claude arayüzü projenizin dilinde yazar.
 
-Bağımsız bir projedir; OpenAI ya da Anthropic ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. Örneklerdeki ürünler, isimler ve veriler uydurmadır. Bazı görseller yapay zekâ ile üretilmiştir, kapaktaki kalem de.
+AISloop daha yeni, her turda büyüyor. Bir sayfanızı güzelleştirdiyse bir yıldız, başkalarının da bulmasına yardım eder. Sayfayı da bir [issue](https://github.com/Asilturkmen/AISloop/issues) açıp gösterin; rehber böyle öğreniyor.
+
+## Açıklama
+
+Bağımsız bir projedir; Anthropic ve OpenAI ile bir bağı yoktur, onlar tarafından desteklenmez. Örneklerdeki ürünler, adlar ve veriler uydurmadır. Fotoğrafları yapay zekâ üretti, kapaktaki kalem de öyle.
 
 ## Lisans
 
-[MIT](LICENSE). `astra/examples/` içindeki yazı tipleri kendi lisansını (SIL Open Font License) korur; lisanslar yanlarında durur.
+[MIT](LICENSE). `astra/examples/` içindeki yazı tipleri kendi lisansıyla gelir (SIL Open Font License), lisansları yanlarında.

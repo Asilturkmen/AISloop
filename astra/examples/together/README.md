@@ -48,7 +48,17 @@ Claude's own checks had all passed. Then Astra opened the app in a browser and u
 
 And what it wouldn't touch: "the father searching under the cushion while his son holds the torch, and that in the end the lost sock turns up along with the money."
 
-![The finished app: 3.890 TL expected to be left, on the sofa beside a toy dinosaur, and on the right where the money went](4-app.webp)
+## 5. A second look, at pictures only
+
+With the five corrections in, Claude sent two screenshots through [`tools/codex.mjs`](../../../tools/codex.mjs). Eight remarks came back, and this was the first:
+
+> The screen is more worried about groceries than an overdue bill.
+
+The food row was pink from edge to edge, and the water bill, two days late, had three small red words at the bottom. Claude moved the payments up when one is due, took the pink away from the food, gave the large figures more air ("the 8 and 9 almost fuse") and the water bill its own icon instead of a lightning bolt. It left the other five. Astra's list of what to leave alone began with "the dinosaur, sock, coin and crumbs. Particularly the crumbs."
+
+| On the wall | On the phone |
+|---|---|
+| ![The finished app: 3.890 TL expected to be left, on the sofa beside a toy dinosaur. On the right two payments that are due, and where the money went](4-app.webp) | <img src="5-phone.webp" width="240" alt="The same on a phone: the number on the sofa, the late water bill, and the food budget"> |
 
 **Try it:** open [`app/index.html`](app/index.html) in a browser. It's in Turkish and runs without a server. The family, the shops and the amounts are invented. The day is fixed to 24 December 2026.
 
@@ -56,6 +66,7 @@ And what it wouldn't touch: "the father searching under the cushion while his so
 
 - **Say what you see, then change one thing.** A list of what to keep saves the picture you already like.
 - **Checks find what you thought of.** All of them passed while a point turned 1.250 into 1. The other designer typed like a person.
-- **Let the second pair of eyes use the thing,** not only look at it, and ask it to work out one number by hand.
+- **Let the second pair of eyes use the thing** if you can, and ask it to work out one number by hand. Looking found what weighs too much. Using found what was wrong.
+- **Ask what to leave alone, too.** It protects the crumbs.
 
 Fonts: Corben and Hanken Grotesk, both under the SIL Open Font License, included in `app/fonts/`.
