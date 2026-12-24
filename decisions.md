@@ -107,7 +107,7 @@ Also changed after two sessions on a household budget: the rule for the object's
 **D-036 · 2026-12-24 · Opus without the guide competes again.**
 In the last two rounds the owner chose everything, so the rounds no longer said whether the guide matters. From now on one entry comes from a session without it: the same brief, the same tools, the same limits, only the guide is missing. The owner learns which one it was after choosing.
 
-The first three such pairs, before any vote. *A garage's panel, redesigned:* Opus without the guide kept all 31 functions, and gave the answer a column of its own, in the words the receptionist will say on the telephone. That's now in the guide. *A service that watches web shops, in English, no image tool:* two different designs, being judged. *The settings page of a React app with its own design system:* both kept to the system, and the pages came out nearly the same. We say so in the README.
+The first three briefs: a garage's panel, a service that watches web shops, and the settings page of a React app with its own design system. The first two are being judged, and what they showed is written down after the choice. In the third both sessions kept to the system, and the pages came out nearly the same. We say so in the README.
 
 What it costs: 23 to 56% more tokens, and between two minutes less and five minutes more.
 
