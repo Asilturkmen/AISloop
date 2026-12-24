@@ -103,3 +103,12 @@ The repository is meant for strangers, so we looked at it as one. Three things w
 *Tools that need an installation don't get used.* Four sessions in a row skipped `tools/squint.mjs`, because it wanted `npm install` and an installed Chrome or Edge. `tools/browser.mjs` now finds the project's own Playwright and any browser on the machine, and both tools accept a file instead of an address. Tried on macOS only.
 
 Also changed after two sessions on a household budget: the rule for the object's job became a test ("take the picture away, is every fact still there?"), widths between phone and laptop, and "never put an unfinished month beside a finished one".
+
+**D-036 · 2026-12-24 · Opus without the guide competes again.**
+In the last two rounds the owner chose everything, so the rounds no longer said whether the guide matters. From now on one entry comes from a session without it: the same brief, the same tools, the same limits, only the guide is missing. The owner learns which one it was after choosing.
+
+The first three such pairs, before any vote. *A garage's panel, redesigned:* Opus without the guide kept all 31 functions, and gave the answer a column of its own, in the words the receptionist will say on the telephone. That's now in the guide. *A service that watches web shops, in English, no image tool:* two different designs, being judged. *The settings page of a React app with its own design system:* both kept to the system, and the pages came out nearly the same. We say so in the README.
+
+What it costs: 23 to 56% more tokens, and between two minutes less and five minutes more.
+
+Also new: a short way through the guide for one more screen in an existing system, a section on settings, and `tools/cutout.swift`. A session that got nothing but the link cloned the repository, read the right pages and opened the nine pictures in half a minute, so the README now says that a link is enough.

@@ -86,6 +86,15 @@ A guest who orders, books or pays has never seen this screen, has one thumb free
 - The sum stands in the button that asks for the bill, so that no bar can cover it.
 - What's used often is near the thumb. Targets of 44px, 60 for dirty or gloved hands, and 320px wide as well.
 
+## Settings
+
+Two sessions got the same settings form, grown for three years, one of them without this guide. They built nearly the same page:
+
+- **Each row says how it's set now**: "Business hours: Mon to Thu 9–17". The open one stands beside the list. Group by whom it concerns: the workspace, you, only the owner.
+- **A change saves itself.** The top line says what was saved and offers "Undo". Text is saved when the field is left, and half-typed text survives a reload.
+- **Say what it leads to**, as an example: "If it breaks at three tonight, Nora gets a text."
+- **What can't be undone gets a page of its own**, far from any other button. It lists what is lost, with numbers, offers the export first, and asks for the name.
+
 ## Data and states
 
 Write the data first, as a small world that agrees with itself, with believable names and the difficult cases: the longest name, two bookings, a missing field. State the current time and calculate from it. Totals, lists and details match after every action. Then try it with three times as many records. Draw only what the data knows. Native date fields follow the browser and not the page: show the date in the page's own format. If two people or two devices use it, records in one browser are the biggest hole: say so on the screen, and offer a file that carries them over.

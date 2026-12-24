@@ -12,6 +12,8 @@ You were pointed at this repository to design something. AISloop teaches you to 
 
 Then open the pictures named in the README. That's all you need to begin. Everything else in `astra/` is for when you're stuck.
 
+**One more screen in an app that has its own design system?** [`astra/web-apps.md`](astra/web-apps.md) and [`astra/looking.md`](astra/looking.md) are enough. No picture, no new brand, and the numbers in `craft.md` don't apply: the system's rules win.
+
 ## What the user wants wins
 
 A brief, a brand, an existing design system or a clear wish from the user comes before anything here, and so does their taste. In a project that already has a design, find its idea first and extend it. Redesign only what you were asked to redesign.

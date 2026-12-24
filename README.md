@@ -50,9 +50,9 @@ In that round Opus had also seen a few notes about the owner's taste. So the nex
 
 Astra found eight things in a design we already liked. The worst: the calendar drew appointments as about 45 minutes long, when only the start was known. If Codex is on your machine, the guide makes this look part of the work.
 
-## How it got here
+## How it was tested
 
-It didn't start there. On the first four briefs Astra was chosen every time, guided Opus once beside it, and Opus without the guide never. Then we looked at why, and corrected the guide. On the next brief the owner hesitated between the two, and on the three after that they chose Opus. Since then we make several small sites for a trade everybody knows, and the owner picks without names. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/). Each was run once and judged by one person, so read them as examples and not as a benchmark.
+Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Opus without the guide never. We looked at why, and corrected the guide. In the last two rounds everything was chosen, Opus's work and Astra's alike. Each design was made once and judged by one person, so read them as examples and not as a benchmark. All of them, side by side and with comments: [`astra/examples/same-brief/`](astra/examples/same-brief/).
 
 ## Use it
 
@@ -60,18 +60,20 @@ It didn't start there. On the first four briefs Astra was chosen every time, gui
 You:    "Design the booking page. Use AISloop (github.com/Asilturkmen/AISloop)."
 ```
 
-To keep it in a project:
+That's enough. Claude clones it beside your project (about 6 MB), reads the pages it needs and opens nine pictures, which takes half a minute. To keep it in a project, add one line to `CLAUDE.md` or `AGENTS.md`, with the real path or the link:
 
-1. Add this repository as a folder or a submodule, or give the agent the link.
-2. Add one line to `CLAUDE.md` or `AGENTS.md`, with the real path:
-   `Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
-3. Ask for what you need. The decisions are kept in a `DESIGN.md`, so the next screen belongs to the same product.
+`Before any design work, read <path to AISloop>/AGENTS.md and design the way it says.`
 
-It's plain Markdown and examples: nothing to install, no framework. It applies only where you connect it, and your brief, brand and existing design always come first.
+| | |
+|---|---|
+| **Which model?** | Written for Claude Opus and tested with Opus 5.6 in Claude Code. We haven't tried others. |
+| **What does it cost?** | About 8,700 words to read. On three briefs, each done with it and without it, Opus wrote 23 to 56% more tokens and took between two minutes less and five minutes more. One job took 10 to 22 minutes. Codex's pictures come on top. |
+| **You have a design system?** | It wins. Two sessions redesigned the settings page of a React app that has its own components and rules, one with this guide and one without. Both kept to the system, and the pages came out nearly the same. The guide is made for what begins new: a product, an opening page, a tool that should have a face. |
+| **No Codex?** | Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's complete without pictures and hands you the finished orders, ready to paste into any generator. |
+| **Not your taste?** | One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it. |
+| **Anything to install?** | No. It's Markdown and examples. The small programs in `tools/` are optional. |
 
-**It learns your taste too.** One person judged every round, so some of the guide is that person's taste. What you like and don't like is written into the project's `DESIGN.md` in your own words, and outweighs it.
-
-**Codex makes the pictures.** Where one is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Without Codex, Opus asks for your own photographs or uses another image tool. If there is none, it builds a page that's good without them and hands you the finished orders, ready to paste into any generator. Layout, type, colour and everything else are Opus's work.
+It applies only where you connect it, and your brief, brand and existing design always come first. Where a picture is needed, Opus writes the order, Codex makes it, and Opus judges it and sets it into the page. Layout, type, colour and everything else are Opus's work.
 
 ## What's inside
 
@@ -86,7 +88,7 @@ It's plain Markdown and examples: nothing to install, no framework. It applies o
 | [`thinking`](astra/thinking.md) · [`drawing`](astra/drawing.md) | For when you're stuck: six briefs where Opus went ordinary, and Astra's recipes for drawings |
 | [`lessons`](astra/lessons/) | Astra teaching Opus to see: weight, type, colour, space, composition, pictures. Each with an exercise, before and after |
 | [`examples`](astra/examples/) | Six of Astra's jobs, with code and screenshots |
-| [`tools/squint.mjs`](tools/squint.mjs) | Shows a screen as somebody sees it who squints, and weighs its parts |
+| [`tools/`](tools/) | Optional: takes screenshots, shows a screen as somebody sees it who squints, weighs its parts, cuts objects out of their ground (Mac) |
 | [`decisions.md`](decisions.md) | Every decision about the guide, and why |
 
 ## Disclaimer

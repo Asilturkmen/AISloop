@@ -59,7 +59,7 @@ Test: show the first screen to somebody for three seconds. Can they say what it'
 
 **8. Build the main view with real, consistent content**, and make the first action really work.
 
-**9. Look, write down what bothers you, fix that, look again**, twenty to forty times across sizes and states ([`looking.md`](looking.md)). This is half of the work. Stop when two or three looks in a row find nothing.
+**9. Look, write down what bothers you, fix that, look again**, across sizes and states ([`looking.md`](looking.md)). Astra did it twenty to forty times. This is half of the work. Stop when two or three looks in a row find nothing.
 
 ## Before you deliver
 
