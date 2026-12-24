@@ -255,3 +255,14 @@ A working but tiring panel for a small garage. The receptionist has a customer o
 | ![A calm table with plates and tinted states, three small cards on the right](garage-4-astra.webp) | **Astra.** The calmest one, without a picture. |
 | ![The chosen panel with a small toy car in every row](garage-5-finished.webp) | **Finished:** the chosen one with the other one's cars. ([The mechanic's phone](garage-5-finished-phone.webp).) |
 
+## A shop that sells nothing but socks: two entries, both chosen
+
+Twelve kinds, bought in ones and twos, often as a present. "Which size fits me?" and "When will it come?" are what people ask. A home page, a page for each sock, a cart. One new Opus session with nothing but the guide, one design by Astra, names hidden.
+
+| | |
+|---|---|
+| ![A visitor in grey socks on a terrazzo floor, a toe looking out of a hole, a cake box in the hand](socks-1-opus-toe.webp) | **Opus. Chosen.** "Any slippers?" You take your shoes off at the door, and the sock comes to light. The socks are named after relatives: Brother-in-law, Auntie, Grandad. ([Whole page](socks-1-opus-whole-page.webp): it ends in the same hall, in good socks. "No slippers for me, thanks.") |
+| ![A ginger cat reaches for a red sock with little fish on it](socks-2-astra-cat.webp) | **Astra. Chosen.** "It has its eye on one. We send them in pairs." ([Whole page](socks-2-astra-whole-page.webp): at the end the cat walks off with one.) |
+| ![A checked sock alone, then on a foot, name, colours, sizes, the day it arrives and the button](socks-1-opus-product.webp) | **Opus's product page.** The size is asked as a shoe size, and the day of delivery stands above the button and changes with the town. |
+| ![Two feet in red fish socks, large, and beside them the price, two colours, sizes and the button](socks-2-astra-product.webp) | **Astra's product page.** The sock on the foot comes first, "because I wanted to see how big the pattern is at the ankle". |
+

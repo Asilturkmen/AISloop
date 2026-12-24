@@ -127,3 +127,13 @@ Astra shows half as much, larger, and keeps the rest one tap away. That's now a 
 
 **D-038 · 2026-12-24 · The answer stands on the photograph.**
 In two rounds in a row the owner named a favourite interface, once by Astra and once by Opus. Both have one card with a photograph, and the answer to the person's question is written on it. The calm panel without a picture lost, and so did the full one. So for a tool that should have a face: one photograph as the ground of the answer, half as much around it, and small pictures of the things in the rows. This replaces "many tools need only small ones, or none".
+
+**D-039 · 2026-12-24 · A shop, and the first goal reached.**
+A sock shop, one design by a new Opus session with nothing but this guide and one by Astra. The owner chose both. The guide had almost nothing about shops, and the Opus session said so, so it now has a section on them.
+
+That makes four of five rounds in which Opus with only this guide was among the chosen: the football app, the family budget, the garage and the sock shop. The goal was four of five. There's a catch, and it matters more than the goal: in all four Codex took the photographs. The fifth, a service that watches web shops, had no image tool, and there neither design was liked.
+
+**D-040 · 2026-12-24 · For people who have only Claude.**
+The owner's decision: most people don't have both Claude and Codex. This repository teaches Astra's way to Opus, so that somebody who has only Opus gets excellent designs in any project they put it into. Astra is the teacher and isn't needed when the guide is used.
+
+What can be taught is taught: the idea, the layout, the calm, the words. What can't be taught is taking photographs. Where those come from without an image tool is open, and it's the next question to solve. From now on the guide is tested without one.

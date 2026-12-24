@@ -87,6 +87,17 @@ A guest who orders, books or pays has never seen this screen, has one thumb free
 - The sum stands in the button that asks for the bill, so that no bar can cover it.
 - What's used often is near the thumb. Targets of 44px, 60 for dirty or gloved hands, and 320px wide as well.
 
+## A shop
+
+Two sock shops for one brief, one by Opus and one by Astra. The owner chose both ([Opus's product page](examples/same-brief/socks-1-opus-product.webp), [Astra's](examples/same-brief/socks-2-astra-product.webp)). What they share:
+
+- **The goods come straight after the opening,** four in a row on one quiet ground, each with name, price and colours.
+- **The product page shows the thing in use, large,** and the thing alone. The colours are small pictures of the thing.
+- **Sizes in the buyer's own unit:** "your shoe size, 39–42", not S or M. One that has run out keeps its place and says so.
+- **When it arrives stands beside the button,** and the postage is known before anybody types an address. Astra calls the opposite the mistake it sees most often.
+- **On the phone one bar at the bottom** carries the button. In the cart the total stands in it, with postage and wrapping.
+- The cart recommends nothing. Gift wrapping is one line with its price.
+
 ## Settings
 
 Two sessions got the same settings form, grown for three years, one of them without this guide. They built nearly the same page:
