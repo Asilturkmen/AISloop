@@ -19,7 +19,7 @@ Claude does the rest. You only sign in to ChatGPT. Then say what you want: **"De
 
 ## What it does
 
-**Claude Codex Design connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Claude has the idea, writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
+**Claude Codex Design connects Claude and Codex, so that they design your web apps and websites together, each with what it does best.** Both bring ideas and argue about them. Claude writes the words and builds. Codex takes the photographs and tries out the result. Then each one corrects the other's work. You only say what you need, in Claude Code.
 
 [How they work together](#how-they-work-together) · [Questions](#questions) · [Türkçe](README.tr.md) · Made by [Asil Türkmen](https://asilturkmen.com)
 
@@ -40,7 +40,8 @@ One real job, a family's budget. Claude saw what was wrong with the photograph: 
 
 | 🔵 Claude (Opus) | 🔴 Codex (GPT-6.3 Astra) |
 |---|---|
-| Finds the idea and the one sentence | Takes the photograph, from Claude's order |
+| Writes down its ideas before it builds | Writes its own, then says which of Claude's to drop, and why |
+| Finds the one sentence, orders the picture | Takes the photograph, from Claude's order |
 | Sends the photograph back when the story is missing | Looks at the finished screens and says what is too loud |
 | Lays out, writes and builds the page and the app | Uses the app like a person and finds what the tests didn't |
 

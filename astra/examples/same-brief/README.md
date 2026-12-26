@@ -285,3 +285,32 @@ Inside:
 | ![A calm calendar in three columns, a small card with a red telephone and a month beside it](hairdresser-2-astra-phone-app.webp) | **Astra.** 159 words, none smaller than 14px. The morning is over, so it's behind a link. |
 
 All four passed the same test in the browser: add, move, cancel, refuse an overlap, refuse to run past closing time.
+
+## Six footers
+
+Only footers, no site around them. For three names from earlier rounds, one each by Opus (this time the session that knew the owner's taste) and by Astra. Names hidden. "No need to overdo it. It's the end of the site."
+
+| | |
+|---|---|
+| ![A dog with a red sock in its mouth at the right, large links at the left, a dark strip with payment and delivery below](footer-1-dog.webp) | **Astra. Chosen.** |
+| ![A swimmer seen from above between the address on the left and two groups of links on the right](footer-2-swimmer.webp) | **Astra. Chosen.** |
+| ![White surf running out into the white page above, below it a small swimmer and four columns of links](footer-3-wave.webp) | **Opus. Chosen.** |
+| ![The same wave, half as high](footer-7-wave-calm.webp) | **The same one after the remark,** 488px high instead of 901. Liked. |
+| ![Five pairs of legs in socks hanging down into the footer](footer-4-legs.webp) | **Opus.** The one its designer was surest of. The picture takes more than half. |
+| ![A woman's head in the middle, her blue hairdressing cape as wide as the page](footer-5-cape.webp) | **Opus.** An opening at the wrong end of the page. |
+| ![A hand holding a tilted card with the telephone number](footer-6-card.webp) | **Astra.** The card is the largest thing in the footer. |
+
+## Navigation and contact
+
+First three of each, for the same three names, thought through by Opus and Astra together. All six turned down, no reason given. Then one of each for the hotel alone, on the opening and above the footer the owner had liked. Both liked. No names were hidden, and one person judged.
+
+| | |
+|---|---|
+| ![A white bar on a cream page, below it a panel with two cut-outs of a calendar and two yellow boxes](nav-1-screens.webp) | **Turned down.** Pieces of the program as a menu. |
+| ![A white bar with a wavy edge, below it a panel with three photographs of hotel rooms](nav-2-rooms.webp) | **Turned down.** The hotel becomes a list of offers. |
+| ![A bar with four pairs of socks hanging from it on a yellow band](nav-3-socks.webp) | **Turned down.** Codex had liked the idea too. |
+| ![Links in white on a photograph of the sea, three rooms with prices below them, a swimmer underneath](nav-4-on-the-water.webp) | **Liked.** No bar and no panel. The water gets darker, and the rooms stand in it. ([After scrolling](nav-4-on-the-water-scrolled.webp), [phone](nav-4-on-the-water-phone.webp)) |
+| ![A woman on the telephone at the left, a large form in a white box at the right](contact-1-elif.webp) | **Turned down.** |
+| ![A dark green band, a key with an orange float, a form in a white box](contact-2-key.webp) | **Turned down.** The key has nothing to say. |
+| ![A sock puppet at the left, a form in a white box at the right](contact-3-puppet.webp) | **Turned down.** |
+| ![Seen from above: a woman with wet hair and a towel picks up an orange telephone, the number at the left, the form at the right on the same dark wood](contact-4-counter.webp) | **Liked.** Astra had the counter and the telephone, seen from above. Opus made the arm the swimmer from the opening. ([Phone](contact-4-counter-phone.webp), [with the footer](contact-4-counter-with-footer.webp)) |

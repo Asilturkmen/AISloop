@@ -182,3 +182,27 @@ A booking program for hairdressers, the kind of job that had failed before: soft
 - **The control without the guide** wasn't chosen either. Its picture was the timetable itself.
 
 Then the owner named what comes next: the contact section, the navigation, the footer, and phones. We looked back at 17 of our sites, by Opus and by Astra. On the laptop 15 of them have two to four links at the top, the other two none. On the phone three have a menu, and eleven simply drop some or all of the links. On none does anything stay within reach while you scroll. Nine footers are one line with the name and a remark. None has a contact page. The guide has one sentence about headers and none about footers. The next round is about nothing else.
+
+**D-046 · 2026-12-26 · A footer is the end, not a second opening.**
+After D-045 the owner had asked for the contact section, the navigation and the footer. We misread that and had three whole websites made for a flower shop. None was liked: "I didn't ask you for a flower shop." So now the parts alone. Six footers for three names, one each by Opus and by Astra, names hidden. Chosen: two by Astra, one by Opus. And the remark that matters more than the vote: don't overdo it, this is the end of the site.
+
+All six were almost as high as the window. In the three that weren't chosen the picture had the main part. Two of those were by Opus, and they were the two it had liked best among its own. New in [`landing-pages.md`](astra/landing-pages.md): a section on footers. The height in it, about half a window, was our conclusion. The wave at that height went back to the owner the same evening, and they liked it.
+
+**D-047 · 2026-12-26 · They think together, before anything is built.**
+The owner: "Don't use Astra only for making pictures. Brainstorm. The point of this repository is to join the strengths of the two agents into one great design skill." Until now the guide called Codex for photographs and for a look at the end, and our rounds let the two compete.
+
+Tried on three contact sections, in the open Codex tab, and on three navigation bars, with a single `codex exec` as a reader of this guide would do it: 56 seconds. Claude writes two ideas for each into a file. Codex writes its own first, and only then opens Claude's. For the contact sections both had, without knowing of each other, the woman on the telephone and the appointment book. Codex threw out two of Claude's six ideas, one of them for a reason Claude hadn't seen: a generated aerial photograph used as a map shows a road that doesn't exist. For the navigation it threw out two more, both of them clever things that would have moved or puzzled on every page.
+
+New: step 5 in [`astra/README.md`](astra/README.md) and the question in [`think-together.txt`](think-together.txt). Weak ideas went before they cost anything.
+
+**It doesn't make a design good by itself.** The owner turned down all six things that came out of it, three navigation bars and three contact sections, and gave no reason. Ours, from the screens: "don't overdo it" was about the footer, and we had written it into the other two briefs as well. So all three contact sections became the same thing, a flat colour, a white box with the form, an object beside it. And the bars stood on an empty page, where none can look like anything. In the openings the owner had chosen before there is no bar: the words lie on the photograph. The second try is D-048.
+
+**D-048 · 2026-12-27 · A photograph is the ground, and a part is judged in its place.**
+After the six in D-047 were turned down, one navigation and one contact section for one hotel, between the opening and the footer the owner had already liked. Both liked. What was different:
+
+- **Codex saw the pictures.** Two that were liked and three that were turned down, attached to the same question. Its answer began with what separates them.
+- **No bar, no box.** The words lie on the photograph, in the navigation and in the contact section.
+- **One story.** The swimmer from the opening answers the telephone, and the surf of the footer washes over the table. Codex had the counter and the telephone, Opus put the swimmer there.
+- **One piece instead of six.**
+
+New: sections on navigation and contact in [`landing-pages.md`](astra/landing-pages.md), pictures in step 5 and in [`think-together.txt`](think-together.txt). All four changes came at once, so we can't say which of them did it, and it's one hotel with a view of the sea. The next test is a name without a landscape.

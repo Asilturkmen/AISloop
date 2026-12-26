@@ -51,15 +51,24 @@ Test: show the first screen to somebody for three seconds. Can they say what it'
 
 **Give it no work.** It's there to be liked. Your strongest habit is to let it show amounts, progress and stages, and that turns it back into a diagram. One thing is allowed: it may be in one of two states that everybody reads without a key. The tea man stands in goal while somebody is missing, the real keeper once the team is complete. A window is lit when the flat has paid. The test: **take the picture away. Is every fact still there, as a figure or a word?** Then it's fine. (Photographs of the goods themselves, a dish on a menu or a room in a hotel, are content and aren't meant here.)
 
-**5. Describe the finished screen as a picture**, in five to ten sentences, before any code: the largest thing and where it sits, the background, the corners, what comes just below. Then the phone. Ask whether the screen really shows what you said it was about: an idea called "the bench, with your radio on it" died when the bench became a photo in the right column. Compare it with one other idea and say why this one won.
+**5. Think it through with Codex, before any code.** Codex isn't only the photographer. Write the brief into one file, with what the user has liked and turned down so far, and two ideas of your own into another. Then one call: put the two paths into a copy of [`think-together.txt`](../think-together.txt) and send it with `codex exec --sandbox read-only --skip-git-repo-check --effort high < question.txt`. It takes about a minute. Codex writes its own ideas first, and only then reads yours.
 
-**6. Invent the brand.** A believable name if there is none, a small mark drawn from the product's own object, a wordmark, somebody who is speaking.
+- **Show, don't describe.** Attach what the user liked and what they turned down (`-i liked.png no.png`), and say in the brief which is which. Six pieces thought through without pictures were all turned down. The two after them, with five pictures attached, were both liked.
+- **Don't put your ideas into the question.** Whoever reads them first has the same ones.
+- **An idea you both had** is often the one everybody has. Keep it only if it's also the best.
+- **Take the reasons, not the verdict.** For a hotel's contact section Claude had ordered an aerial photograph as a map. Codex: "Your generated picture shows a road that doesn't exist, and a guest will believe it." It went. Codex in turn wanted to hide the one sentence about the bus stop behind a button, and that stayed in sight.
+- **A remark is about the thing it was said about.** "Don't overdo it" was about a footer. Carried over to the navigation and the contact section, it made both of them dull.
+- What you still disagree about, try out with the real content. Then write into `DESIGN.md` what won and why.
 
-**7. Get the picture first.** Order it ([`pictures.md`](pictures.md)), look at it large, keep it or send it back. Then take the page's colours from it. (No picture? Take them from the material of the thing itself: enamel, paper, wool.)
+**6. Describe the finished screen as a picture**, in five to ten sentences, before any code: the largest thing and where it sits, the background, the corners, what comes just below. Then the phone. Ask whether the screen really shows what you said it was about: an idea called "the bench, with your radio on it" died when the bench became a photo in the right column. Compare it with one other idea and say why this one won.
 
-**8. Build the main view with real, consistent content**, and make the first action really work.
+**7. Invent the brand.** A believable name if there is none, a small mark drawn from the product's own object, a wordmark, somebody who is speaking.
 
-**9. Look, write down what bothers you, fix that, look again**, across sizes and states ([`looking.md`](looking.md)). Astra did it twenty to forty times. This is half of the work. Stop when two or three looks in a row find nothing.
+**8. Get the picture first.** Order it ([`pictures.md`](pictures.md)), look at it large, keep it or send it back. Then take the page's colours from it. (No picture? Take them from the material of the thing itself: enamel, paper, wool.)
+
+**9. Build the main view with real, consistent content**, and make the first action really work.
+
+**10. Look, write down what bothers you, fix that, look again**, across sizes and states ([`looking.md`](looking.md)). Astra did it twenty to forty times. This is half of the work. Stop when two or three looks in a row find nothing.
 
 ## Before you deliver
 

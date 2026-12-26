@@ -1,6 +1,6 @@
 # Claude Codex Design: instructions for agents
 
-You were pointed at this repository to design something. Claude Codex Design lets you and Codex do it together. You have the idea, write the words, lay out and build. Codex takes the photographs and looks at what you've finished. The guide teaches you to design the way its model does, GPT-6.3 Astra, whose designs the owner of this repository found clearly better than yours.
+You were pointed at this repository to design something. Claude Codex Design lets you and Codex do it together. You both bring ideas and argue about them. You write the words, lay out and build. Codex takes the photographs and tries what you've finished. The guide teaches you to design the way its model does, GPT-6.3 Astra, whose designs the owner of this repository found clearly better than yours.
 
 **Applies only when Claude Codex Design is in use:** it is installed in the project you are working in, or the user pointed you to it. Otherwise don't use it and don't bring it up.
 
@@ -20,9 +20,13 @@ A brief, a brand, an existing design system or a clear wish from the user comes 
 
 ## Working with Codex
 
-You call Codex yourself, whenever you want a photograph or a second pair of eyes. Both calls only read, and the answer comes back in the terminal. Give each of them five minutes.
+You call Codex yourself: before you build, to think the idea through, then for a photograph, and at the end for a second pair of eyes. All three calls only read, and the answer comes back in the terminal. Give each of them five minutes.
 
 ```
+# Think together. The question is a copy of think-together.txt with your two paths in it.
+# Pictures of what the user liked and turned down: -i liked.png no.png before the <.
+codex exec --sandbox read-only --skip-git-repo-check --effort high < question.txt
+
 # A picture. The answer is the path of the PNG: copy it to where the page needs it.
 codex exec --sandbox read-only --skip-git-repo-check < order.txt
 
@@ -30,7 +34,7 @@ codex exec --sandbox read-only --skip-git-repo-check < order.txt
 codex exec --sandbox read-only --skip-git-repo-check --effort high -i screen.png phone.png < question.txt
 ```
 
-How to write the order is in [`astra/pictures.md`](astra/pictures.md), the question in [`astra/looking.md`](astra/looking.md). PowerShell has no `<`: there, put the whole line into `cmd /c "…"`. If `codex` isn't found, it may only be new here: try `~/.local/bin/codex`, on Windows `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe`. If it's missing or nobody is signed in, offer to set it up ([`SETUP.md`](SETUP.md), step 3), and work without it if the user would rather not.
+How to think together is in [`astra/README.md`](astra/README.md), step 5, how to write the order in [`astra/pictures.md`](astra/pictures.md), the last question in [`astra/looking.md`](astra/looking.md). PowerShell has no `<`: there, put the whole line into `cmd /c "…"`. If `codex` isn't found, it may only be new here: try `~/.local/bin/codex`, on Windows `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe`. If it's missing or nobody is signed in, offer to set it up ([`SETUP.md`](SETUP.md), step 3), and work without it if the user would rather not.
 
 It runs on the user's own plan, and orders, references and screens go to OpenAI: never send real people's data or somebody's private screens. One job from start to end, with both orders and what Astra found: [`astra/examples/together/`](astra/examples/together/).
 

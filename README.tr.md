@@ -19,7 +19,7 @@ Gerisini Claude yapar, siz yalnız ChatGPT'ye girersiniz. Sonra ne istediğinizi
 
 ## Ne yapar?
 
-**Claude Codex Design, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikri Claude bulur, sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
+**Claude Codex Design, Claude ile Codex'i birbirine bağlar. Web uygulamalarını ve siteleri birlikte tasarlarlar, her biri en iyi bildiği işi yapar.** Fikirleri ikisi de getirir, üzerinde tartışırlar. Claude sözü yazar, sayfayı kurar. Codex fotoğrafı çeker, biten işi dener. Sonra ikisi birbirinin işini düzeltir. Siz yalnız ne istediğinizi Claude Code'a söylersiniz.
 
 [Birlikte nasıl çalışıyorlar](#birlikte-nasıl-çalışıyorlar) · [Sorular](#sorular) · [English](README.md) · Yapan: [Asil Türkmen](https://asilturkmen.com)
 
@@ -40,7 +40,8 @@ Gerçek bir iş: bir ailenin ev bütçesi. Fotoğraftaki kusuru Claude gördü: 
 
 | 🔵 Claude (Opus) | 🔴 Codex (GPT-6.3 Astra) |
 |---|---|
-| Fikri ve o tek cümleyi bulur | Claude'un siparişiyle fotoğrafı çeker |
+| Kurmadan önce fikirlerini yazar | Kendi fikirlerini yazar, sonra Claude'unkilerden hangisi atılsın, neden, söyler |
+| O tek cümleyi bulur, resmi sipariş eder | Claude'un siparişiyle fotoğrafı çeker |
 | Hikâyesi eksikse fotoğrafı geri gönderir | Biten ekrana bakar, neyin fazla bağırdığını söyler |
 | Sayfayı ve uygulamayı düzenler, yazar, kurar | Uygulamayı insan gibi kullanır, testlerin bulmadığını bulur |
 
