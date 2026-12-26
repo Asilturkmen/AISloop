@@ -1,6 +1,6 @@
 # The same brief, by several hands
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. After that, rounds of small sites for things everybody knows: a dinner planner, a coffee shop, a hotel, a restaurant, a weekly football match. And one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. After that, rounds of small sites for things everybody knows: a dinner planner, a coffee shop, a hotel, a restaurant, a weekly football match, a family's budget, a garage, a sock shop, a hairdresser's booking program. And one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
 **The owner's choice:** Astra in the first five, guided Opus in the last three: the clinic, the bakery and the shift planner. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones had in common: the object had been given a job, the heading was a sentence of news, and quiet had turned into bare.
 
@@ -266,3 +266,22 @@ Twelve kinds, bought in ones and twos, often as a present. "Which size fits me?"
 | ![A checked sock alone, then on a foot, name, colours, sizes, the day it arrives and the button](socks-1-opus-product.webp) | **Opus's product page.** The size is asked as a shoe size, and the day of delivery stands above the button and changes with the town. |
 | ![Two feet in red fish socks, large, and beside them the price, two colours, sizes and the button](socks-2-astra-product.webp) | **Astra's product page.** The sock on the foot comes first, "because I wanted to see how big the pattern is at the ankle". |
 
+## A booking program for hairdressers: a product nobody can photograph
+
+Three people, one shop, appointments in a paper book. The owner of such a shop sees the site for the first time: "Does it warn me when two overlap?" In the shop a customer is on the telephone: "I have to leave at four. How early can I come today for a cut, and who can do it?" A new Opus session with nothing but the guide, one without it, and two designs by Astra. Names hidden. Two were chosen, and for the first time one design took all three marks: best opening, best interface, favourite.
+
+| | |
+|---|---|
+| ![Two women with sullen faces under one blue cape in one barber's chair, four feet below](hairdresser-1-opus-chair.webp) | **Opus with the guide. Chosen, and the favourite in everything.** "We've put you both down for four." ([Whole page](hairdresser-1-opus-chair-whole-page.webp): at the end one sits, the other leaves with her hair done. "One of you at four, one at five.") |
+| ![A woman in curlers with a red telephone at her ear](hairdresser-2-astra-phone.webp) | **Astra. Chosen.** "Hello, anything free today?" |
+| ![A drawing of two women squeezed into one chair, the headline to the left and right of it](hairdresser-3-astra-drawing.webp) | **Astra.** "Two to a chair?" The same idea as the favourite, and neither knew of the other. This one is drawn. |
+| ![A pink page with strands of hair as bars on a timetable](hairdresser-4-opus-alone.webp) | **Opus without the guide.** The strands are as long as the appointments. The picture has been given a job. |
+
+Inside:
+
+| | |
+|---|---|
+| ![Services and the earliest free time on a photograph of an empty chair, beside it the day in three columns](hairdresser-1-opus-chair-app.webp) | **Opus. The best interface.** The answer, "14.30, Okan", stands on the wall behind the same chair, now empty. 195 words and 58 pieces of text with a figure. Almost a third of the words is still smaller than 14px, and that's the part to improve. ([Phone](hairdresser-1-opus-chair-app-phone.webp)) |
+| ![A calm calendar in three columns, a small card with a red telephone and a month beside it](hairdresser-2-astra-phone-app.webp) | **Astra.** 159 words, none smaller than 14px. The morning is over, so it's behind a link. |
+
+All four passed the same test in the browser: add, move, cancel, refuse an overlap, refuse to run past closing time.

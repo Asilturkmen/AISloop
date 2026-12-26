@@ -88,7 +88,7 @@ Fotoğraf siparişleri, örnek resimler ve Claude'un Codex'e gösterdiği ekranl
 
 ## Nasıl denendi
 
-Her turda tek bir iş tarifi, birbirinden habersiz oturumlar, gizli isimler ve seçimi yapan tek kişi var. İlk dört işte her seferinde Astra seçildi, rehbersiz Claude hiç seçilmedi. Nedenine baktık ve yazdık. O günden beri elinde yalnız bu rehber olan Claude beş tura girdi, dördünde seçilenler arasındaydı: halı saha uygulaması, ev bütçesi, oto servis, çorap dükkânı. Dördünde de fotoğrafları Codex çekti. Beşincisinde görsel aracı yoktu, olmadı.
+Her turda tek bir iş tarifi, birbirinden habersiz oturumlar, gizli isimler ve seçimi yapan tek kişi var. İlk dört işte her seferinde Astra seçildi, rehbersiz Claude hiç seçilmedi. Nedenine baktık ve yazdık. O günden beri elinde yalnız bu rehber olan Claude altı tura girdi, beşinde seçilenler arasındaydı: halı saha uygulaması, ev bütçesi, oto servis, çorap dükkânı, kuaförler için randevu programı. Sonuncusunda favori oldu, Astra'yı geçti. Beşinde de fotoğrafları Codex çekti. Kaybettiği turda görsel aracı yoktu.
 
 Her tasarım bir kez yapıldı ve tek kişi seçti. Bunları ölçüm değil, örnek olarak okuyun. [Hepsi yan yana](astra/examples/same-brief/) (İngilizce), seçilenler ve seçilmeyenlerle.
 

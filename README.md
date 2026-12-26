@@ -90,7 +90,7 @@ The orders for photographs, reference pictures and the screens that Claude shows
 
 ## How it was tested
 
-Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Claude without the guide never. We looked at why, and wrote it down. Since then Claude with nothing but the guide has entered five rounds and was among the chosen in four: a football app, a family budget, a garage and a sock shop. In all four Codex took the photographs. In the fifth there was no image tool, and it failed.
+Every round has one brief, separate sessions that know nothing of each other, hidden names, and one person who picks. On the first four briefs Astra was chosen every time, and Claude without the guide never. We looked at why, and wrote it down. Since then Claude with nothing but the guide has entered six rounds and was among the chosen in five: a football app, a family budget, a garage, a sock shop and a booking program for hairdressers. In the last one it was the favourite, ahead of Astra. In all five Codex took the photographs. In the one it lost there was no image tool.
 
 Each design was made once and judged by one person, so read them as examples and not as a benchmark. [All of them, side by side](astra/examples/same-brief/), with what was chosen and what wasn't.
 

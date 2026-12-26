@@ -30,7 +30,7 @@ Never a gradient, a glow, a stock picture or a drawing of your own instead, and 
 
 ## Photograph or drawing?
 
-- **Photograph** for everything people eat, touch, buy or visit. With a dinner planner and with a coffee shop, the owner preferred the photographs to good drawings.
+- **Photograph** for everything people eat, touch, buy or visit. With a dinner planner and with a coffee shop, the owner preferred the photographs to good drawings. The clearest case: two designs for one booking program had the same idea without knowing of each other, two customers squeezed into one chair. The [photograph](examples/same-brief/hairdresser-1-opus-chair.webp) became the favourite, the [drawing](examples/same-brief/hairdresser-3-astra-drawing.webp) wasn't chosen.
 - **Drawing** for what can't be photographed (money, errors, time): a character in the middle of a story, not a mascot that stands and smiles. Also for small pictures that repeat in a tool, like a portrait for each patient.
 - Nothing, if people come for text, numbers or a map. Then the type and the rows are what you make with care.
 
@@ -39,6 +39,8 @@ If you want a photograph, don't hand in a drawing as the reference. The painted 
 ## Choose a moment, not a thing
 
 Think of the scene as three small frames and take the one in which something is about to happen or has just happened. Not a cup on a counter, but somebody opening the café door a hand's width and looking into the street.
+
+**Software has nothing to photograph, but its customers do.** Take the trouble it ends, and let it happen to somebody: both were written down for four o'clock, so now they sit under one cape. Not the calendar, not the laptop, and not a picture that has to be the calendar: strands of hair as long as the appointments were clever, and weren't chosen.
 
 Then take your headline word by word and ask **where the picture shows it**. "One light is missing" had eight lit windows and nobody who missed anybody. The sentence needed a neighbour with a second glass of tea.
 
@@ -76,6 +78,8 @@ An island hotel at sunset, symmetrical, every window lit, every plant in bloom, 
 Repeat the camera, the light and the ground word for word, and change only the object. For dishes or goods, order "one completely plain colour, #DDE4C6, no grain, no gradient, no vignette, no horizon", measure what came (±1 per channel is flat), and give the page the measured colour. The picture then needs no box and no fade.
 
 **The same object on a white ground and on a blue one:** order it on flat mid grey, #8C93A0, and cut it out. On a Mac `swift tools/cutout.swift sheet.png out 3x2 van,suv,pickup,…` does that in seconds, elsewhere `rembg`. Its shadow comes from CSS. Order one for "unknown" as well: a garage's six toy cars had one under a cloth.
+
+**One picture in an upright box and in a flat one** is two orders, the second with the first as its reference. A crop loses the ground that the words need.
 
 **A dozen small portraits are one order:** a contact sheet of 5 × 4 squares that touch each other, "twenty unrelated snapshots people really use as their profile picture", each with its own place and light, and nobody who looks like a model. Then cut it apart. In one app two of the friends were a cat and an old car, and that made it believable.
 

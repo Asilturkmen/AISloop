@@ -20,7 +20,7 @@ Two families: one with character for names and headings, one quiet for the inter
 - Use the weights in between: 440, 525, 590, 650. Most of an interface needs small steps.
 - A section heading is never smaller or paler than the rows below it.
 - `text-wrap:balance` for headings, `pretty` for paragraphs, then look. A last line with one word on it gets rewritten.
-- Figures that are compared: `tabular-nums`, right-aligned. Look at the 1: in some faces it then stands alone ("1 89").
+- Figures that are compared: `tabular-nums`, right-aligned. Look at the 1: in some faces it then stands alone ("1 89", "1 4.10"). Then use it only in columns, and leave large figures and times in a line as the face sets them.
 
 ## Colour
 

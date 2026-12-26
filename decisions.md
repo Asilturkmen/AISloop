@@ -172,3 +172,13 @@ The owner's decision. "AISloop" came from the first goal, designs that don't loo
 - **The skill and its folder are called `codex-design`,** in `.claude/skills/codex-design`. Anthropic's rules for skills don't allow "claude" in a skill's name.
 - **Copies under the old name** keep working. Pasting the setup message moves them to the new folder. GitHub forwards the old address, as long as nobody makes a new repository called AISloop in this account.
 - **Older entries on this page** say AISloop and `.claude/skills/aisloop`. They stay as they were written.
+
+**D-045 · 2026-12-26 · Opus with the guide is the favourite, and what we never practised.**
+A booking program for hairdressers, the kind of job that had failed before: software, with nothing to photograph. Four designs, names hidden: a new Opus session with nothing but this guide, one without it, two by Astra. The owner chose the guided Opus and one by Astra. Best opening, best interface and favourite all went to the guided Opus. We had guessed Astra for the interface and the favourite.
+
+- **Photograph against drawing, cleanly for once.** The favourite and one of Astra's had the same idea, two customers in one chair, without knowing of each other. One is a photograph, the other a drawing. The photograph won. One comparison is no proof, but it's the third in the same direction.
+- **The answer on the photograph** made the best interface for the third time (D-038).
+- **Half as much has a lower limit.** The guided Opus came down from about 360 words (D-037) to 195 and won. Astra's emptiest app, 93 words, wasn't chosen.
+- **The control without the guide** wasn't chosen either. Its picture was the timetable itself.
+
+Then the owner named what comes next: the contact section, the navigation, the footer, and phones. We looked back at 17 of our sites, by Opus and by Astra. On the laptop 15 of them have two to four links at the top, the other two none. On the phone three have a menu, and eleven simply drop some or all of the links. On none does anything stay within reach while you scroll. Nine footers are one line with the name and a remark. None has a contact page. The guide has one sentence about headers and none about footers. The next round is about nothing else.
