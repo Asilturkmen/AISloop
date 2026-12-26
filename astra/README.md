@@ -40,7 +40,7 @@ Read down the left column: at the door **one picture that tells a story and one 
 |---|---|---|
 | Who | Somebody who has never seen it | Somebody who has come to do something |
 | First screen | One picture, one sentence, one button | The work itself: the list, the day, the menu. No hero |
-| Picture | Large, and it tells the visitor's problem or this place's story | Small, or it's the goods: a dish, a room, a patient |
+| Picture | Large, and it tells the visitor's problem or this place's story | Small, or it's the goods: a dish, a room, a patient. Large only in an app that's [opened for one answer](web-apps.md#an-app-thats-opened-for-one-answer-on-the-phone) |
 | Heading | Can be the person's sentence | A plain name: the day, the place. The news is a figure, a badge or the first row |
 
 Test: show the first screen to somebody for three seconds. Can they say what it's for?
@@ -49,7 +49,7 @@ Test: show the first screen to somebody for three seconds. Can they say what it'
 
 **4. Choose the one thing worth loving.** A moment, an object or a character from the product's own world. Would a stranger like it in the first second, without a caption? Look for it in the person's story, not in the dictionary: for an invoicing app called Tally, the notched stick the word comes from looked like a dirty branch, and a coin running off with a bill was funny.
 
-**Give it no work.** It's there to be liked. Your strongest habit is to let it show amounts, progress and stages, and that turns it back into a diagram. One thing is allowed: it may be in one of two states that everybody reads without a key. The tea man stands in goal while somebody is missing, the real keeper once the team is complete. A window is lit when the flat has paid. The test: **take the picture away. Is every fact still there, as a figure or a word?** Then it's fine. (Photographs of the goods themselves, a dish on a menu or a room in a hotel, are content and aren't meant here.)
+**Give it no work.** It's there to be liked. Your strongest habit is to let it show amounts, progress and stages, and that turns it back into a diagram. One thing is allowed: it may be in one of a few states that everybody reads without a key. The tea man stands in goal while somebody is missing, the real keeper once the team is complete. A window is lit when the flat has paid. The cat sulks when it rains and lies on its back when the sun is out. The test: **take the picture away. Is every fact still there, as a figure or a word?** Then it's fine. (Photographs of the goods themselves, a dish on a menu or a room in a hotel, are content and aren't meant here.)
 
 **5. Think it through with Codex, before any code.** Codex isn't only the photographer. Write the brief into one file, with what the user has liked and turned down so far, and two ideas of your own into another. Then one call: put the two paths into a copy of [`think-together.txt`](../think-together.txt) and send it with `codex exec --sandbox read-only --skip-git-repo-check --effort high < question.txt`. It takes about a minute. Codex writes its own ideas first, and only then reads yours.
 

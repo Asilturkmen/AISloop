@@ -20,6 +20,7 @@ The first render should already be close, because the picture was decided in wor
 - **Text that breaks badly:** one word alone on the last line, a pair torn apart ("Cone / 06"), letters that touch.
 - **A wrong signal:** a focus ring that reads as an error, two states in the same green, a green zero.
 - **Words that promise or repeat too much.** "I'm saying 22 years twice."
+- **Where it comes to rest.** Look again two seconds after loading, when every movement has ended. A strip of hours that slid in stopped at 16.00 instead of now, and 77 automatic checks had passed. (Move the strip itself, never the parts it snaps to.)
 - **Things that nearly fit:** a fifth item peeping out under an edge, an icon on the rim of its box, a picture that covers the first letter of a name.
 
 ## Five checks for the eye

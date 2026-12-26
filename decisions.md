@@ -206,3 +206,12 @@ After the six in D-047 were turned down, one navigation and one contact section 
 - **One piece instead of six.**
 
 New: sections on navigation and contact in [`landing-pages.md`](astra/landing-pages.md), pictures in step 5 and in [`think-together.txt`](think-together.txt). All four changes came at once, so we can't say which of them did it, and it's one hotel with a view of the sea. The next test is a name without a landscape.
+
+**D-049 · 2026-12-27 · On the phone the photograph may be the whole screen.**
+The owner dropped the hairdresser and asked for phone interfaces. One app everybody knows, the weather, three first screens thought out with Codex, each of them working. All three liked: "all three have turned out really good." Until now the guide said that inside an app the picture is small. That stays true for tools with lists. For an app that's opened for one answer it doesn't.
+
+- **Three layers:** the answer on the calm sky, the moment in the middle, one control on the wall below. It's the same rule as in D-048, the photograph is the ground.
+- **The control changes the picture.** Nine photographs for three screens, six of them made from the first three.
+- **Codex's last look** found what 77 passed checks hadn't: advice that forgot the umbrella, and a number that read as something else. A look at the finished page found two more, a strip that came to rest at the wrong hour and a page that scrolled by itself.
+
+New: a section in [`web-apps.md`](astra/web-apps.md), one line each in [`README.md`](astra/README.md) and [`looking.md`](astra/looking.md). With all three liked, the vote doesn't say which is best. And it's a first screen: whether the idea carries a whole app, with other places and a week, hasn't been tried.

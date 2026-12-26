@@ -1,6 +1,6 @@
 # The same brief, by several hands
 
-Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. After that, rounds of small sites for things everybody knows: a dinner planner, a coffee shop, a hotel, a restaurant, a weekly football match, a family's budget, a garage, a sock shop, a hairdresser's booking program. And one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
+Four client briefs, each given to a fresh Opus without this guide, to a fresh Opus with it, and to Astra. Four more, later, with the corrected guide: a block of flats, an existing app to redesign, a panel full of numbers, and a landing page. After that, rounds of small sites for things everybody knows: a dinner planner, a coffee shop, a hotel, a restaurant, a weekly football match, a family's budget, a garage, a sock shop, a hairdresser's booking program, a weather app. And one drawing. Open the pictures side by side before you design. They show better than any rule what changes. (The guided Opus never saw Astra's version of the brief it was working on.)
 
 **The owner's choice:** Astra in the first five, guided Opus in the last three: the clinic, the bakery and the shift planner. On Culprit, Astra and guided Opus together. On the block of flats, both, with Astra slightly ahead: "it was hard to choose". The owner had first taken Astra's design for Opus's. Opus without the guide was never chosen. Names were hidden on the page, but the owner had already read our summary, so it wasn't a strictly blind vote. What the lost ones had in common: the object had been given a job, the heading was a sentence of news, and quiet had turned into bare.
 
@@ -314,3 +314,13 @@ First three of each, for the same three names, thought through by Opus and Astra
 | ![A dark green band, a key with an orange float, a form in a white box](contact-2-key.webp) | **Turned down.** The key has nothing to say. |
 | ![A sock puppet at the left, a form in a white box at the right](contact-3-puppet.webp) | **Turned down.** |
 | ![Seen from above: a woman with wet hair and a towel picks up an orange telephone, the number at the left, the form at the right on the same dark wood](contact-4-counter.webp) | **Liked.** Astra had the counter and the telephone, seen from above. Opus made the arm the swimmer from the opening. ([Phone](contact-4-counter-phone.webp), [with the footer](contact-4-counter-with-footer.webp)) |
+
+## Three first screens for a weather app, on the phone
+
+Asked separately, Opus and Astra both came up with the weather, a window and an animal. Two other ideas for a bus app were dropped ("Once it has told me to run and I've missed the bus, I'll never believe it again"). Then three first screens for the same app and the same day, to choose one. All three were liked: "all three have turned out really good." Nothing was hidden, and one person judged.
+
+| | |
+|---|---|
+| ![Four phones: a tabby in a window glares at a grey sky, looks out at the rain, sleeps at night, lies on its back in the sun. Below, a strip of hours](weather-1-cat.webp) | **The cat in the window.** Drag the hours, and the weather outside and the cat change. |
+| ![Three phones: a hand takes a jacket, a yellow umbrella, a red scarf from the same coat rack. Below, a slider with the time](weather-2-door.webp) | **On the way out.** "When will you be home?" The rack says what to take. |
+| ![Two phones: a hand reaches for the last little T-shirt on the line, then the line is empty but for a sparrow. Below, a curve of the rain and a yellow button](weather-3-peg.webp) | **The last peg.** 25 minutes until the rain. Set the reminder, and the washing is in. |

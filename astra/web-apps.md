@@ -62,6 +62,20 @@ Four number cards and a chart are what you draw when you haven't decided what th
 
 Then check the figures themselves: add up the rounding, start axis and bars at the same point under every filter, let missing data stay missing, and don't turn a count into money without saying at what price.
 
+## An app that's opened for one answer, on the phone
+
+Weather, the next bus, is the shop open: five times a day, for three seconds. Here the picture may be the whole screen. Three first screens for one weather app by Claude and Codex together, all three liked: [the cat in the window](examples/same-brief/weather-1-cat.webp), [on the way out](examples/same-brief/weather-2-door.webp), [the last peg](examples/same-brief/weather-3-peg.webp).
+
+- **Ask what the person will do with the answer.** "12 degrees, rain" is a report. "Rain starts at four", "If you're staying till evening, take the umbrella", "25 minutes until the rain" are answers.
+- **Three layers, always in this order.** In the calm upper third the answer, large, as a number or a sentence. In the middle the moment. In the lower quarter one control for the thumb. No card and no box: the words lie on the sky or the plaster, the control lies on the wall.
+- **One control, and the whole screen answers it.** A strip of hours to drag, a slider for the time you'll be home, one button. The sentence changes, and so does the photograph: the cat glares at the cloud, sulks at the rain, sleeps at night and lies on its back in the morning sun. That's the reward for touching it.
+- **Order the picture for these layers:** about 1 wide to 2 high, the upper 36 percent calm and even, the subject between 40 and 75, the lowest quarter a plain dark surface that belongs to the place. The other states come from a second order with the first picture attached: "Make the same photograph again at another moment. Keep exactly: the camera, the window, the sill." Then they fade into each other.
+- **Let that surface go on below the photograph,** in its own colour, with a soft gradient behind the control. Then a phone of 568px and one of 932px both work.
+- **Now stays in sight** while somebody looks at another hour: the way back says "Now 12°".
+- **Advice covers the whole way.** For a late return the screen said "take the scarf", and forgot the umbrella for the rain in between. Astra: "I have to be able to trust its advice."
+- **The largest number is taken for the answer.** After setting a reminder, a huge "15.50" read as the time of the rain. The minutes stayed large, and the reminder went into the button.
+- **Three versions are three different acts.** If only the colour and the picture change, it's one version. Here one drags, one sets a time, one presses.
+
 ## An app that's opened every week, on the phone
 
 The same person, one hand, the same few jobs. From four apps for one brief, which Astra then used side by side ([first screens](examples/same-brief/football-app-match.webp), [somebody has dropped out](examples/same-brief/football-app-dropout.webp), [teams](examples/same-brief/football-app-teams.webp)):
